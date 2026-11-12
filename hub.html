@@ -43,7 +43,7 @@ html,body{height:100%;font-family:'Geist',system-ui,sans-serif;background:var(--
 .hdr-right{margin-left:auto;display:flex;align-items:center;gap:5px}
 .btn{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:600;border:1px solid var(--b2);background:var(--surface);color:var(--t1);cursor:pointer;transition:background .12s,border-color .12s;font-family:'Geist',sans-serif;white-space:nowrap;line-height:1;text-decoration:none}
 .btn:hover{background:var(--s2)}
-.btn[hidden]{display:none}
+.btn[hidden],.modal-ft[hidden],.modal-bd[hidden]{display:none}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.primary:hover{background:#2563eb}
 .btn.danger{color:#dc2626;border-color:rgba(220,38,38,.22)}
@@ -212,6 +212,18 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
 .lib-empty{font-size:12px;color:var(--t3);line-height:1.7;padding:4px 2px 10px}
 #import-in{width:100%;height:230px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;line-height:1.5;background:var(--s2);border:1px solid var(--b1);border-radius:9px;padding:11px;color:var(--t1);resize:vertical;outline:none}
 #import-in:focus{border-color:var(--accent)}
+.ip-bar{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12px;color:var(--t2)}
+.ip-bar b{color:var(--t1);font-weight:600}
+.ip-all{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--accent);background:none;border:0;cursor:pointer;padding:2px 0;font-family:inherit}
+.ip-list{display:flex;flex-direction:column;gap:5px;max-height:52vh;overflow-y:auto}
+.ip-row{display:flex;align-items:center;gap:9px;padding:8px 10px;background:var(--s2);border:1px solid var(--b1);border-radius:8px;cursor:pointer;font-size:12.5px}
+.ip-row:hover{border-color:var(--b3)}
+.ip-row input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;margin:0}
+.ip-row.child{margin-left:26px;padding:6px 10px}
+.ip-row.hero{background:var(--surface)}
+.ip-stripe{width:3px;height:16px;border-radius:2px;flex-shrink:0;background:var(--b3)}
+.ip-name{font-weight:600;color:var(--t1);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ip-type{margin-left:auto;font-size:11px;color:var(--t3);white-space:nowrap;flex-shrink:0}
 .import-note{font-size:11.5px;line-height:1.6;color:var(--t2);background:var(--s2);border:1px solid var(--b1);border-left:2.5px solid var(--accent);border-radius:8px;padding:9px 11px;margin-bottom:11px}
 
 /* ── РЕДАКТОР ПОИСКА ────────────────────────────────
@@ -450,9 +462,9 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
   <div class="modal" style="max-width:760px">
     <div class="modal-hd">
       <h3>Импорт HTML</h3>
-      <p>Вставьте разметку существующей хаб-страницы — она разберётся на секции, плитки и контакты.</p>
+      <p id="import-sub">Вставьте разметку существующей хаб-страницы — она разберётся на секции, плитки и контакты.</p>
     </div>
-    <div class="modal-bd">
+    <div class="modal-bd" id="import-step1">
       <div class="import-note">
         Страницы, выгруженные отсюда, возвращаются один в один — вместе с библиотекой цветов, бейджей и иконок.
         Хабы, свёрстанные руками, разбираются по структуре дизайн-системы: незнакомые иконки и цвета
@@ -461,9 +473,23 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
       <textarea id="import-in" spellcheck="false" placeholder="&lt;!doctype html&gt; ..."></textarea>
       <div id="import-err" class="insp-empty" style="margin-top:9px"></div>
     </div>
-    <div class="modal-ft">
+    <div class="modal-bd" id="import-step2" hidden>
+      <div class="ip-bar">
+        <span id="ip-found"></span>
+        <button class="ip-all" id="ip-all" type="button">Выбрать все</button>
+      </div>
+      <div class="ip-list" id="ip-list"></div>
+      <div class="hintbox" style="margin-top:10px">«Добавить» ставит блоки в конец этого хаба, ничего не удаляя; правку можно отменить через Ctrl+Z. Шапка добавляется, только если её отметить, — она заменит текущую. «Заменить хаб целиком» открывает страницу вместо текущего хаба, как раньше.</div>
+    </div>
+    <div class="modal-ft" id="import-ft1">
       <button class="btn" data-close>Отмена</button>
-      <button class="btn primary" id="import-go">Разобрать и открыть</button>
+      <button class="btn primary" id="import-go">Разобрать</button>
+    </div>
+    <div class="modal-ft" id="import-ft2" hidden>
+      <button class="btn" id="ip-back" style="margin-right:auto">← Назад</button>
+      <button class="btn danger" id="ip-replace">Заменить хаб целиком</button>
+      <button class="btn" id="ip-add-all">Добавить всё</button>
+      <button class="btn primary" id="ip-add-sel">Добавить выбранное</button>
     </div>
   </div>
 </div>
@@ -7635,23 +7661,214 @@ function parseHubHtml(html){
   return out;
 }
 
+/* ── Импорт: заменить хаб или добавить блоки ─────────
+   Сначала страница разбирается, потом автор решает, что с ней
+   делать: открыть вместо текущего хаба, дописать в него все
+   секции или только отмеченные. Шапка в «добавить» не идёт сама:
+   она у хаба одна, и заменить её можно только явно. */
+
+var importModel = null;
+
+var SEC_KIND = { tiles:'Плитки', chats:'Чаты', search:'Поиск', charts:'Схемы',
+                 tabs:'Переключатель', table:'Таблица', contacts:'Контакты' };
+
+function importStep(n){
+  $('import-step1').hidden = n !== 1;
+  $('import-ft1').hidden = n !== 1;
+  $('import-step2').hidden = n !== 2;
+  $('import-ft2').hidden = n !== 2;
+  $('import-sub').textContent = n === 1
+    ? 'Вставьте разметку существующей хаб-страницы — она разберётся на секции, плитки и контакты.'
+    : 'Отметьте, что забрать в этот хаб, или замените его целиком.';
+}
+
 function runImport(){
   var raw = $('import-in').value.trim();
   var err = $('import-err');
   if (!raw) { err.textContent = 'Вставьте HTML страницы.'; return; }
-  var m;
   try {
-    m = parseHubHtml(raw);
+    importModel = parseHubHtml(raw);
   } catch (e) {
     err.textContent = 'Не удалось разобрать: ' + e.message;
     return;
   }
   err.textContent = '';
-  adopt(m);
+  renderImportPick();
+  importStep(2);
+}
+
+function ipRow(key, label, type, accent, opts){
+  opts = opts || {};
+  return '<label class="ip-row' + (opts.child ? ' child' : '') + (opts.hero ? ' hero' : '') + '">' +
+    '<input type="checkbox" data-ip="' + att(key) + '"' + (opts.on ? ' checked' : '') + '>' +
+    '<span class="ip-stripe"' + (accent ? ' style="background:' + att(accent) + '"' : '') + '></span>' +
+    '<span class="ip-name">' + esc(label || 'Без названия') + '</span>' +
+    '<span class="ip-type">' + esc(type) + '</span></label>';
+}
+
+function renderImportPick(){
+  var m = importModel, h = '';
+  var hero = m.hero || {};
+  var heroName = [hero.titleMain, hero.titleAccent].filter(Boolean).join(' ') || hero.kicker || 'Шапка';
+  h += ipRow('hero', heroName, 'Шапка · заменит текущую', '', { hero:true });
+  (m.sections || []).forEach(function(sec, i){
+    h += ipRow(String(i), sec.title, (SEC_KIND[sec.type] || sec.type) + ' · ' + sectionSub(sec), sec.accent, { on:true });
+    if (sec.type === 'tabs') {
+      (sec.sections || []).forEach(function(sub, j){
+        h += ipRow(i + '.' + j, sub.title, (SEC_KIND[sub.type] || sub.type) + ' · ' + sectionSub(sub), sub.accent, { child:true, on:true });
+      });
+    }
+  });
+  $('ip-list').innerHTML = h;
+  var n = (m.sections || []).length;
+  $('ip-found').innerHTML = 'Нашёл <b>' + n + ' ' + plural(n, 'секцию', 'секции', 'секций') + '</b>' +
+    (m.docTitle ? ' в «' + esc(m.docTitle) + '»' : '');
+  updateImportPick();
+}
+
+/** Что отмечено: шапка и список секций. Переключатель целиком — если
+    отмечен он сам; иначе его отмеченные разделы идут отдельными секциями. */
+function importPicked(){
+  var box = $('ip-list'), m = importModel;
+  var on = function(k){ var el = box.querySelector('[data-ip="' + k + '"]'); return !!(el && el.checked); };
+  var out = { hero: on('hero'), sections: [] };
+  (m.sections || []).forEach(function(sec, i){
+    if (on(String(i))) { out.sections.push(sec); return; }
+    if (sec.type === 'tabs') {
+      (sec.sections || []).forEach(function(sub, j){ if (on(i + '.' + j)) out.sections.push(sub); });
+    }
+  });
+  return out;
+}
+
+function updateImportPick(){
+  var p = importPicked();
+  var n = p.sections.length + (p.hero ? 1 : 0);
+  var b = $('ip-add-sel');
+  b.textContent = 'Добавить выбранное' + (n ? ' (' + n + ')' : '');
+  b.disabled = !n;
+  var all = $('ip-list').querySelectorAll('[data-ip]');
+  var every = [].every.call(all, function(c){ return c.checked; });
+  $('ip-all').textContent = every ? 'Снять все' : 'Выбрать все';
+}
+
+$('ip-list').addEventListener('change', function(e){
+  var k = e.target.dataset.ip;
+  if (!k) return;
+  var box = this;
+  if (/^\d+$/.test(k)) {
+    /* Переключатель тянет за собой свои разделы */
+    box.querySelectorAll('[data-ip^="' + k + '."]').forEach(function(c){ c.checked = e.target.checked; });
+  } else if (k.indexOf('.') > 0) {
+    var parent = box.querySelector('[data-ip="' + k.split('.')[0] + '"]');
+    var kids = box.querySelectorAll('[data-ip^="' + k.split('.')[0] + '."]');
+    if (parent) parent.checked = [].every.call(kids, function(c){ return c.checked; });
+  }
+  updateImportPick();
+});
+$('ip-all').addEventListener('click', function(){
+  var all = $('ip-list').querySelectorAll('[data-ip]');
+  var every = [].every.call(all, function(c){ return c.checked; });
+  [].forEach.call(all, function(c){ c.checked = !every; });
+  updateImportPick();
+});
+$('ip-back').addEventListener('click', function(){ importStep(1); });
+
+$('ip-replace').addEventListener('click', function(){
+  var m = importModel;
+  if (!m) return;
+  adopt(JSON.parse(JSON.stringify(m)));
   scheduleSave();
   closeOv();
   var custom = Object.keys(m.lib.icons).length + Object.keys(m.lib.badges).length + m.lib.colors.length;
   toast('Импортировано: ' + m.sections.length + ' секц.' + (custom ? ', в библиотеку добавлено ' + custom : ''));
+});
+$('ip-add-all').addEventListener('click', function(){
+  if (importModel) addImported({ hero:false, sections: importModel.sections || [] });
+});
+$('ip-add-sel').addEventListener('click', function(){
+  if (importModel) addImported(importPicked());
+});
+
+/** Обход секций вместе с вложенными в переключатель. */
+function eachSection(list, fn){
+  (list || []).forEach(function(sec){
+    fn(sec);
+    if (sec.type === 'tabs') eachSection(sec.sections, fn);
+  });
+}
+
+/** Библиотека импортированной страницы вливается в текущую: берём
+    только то, чем пользуются добавленные блоки. Ключ уже занят чем-то
+    другим — свой элемент хаба не трогаем, а пришедший кладём под
+    новым ключом и переписываем ссылки на него в добавленных блоках. */
+function mergeImportLib(src, sections, hero){
+  src = src || {};
+  var l = lib();
+  var used = { icons:{}, badges:{}, chatBadges:{} };
+  eachSection(sections, function(sec){
+    (sec.tiles || []).forEach(function(t){
+      if (t.icon) used.icons[t.icon] = 1;
+      if (t.badge) used.badges[t.badge] = 1;
+    });
+    (sec.chats || []).forEach(function(c){ if (c.kind) used.chatBadges[c.kind] = 1; });
+  });
+  Object.keys(used.badges).forEach(function(k){
+    var b = (src.badges || {})[k];
+    if (b && b.icon) used.icons[b.icon] = 1;
+  });
+
+  var ren = { icons:{}, badges:{}, chatBadges:{} }, added = 0;
+  var same = function(a, b){ return JSON.stringify(a) === JSON.stringify(b); };
+  ['icons', 'badges', 'chatBadges'].forEach(function(kind){
+    var from = src[kind] || {};
+    if (!l[kind]) l[kind] = {};
+    Object.keys(used[kind]).forEach(function(k){
+      if (!from[k]) return;
+      var item = JSON.parse(JSON.stringify(from[k]));
+      if (item.icon && ren.icons[item.icon]) item.icon = ren.icons[item.icon];
+      if (!l[kind][k]) { l[kind][k] = item; added++; return; }
+      if (same(l[kind][k], item)) return;
+      var n = 2;
+      while (l[kind][k + '-' + n]) n++;
+      ren[kind][k] = k + '-' + n;
+      l[kind][k + '-' + n] = item;
+      added++;
+    });
+  });
+  eachSection(sections, function(sec){
+    (sec.tiles || []).forEach(function(t){
+      if (ren.icons[t.icon]) t.icon = ren.icons[t.icon];
+      if (ren.badges[t.badge]) t.badge = ren.badges[t.badge];
+    });
+    (sec.chats || []).forEach(function(c){ if (ren.chatBadges[c.kind]) c.kind = ren.chatBadges[c.kind]; });
+  });
+
+  var text = JSON.stringify([sections, hero || null]).toLowerCase();
+  (src.colors || []).forEach(function(c){
+    if (text.indexOf(String(c).toLowerCase()) < 0) return;
+    if (ACCENTS.indexOf(c) < 0 && l.colors.indexOf(c) < 0) { l.colors.push(c); added++; }
+  });
+  return added;
+}
+
+function addImported(pick){
+  var sections = JSON.parse(JSON.stringify(pick.sections || []));
+  var hero = pick.hero ? JSON.parse(JSON.stringify(importModel.hero)) : null;
+  if (!sections.length && !hero) return;
+  /* новые id: блоки могли прийти из этого же хаба */
+  sections.forEach(reid);
+  normalizeSections(sections);
+  var added = mergeImportLib(importModel.lib, sections, hero);
+  if (hero) model.hero = hero;
+  sections.forEach(function(sec){ model.sections.push(sec); });
+  selId = sections.length ? 's:' + sections[0].id : 'hero';
+  commit(true);
+  closeOv();
+  var parts = [];
+  if (sections.length) parts.push(sections.length + ' ' + plural(sections.length, 'секция', 'секции', 'секций'));
+  if (hero) parts.push('шапка');
+  toast('Добавлено: ' + parts.join(' и ') + (added ? ', в библиотеку — ' + added : ''));
 }
 
 $('code-copy').addEventListener('click', function(){
@@ -8474,6 +8691,7 @@ $('btn-export').addEventListener('click', showCode);
 $('btn-lib').addEventListener('click', function(){ renderLib(); openOv('ov-lib'); });
 $('btn-import').addEventListener('click', function(){
   $('import-err').textContent = '';
+  importStep(1);
   openOv('ov-import');
   setTimeout(function(){ $('import-in').focus(); }, 60);
 });
