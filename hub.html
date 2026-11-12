@@ -43,6 +43,7 @@ html,body{height:100%;font-family:'Geist',system-ui,sans-serif;background:var(--
 .hdr-right{margin-left:auto;display:flex;align-items:center;gap:5px}
 .btn{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:600;border:1px solid var(--b2);background:var(--surface);color:var(--t1);cursor:pointer;transition:background .12s,border-color .12s;font-family:'Geist',sans-serif;white-space:nowrap;line-height:1;text-decoration:none}
 .btn:hover{background:var(--s2)}
+.btn[hidden],.modal-ft[hidden],.modal-bd[hidden]{display:none}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.primary:hover{background:#2563eb}
 .btn.danger{color:#dc2626;border-color:rgba(220,38,38,.22)}
@@ -211,6 +212,18 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
 .lib-empty{font-size:12px;color:var(--t3);line-height:1.7;padding:4px 2px 10px}
 #import-in{width:100%;height:230px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;line-height:1.5;background:var(--s2);border:1px solid var(--b1);border-radius:9px;padding:11px;color:var(--t1);resize:vertical;outline:none}
 #import-in:focus{border-color:var(--accent)}
+.ip-bar{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12px;color:var(--t2)}
+.ip-bar b{color:var(--t1);font-weight:600}
+.ip-all{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--accent);background:none;border:0;cursor:pointer;padding:2px 0;font-family:inherit}
+.ip-list{display:flex;flex-direction:column;gap:5px;max-height:52vh;overflow-y:auto}
+.ip-row{display:flex;align-items:center;gap:9px;padding:8px 10px;background:var(--s2);border:1px solid var(--b1);border-radius:8px;cursor:pointer;font-size:12.5px}
+.ip-row:hover{border-color:var(--b3)}
+.ip-row input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;margin:0}
+.ip-row.child{margin-left:26px;padding:6px 10px}
+.ip-row.hero{background:var(--surface)}
+.ip-stripe{width:3px;height:16px;border-radius:2px;flex-shrink:0;background:var(--b3)}
+.ip-name{font-weight:600;color:var(--t1);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ip-type{margin-left:auto;font-size:11px;color:var(--t3);white-space:nowrap;flex-shrink:0}
 .import-note{font-size:11.5px;line-height:1.6;color:var(--t2);background:var(--s2);border:1px solid var(--b1);border-left:2.5px solid var(--accent);border-radius:8px;padding:9px 11px;margin-bottom:11px}
 
 /* ── РЕДАКТОР ПОИСКА ────────────────────────────────
@@ -234,6 +247,13 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
 .se-sw{width:18px;height:18px;border-radius:5px;cursor:pointer;border:2px solid transparent;padding:0;flex-shrink:0}
 .se-sw.on{border-color:var(--t1)}
 .se-add{width:100%;justify-content:center;margin-top:12px}
+.se-subs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.se-sub{border:1px solid var(--b1);border-radius:9px;padding:8px 9px 9px;background:var(--surface)}
+.se-sub .se-card-hd{margin-bottom:7px}
+.se-sub .se-card-hd input[type=text]{background:var(--s2)}
+.se-sub textarea{background:var(--s2);min-height:84px}
+.se-sub-mark{width:9px;height:9px;border-radius:50%;border:2px solid;flex-shrink:0;box-sizing:border-box}
+.se-add-sub{width:100%;justify-content:center;margin-top:9px;font-size:12px}
 .se-sum{margin-right:auto;font-size:11.5px;color:var(--t3)}
 .se-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:18px;align-items:start}
 .se-syn{min-height:340px;font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;line-height:1.8}
@@ -379,6 +399,10 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           Секция поиска
         </button>
+        <button class="btn" id="paste-search" hidden>
+          <svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><circle cx="11" cy="13" r="3"/><path d="m16 18-2.8-2.8"/></svg>
+          <span>Вставить поисковик</span>
+        </button>
         <button class="btn" id="add-table">
           <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
           Секция-таблица
@@ -438,9 +462,9 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
   <div class="modal" style="max-width:760px">
     <div class="modal-hd">
       <h3>Импорт HTML</h3>
-      <p>Вставьте разметку существующей хаб-страницы — она разберётся на секции, плитки и контакты.</p>
+      <p id="import-sub">Вставьте разметку существующей хаб-страницы — она разберётся на секции, плитки и контакты.</p>
     </div>
-    <div class="modal-bd">
+    <div class="modal-bd" id="import-step1">
       <div class="import-note">
         Страницы, выгруженные отсюда, возвращаются один в один — вместе с библиотекой цветов, бейджей и иконок.
         Хабы, свёрстанные руками, разбираются по структуре дизайн-системы: незнакомые иконки и цвета
@@ -449,9 +473,23 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
       <textarea id="import-in" spellcheck="false" placeholder="&lt;!doctype html&gt; ..."></textarea>
       <div id="import-err" class="insp-empty" style="margin-top:9px"></div>
     </div>
-    <div class="modal-ft">
+    <div class="modal-bd" id="import-step2" hidden>
+      <div class="ip-bar">
+        <span id="ip-found"></span>
+        <button class="ip-all" id="ip-all" type="button">Выбрать все</button>
+      </div>
+      <div class="ip-list" id="ip-list"></div>
+      <div class="hintbox" style="margin-top:10px">«Добавить» ставит блоки в конец этого хаба, ничего не удаляя; правку можно отменить через Ctrl+Z. Шапка добавляется, только если её отметить, — она заменит текущую. «Заменить хаб целиком» открывает страницу вместо текущего хаба, как раньше.</div>
+    </div>
+    <div class="modal-ft" id="import-ft1">
       <button class="btn" data-close>Отмена</button>
-      <button class="btn primary" id="import-go">Разобрать и открыть</button>
+      <button class="btn primary" id="import-go">Разобрать</button>
+    </div>
+    <div class="modal-ft" id="import-ft2" hidden>
+      <button class="btn" id="ip-back" style="margin-right:auto">← Назад</button>
+      <button class="btn danger" id="ip-replace">Заменить хаб целиком</button>
+      <button class="btn" id="ip-add-all">Добавить всё</button>
+      <button class="btn primary" id="ip-add-sel">Добавить выбранное</button>
     </div>
   </div>
 </div>
@@ -490,6 +528,8 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     <div class="modal-bd" id="search-body"></div>
     <div class="modal-ft">
       <span class="se-sum" id="search-sum"></span>
+      <button class="btn" id="se-copy" title="Разделы, ссылки, синонимы и настройки — чтобы вставить в другой хаб">Скопировать поисковик</button>
+      <button class="btn" id="se-paste" hidden title="Добавить к этому поисковику разделы и синонимы из скопированного">Добавить разделы из скопированного</button>
       <button class="btn primary" data-close>Готово</button>
     </div>
   </div>
@@ -970,6 +1010,10 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     .kb-chip.on .kb-count { color: rgba(255,255,255,.75); }
     .kb-chip.on .kb-dot { background: rgba(255,255,255,.85) !important; }
     .kb-chip.kb-reset { color: var(--hub-soft); }
+    /* Подразделы — второй строкой под разделами, чуть мельче. */
+    .kb-subchips { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+    .kb-chip-sub { padding: 4px 10px 4px 9px; font-size: 12px; }
+    .kb-chip-sub .kb-dot { width: 6px; height: 6px; }
 
     /* Сборка индекса показывается одной полоской прогресса: сколько
        в индексе страниц, слов и основ — забота автора, а не читателя. */
@@ -1002,6 +1046,7 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     .kb-result:hover, .kb-result.sel { border-color: var(--hub-accent); box-shadow: 0 1px 2px rgba(0,0,0,.05); transform: translateX(2px); }
     .kb-result-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     .kb-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #fff; }
+    .kb-badge-sub { margin-left: 6px; padding-left: 6px; border-left: 1px solid rgba(255,255,255,.5); font-weight: 600; }
     .kb-title { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 600; color: var(--hub-text); line-height: 1.35; }
     .kb-result:hover .kb-title { color: var(--hub-accent); }
     .kb-hits { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--hub-soft); font-variant-numeric: tabular-nums; }
@@ -1017,11 +1062,57 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     .kb-empty p { margin-top: 8px; font-size: 13px; color: var(--hub-soft); max-width: 460px; margin-left: auto; margin-right: auto; }
     .kb-skeleton { height: 78px; border-radius: 10px; background: var(--hub-card); animation: kbpulse 1.4s ease-in-out infinite; margin-top: 10px; }
     @keyframes kbpulse { 0%,100% { opacity: 1 } 50% { opacity: .55 } }
+    /* ── Каталог ─────────────────────────────────────────
+       Все статьи модуля карточками, по разделам и подразделам.
+       Карточка — родня плитки чата: те же граница, радиус, тень
+       и подъём по наведению; цвет раздела — полоской сверху. */
+    .kb-cat { display: flex; flex-direction: column; gap: 22px; padding-bottom: 2px; }
+    .kb-cat-top { font-size: 12.5px; color: var(--hub-soft); }
+    .kb-cat-top b { font-weight: 700; color: var(--hub-text); font-variant-numeric: tabular-nums; }
+    .kb-cat-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .kb-cat-stripe { width: 4px; height: 18px; border-radius: 999px; background: var(--kb-c); flex-shrink: 0; }
+    .kb-cat-head h4 { margin: 0; font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--hub-text); }
+    .kb-cat .kb-count { font-size: 11px; font-weight: 600; color: var(--hub-soft); font-variant-numeric: tabular-nums; letter-spacing: 0; text-transform: none; }
+    .kb-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .kb-cat-grid + .kb-cat-sub { margin-top: 16px; }
+    .kb-cat-sub + .kb-cat-sub { margin-top: 16px; }
+    .kb-cat-sub { padding-left: 14px; border-left: 2px solid var(--hub-line); }
+    .kb-cat-subhead {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--hub-muted);
+    }
+    .kb-cat-subhead::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: var(--kb-c); flex-shrink: 0; }
+    .kb-card {
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; gap: 8px; min-height: 108px;
+      padding: 15px 16px 13px;
+      background: var(--hub-tile); color: inherit; text-decoration: none;
+      border: 1px solid var(--hub-line); border-radius: 8px;
+      transition: border-color 200ms cubic-bezier(.4,0,.2,1), box-shadow 200ms cubic-bezier(.4,0,.2,1), transform 200ms cubic-bezier(.4,0,.2,1);
+    }
+    .kb-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--kb-c); }
+    .kb-card:hover, .kb-card.sel { border-color: var(--hub-accent); box-shadow: var(--hub-shadow-hv); transform: translateY(-2px); }
+    .kb-card:focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 2px; }
+    .kb-card-title {
+      font-family: 'Unbounded', sans-serif; font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--hub-text);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      transition: color 200ms cubic-bezier(.4,0,.2,1);
+    }
+    .kb-card:hover .kb-card-title, .kb-card.sel .kb-card-title { color: var(--hub-accent); }
+    .kb-card-text {
+      font-size: 12.5px; line-height: 1.5; color: var(--hub-muted);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .kb-card-text.ph { color: var(--hub-soft); font-style: italic; }
+    .kb-card-cta { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--hub-accent); }
+    .kb-card-cta svg { width: 14px; height: 14px; transition: transform 200ms cubic-bezier(.4,0,.2,1); }
+    .kb-card:hover .kb-card-cta svg { transform: translateX(3px); }
+
     .kb-kbd { font-family: ui-monospace, 'JetBrains Mono', Consolas, monospace; font-size: 11px; padding: 1px 5px; border: 1px solid var(--hub-line); border-radius: 4px; color: var(--hub-soft); }
 
     @media (prefers-reduced-motion: reduce) {
       .kb-root * { transition: none !important; animation: none !important; }
-      .kb-result:hover, .kb-result.sel { transform: none; }
+      .kb-result:hover, .kb-result.sel, .kb-card:hover, .kb-card.sel { transform: none; }
     }
     @media (max-width: 640px) {
       .kb-input { padding-right: 46px; }
@@ -2723,7 +2814,7 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     };
   }
 
-  function fetchPage(CFG, url, groups){
+  function fetchPage(CFG, url, groups, subs){
     var ref = parseUrl(url);
     if (!ref) return Promise.reject(new Error('Не разобрал ссылку'));
     return fetchTimeout(apiUrl(CFG, ref), { credentials:'include', headers:{ 'Accept':'application/json' } }, CFG.timeoutMs)
@@ -2746,10 +2837,22 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
         return Promise.all(rest).then(function(htmls){
           htmls.forEach(function(h){ if (h) ex.addHtml(h); });
           var out = ex.result();
-          return { id:page.id, url:url, title:page.title, groups:groups,
+          return { id:page.id, url:url, title:page.title, groups:groups, subs:subs || [],
                    text:out.text, headings:out.headings };
         });
       });
+  }
+
+  /* Название страницы из ссылки — только для превью в конструкторе. */
+  function guessTitle(u){
+    var m = u.match(/\/pages\/\d+\/([^?#\/]+)/) || u.match(/\/display\/[^\/?#]+\/([^?#\/]+)/);
+    if (m) {
+      var t = m[1].replace(/\+/g, ' ');
+      try { t = decodeURIComponent(t); } catch(e){}
+      return t;
+    }
+    m = u.match(/pageId=(\d+)/) || u.match(/\/pages\/(\d+)/);
+    return m ? 'Страница ' + m[1] : u;
   }
 
   /* ══ Экземпляр модуля ══════════════════════════════ */
@@ -2773,67 +2876,130 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     var elNote = q('kb-note'), elNoteText = q('kb-note-text');
     var elFix = q('kb-fix'), elResults = q('kb-results');
 
-    var PAGES = [], IX = null, activeGroups = {}, selected = -1, exactMode = false;
+    var PAGES = [], IX = null, activeGroups = {}, activeSubs = {}, selected = -1, exactMode = false;
     var CACHE_KEY = 'studio-kb:v1:' + (CFG.key || 'kb');
+    /* Вид модуля: 'bar' — строка, выдача только по запросу;
+       'catalog' — по клику в строку сразу видны все статьи по разделам. */
+    var CATALOG = CFG.view === 'catalog';
+    var BY_KEY = {}, soloGroup = null;
 
     function sync(){ if (window.hubSyncHeight) window.hubSyncHeight(); }
 
-    /* ── Разделы ── */
+    /* ── Разделы и подразделы ──
+       В разделе лежат и свои ссылки, и подразделы со своими.
+       Страница подраздела принадлежит и ему, и разделу. */
+    CFG.groups.forEach(function(g){ g.subs = Array.isArray(g.subs) ? g.subs : []; });
+
     function groupById(id){
       for (var i = 0; i < CFG.groups.length; i++) if (CFG.groups[i].id === id) return CFG.groups[i];
-      return { id:id, name:id, color:'#8492AA' };
+      return { id:id, name:id, color:'#8492AA', subs:[] };
+    }
+    function ownerOf(subId){
+      for (var i = 0; i < CFG.groups.length; i++) {
+        for (var k = 0; k < CFG.groups[i].subs.length; k++) if (CFG.groups[i].subs[k].id === subId) return CFG.groups[i];
+      }
+      return null;
     }
     function inGroup(p, id){ return (p.groups || []).indexOf(id) !== -1; }
-
-    /* Какой раздел показывать на плашке результата: если включён
-       фильтр — тот, по которому страница прошла. */
-    function badgeGroup(p){
-      var picked = Object.keys(activeGroups);
-      for (var i = 0; i < picked.length; i++) if (inGroup(p, picked[i])) return picked[i];
-      return (p.groups || [])[0];
+    function inSub(p, id){ return (p.subs || []).indexOf(id) !== -1; }
+    function pickedSubs(g){ return g.subs.filter(function(sb){ return activeSubs[sb.id]; }); }
+    function countIn(test){ return PAGES.filter(test).length; }
+    function liveSubs(g){
+      return g.subs.filter(function(sb){ return PAGES.some(function(p){ return inSub(p, sb.id); }); });
     }
-    function groupFilter(d){
+
+    /* Ключ страницы: один и тот же id под разными адресами — одна страница. */
+    function pageKey(u){
+      u = String(u).trim();
+      var ref = parseUrl(u);
+      return ref && ref.kind === 'id' ? ref.id : u;
+    }
+    function indexByKey(){
+      BY_KEY = {};
+      PAGES.forEach(function(p){ BY_KEY[pageKey(p.url)] = p; });
+    }
+
+    /* Плашка результата: раздел, по которому страница прошла фильтр,
+       и подраздел, если страница лежит в нём. */
+    function badgeOf(p){
+      var picked = Object.keys(activeGroups), gid = null, i;
+      for (i = 0; i < picked.length; i++) if (inGroup(p, picked[i])) { gid = picked[i]; break; }
+      if (!gid) gid = (p.groups || [])[0];
+      var g = groupById(gid), sub = null;
+      for (i = 0; i < g.subs.length && !sub; i++) if (activeSubs[g.subs[i].id] && inSub(p, g.subs[i].id)) sub = g.subs[i];
+      for (i = 0; i < g.subs.length && !sub; i++) if (inSub(p, g.subs[i].id)) sub = g.subs[i];
+      return { g:g, sub:sub };
+    }
+    function passes(p){
       var picked = Object.keys(activeGroups);
       if (!picked.length) return true;
-      for (var i = 0; i < picked.length; i++) if (inGroup(d.ref, picked[i])) return true;
+      for (var i = 0; i < picked.length; i++) {
+        var ps = pickedSubs(groupById(picked[i]));
+        if (ps.length) { if (ps.some(function(sb){ return inSub(p, sb.id); })) return true; }
+        else if (inGroup(p, picked[i])) return true;
+      }
       return false;
+    }
+    function groupFilter(d){ return passes(d.ref); }
+
+    function chipHtml(kind, id, name, color, n, on){
+      return '<button type="button" class="kb-chip' + (kind === 'sub' ? ' kb-chip-sub' : '') + (on ? ' on' : '') +
+             '" data-' + kind + '="' + esc(id) + '"' + (on ? ' style="background:' + esc(color) + '"' : '') + '>' +
+             '<span class="kb-dot" style="background:' + esc(color) + '"></span>' +
+             esc(name) + ' <span class="kb-count">' + n + '</span></button>';
     }
 
     function renderChips(){
-      var html = '', any = false;
       var live = CFG.groups.filter(function(g){
         return PAGES.some(function(p){ return inGroup(p, g.id); });
       });
+      soloGroup = live.length === 1 ? live[0] : null;
+      var html = '', subs = '', any = false;
       /* Один раздел фильтровать не из чего: кнопка, которая ничего не
          меняет, — тот самый лишний элемент вокруг строки. */
-      if (live.length < 2) { elChips.innerHTML = ''; elHead.classList.add('bare'); return; }
-      elHead.classList.remove('bare');
-      CFG.groups.forEach(function(g){
-        var n = PAGES.filter(function(p){ return inGroup(p, g.id); }).length;
-        if (!n) return;
-        var on = activeGroups[g.id];
-        if (on) any = true;
-        html += '<button type="button" class="kb-chip' + (on ? ' on' : '') + '" data-group="' + esc(g.id) + '"' +
-                (on ? ' style="background:' + esc(g.color) + '"' : '') + '>' +
-                '<span class="kb-dot" style="background:' + esc(g.color) + '"></span>' +
-                esc(g.name) + ' <span class="kb-count">' + n + '</span></button>';
+      if (live.length > 1) {
+        live.forEach(function(g){
+          var on = !!activeGroups[g.id];
+          if (on) any = true;
+          html += chipHtml('group', g.id, g.name, g.color, countIn(function(p){ return inGroup(p, g.id); }), on);
+        });
+      }
+      /* Подразделы — второй строкой, у включённого раздела. Если раздел
+         всего один, его подразделы видны сразу. */
+      live.forEach(function(g){
+        if (!activeGroups[g.id] && g !== soloGroup) return;
+        var ls = liveSubs(g);
+        var total = countIn(function(p){ return inGroup(p, g.id); });
+        if (!ls.length) return;
+        if (ls.length === 1 && countIn(function(p){ return inSub(p, ls[0].id); }) >= total) return;
+        ls.forEach(function(sb){
+          var on = !!activeSubs[sb.id];
+          if (on) any = true;
+          subs += chipHtml('sub', sb.id, sb.name, g.color, countIn(function(p){ return inSub(p, sb.id); }), on);
+        });
       });
-      if (any) html += '<button type="button" class="kb-chip kb-reset" data-group="__reset">Сбросить</button>';
-      elChips.innerHTML = html;
+      if (!html && !subs) { elChips.innerHTML = ''; elHead.classList.add('bare'); return; }
+      elHead.classList.remove('bare');
+      var reset = any ? '<button type="button" class="kb-chip kb-reset" data-reset="1">Сбросить</button>' : '';
+      if (subs) elChips.innerHTML = html + '<div class="kb-subchips">' + subs + reset + '</div>';
+      else elChips.innerHTML = html + reset;
     }
 
     /* ── Сборка индекса ── */
     function allTargets(){
-      var out = [], byId = {};
+      var out = [], byKey = {};
+      function add(u, gid, sid){
+        u = String(u).trim();
+        if (!u) return;
+        var key = pageKey(u), t = byKey[key];
+        if (!t) { t = byKey[key] = { url:u, groups:[], subs:[] }; out.push(t); }
+        if (t.groups.indexOf(gid) === -1) t.groups.push(gid);
+        if (sid && t.subs.indexOf(sid) === -1) t.subs.push(sid);
+      }
       CFG.groups.forEach(function(g){
-        (g.pages || []).forEach(function(u){
-          u = String(u).trim();
-          if (!u) return;
-          var ref = parseUrl(u);
-          var key = ref && ref.kind === 'id' ? ref.id : u;
-          if (byId[key]) { byId[key].groups.push(g.id); return; }
-          byId[key] = { url:u, groups:[g.id] };
-          out.push(byId[key]);
+        (g.pages || []).forEach(function(u){ add(u, g.id); });
+        g.subs.forEach(function(sb){
+          (sb.pages || []).forEach(function(u){ add(u, g.id, sb.id); });
         });
       });
       return out;
@@ -2846,7 +3012,9 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
        индекса из кэша, перекачивать ради них страницы незачем. */
     function cacheSig(targets){
       return JSON.stringify([
-        targets.map(function(t){ return t.url + '|' + t.groups.join(','); }),
+        targets.map(function(t){
+          return t.url + '|' + t.groups.join(',') + (t.subs.length ? '|' + t.subs.join(',') : '');
+        }),
         CFG.base || '', CFG.useStorage ? 1 : 0, CFG.followIframes ? 1 : 0
       ]);
     }
@@ -2868,6 +3036,7 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     function ready(){
       elRefresh.classList.remove('busy');
       elNote.classList.remove('on');
+      indexByKey();
       renderChips();
       render();
     }
@@ -2887,6 +3056,7 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
       if (!targets.length) {
         PAGES = [];
         IX = makeIndex([], CFG.synonyms);
+        indexByKey();
         renderChips();
         render();
         return;
@@ -2916,7 +3086,7 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
       function next(){
         if (!queue.length) return Promise.resolve();
         var t = queue.shift();
-        return fetchPage(CFG, t.url, t.groups)
+        return fetchPage(CFG, t.url, t.groups, t.subs)
           .then(function(p){ ok.push(p); })
           .catch(function(){ /* нет доступа или битая ссылка — молча пропускаем */ })
           .then(function(){
@@ -3024,12 +3194,82 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
       elFix.classList.add('on');
     }
 
-    /* Пустой запрос: список проиндексированных страниц не показываем —
-       модуль остаётся строкой поиска, а не оглавлением базы. */
+    /* Пустой запрос в виде «строка»: список проиндексированных страниц
+       не показываем — модуль остаётся строкой поиска, а не оглавлением.
+       В виде «каталог» вместо этого рисуется renderCatalog. */
     function renderIdle(){
       elResults.innerHTML = '<div class="kb-empty"><h3>Введите запрос</h3><p>' +
         esc(CFG.idle || 'Ищет по заголовкам, подзаголовкам и тексту страниц. Разделами сверху можно сузить поиск.') +
         '</p></div>';
+    }
+
+    /* ── Каталог: все статьи по разделам, без запроса ──
+       Порядок — как в редакторе, а не как страницы успели скачаться.
+       Недоступные читателю страницы в каталог не попадают. */
+    function excerpt(p){
+      var t = String(p.text || '').replace(/\s+/g, ' ').trim();
+      var title = String(p.title || '');
+      if (title && t.toLowerCase().indexOf(title.toLowerCase()) === 0) t = t.slice(title.length).trim();
+      if (t.length > 160) {
+        t = t.slice(0, 160);
+        var sp = t.lastIndexOf(' ');
+        if (sp > 100) t = t.slice(0, sp);
+        t = t.replace(/[\s,.;:—–-]+$/, '') + '…';
+      }
+      return t;
+    }
+    function cardList(urls){
+      var seen = {}, out = [];
+      (urls || []).forEach(function(u){
+        var k = pageKey(u);
+        if (seen[k] || !BY_KEY[k]) return;
+        seen[k] = 1;
+        out.push(BY_KEY[k]);
+      });
+      return out;
+    }
+    function cardHtml(p){
+      var txt = CFG.cardText === false ? '' : excerpt(p);
+      var ph = !txt && KB_DEMO && CFG.cardText !== false;
+      return '<a class="kb-card" href="' + esc(p.url) + '" data-url="' + esc(p.url) + '">' +
+               '<span class="kb-card-title">' + esc(p.title || 'Без названия') + '</span>' +
+               (txt ? '<span class="kb-card-text">' + esc(txt) + '</span>' : '') +
+               (ph ? '<span class="kb-card-text ph">Здесь будет начало статьи</span>' : '') +
+               '<span class="kb-card-cta">Открыть <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>' +
+             '</a>';
+    }
+    function renderCatalog(){
+      var picked = Object.keys(activeGroups), html = '', total = {};
+      CFG.groups.forEach(function(g){
+        if (picked.length && !activeGroups[g.id]) return;
+        var ps = pickedSubs(g);
+        var direct = ps.length ? [] : cardList(g.pages);
+        var subs = (ps.length ? ps : g.subs).map(function(sb){ return { sb:sb, list:cardList(sb.pages) }; })
+                                            .filter(function(x){ return x.list.length; });
+        if (!direct.length && !subs.length) return;
+        var own = {};
+        direct.forEach(function(p){ own[pageKey(p.url)] = 1; });
+        subs.forEach(function(x){ x.list.forEach(function(p){ own[pageKey(p.url)] = 1; }); });
+        Object.keys(own).forEach(function(k){ total[k] = 1; });
+        var n = Object.keys(own).length;
+
+        html += '<section class="kb-cat-group" style="--kb-c:' + esc(g.color) + '">' +
+                  '<div class="kb-cat-head"><span class="kb-cat-stripe"></span>' +
+                    '<h4>' + esc(g.name) + '</h4><span class="kb-count">' + n + '</span></div>';
+        if (direct.length) html += '<div class="kb-cat-grid">' + direct.map(cardHtml).join('') + '</div>';
+        subs.forEach(function(x){
+          html += '<div class="kb-cat-sub">' +
+                    '<div class="kb-cat-subhead">' + esc(x.sb.name) + ' <span class="kb-count">' + x.list.length + '</span></div>' +
+                    '<div class="kb-cat-grid">' + x.list.map(cardHtml).join('') + '</div>' +
+                  '</div>';
+        });
+        html += '</section>';
+      });
+      if (!html) { renderIdle(); return; }
+      var cnt = Object.keys(total).length;
+      elResults.innerHTML = '<div class="kb-cat">' +
+        '<div class="kb-cat-top"><b>' + cnt + '</b> ' + plural(cnt, 'статья', 'статьи', 'статей') +
+        ' — начните печатать, чтобы искать по тексту</div>' + html + '</div>';
     }
 
     function render(){
@@ -3040,7 +3280,7 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
 
       if (!query) {
         renderFix(null, false);
-        renderIdle();
+        if (CATALOG) renderCatalog(); else renderIdle();
         elPanelBody.scrollTop = 0;
         sync();
         return;
@@ -3062,14 +3302,15 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
 
       var html = '';
       res.results.forEach(function(r, idx){
-        var g = groupById(badgeGroup(r.doc.ref));
+        var bg = badgeOf(r.doc.ref), g = bg.g;
         /* Если запрос целиком нашёлся в названии, статья и так про это —
            отрывки только зашумляют выдачу. */
         var sn = r.titleFull ? [] : snippets(r, CFG.snippets);
         var titleTok = tokenize(r.doc.ref.title);
         html += '<a class="kb-result" href="' + esc(r.doc.ref.url) + '" data-idx="' + idx + '" data-url="' + esc(r.doc.ref.url) + '">' +
                   '<div class="kb-result-head">' +
-                    '<span class="kb-badge" style="background:' + esc(g.color) + '">' + esc(g.name) + '</span>' +
+                    '<span class="kb-badge" style="background:' + esc(g.color) + '">' + esc(g.name) +
+                      (bg.sub ? '<span class="kb-badge-sub">' + esc(bg.sub.name) + '</span>' : '') + '</span>' +
                     '<span class="kb-title">' + markup(r.doc.ref.title, titleTok, r.matched, 0, r.doc.ref.title.length) + '</span>' +
                     '<span class="kb-hits">' + (r.titleFull
                         ? 'в названии'
@@ -3118,10 +3359,23 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     elChips.addEventListener('click', function(e){
       var chip = e.target.closest('.kb-chip');
       if (!chip) return;
-      var id = chip.getAttribute('data-group');
-      if (id === '__reset') activeGroups = {};
-      else if (activeGroups[id]) delete activeGroups[id];
-      else activeGroups[id] = true;
+      if (chip.hasAttribute('data-reset')) { activeGroups = {}; activeSubs = {}; }
+      else if (chip.hasAttribute('data-sub')) {
+        var sid = chip.getAttribute('data-sub'), owner = ownerOf(sid);
+        if (activeSubs[sid]) delete activeSubs[sid]; else activeSubs[sid] = true;
+        /* Подраздел фильтрует внутри своего раздела. Когда раздел один
+           и своей кнопки у него нет, он включается вместе с подразделом. */
+        if (owner) {
+          if (pickedSubs(owner).length) activeGroups[owner.id] = true;
+          else if (owner === soloGroup) delete activeGroups[owner.id];
+        }
+      } else {
+        var id = chip.getAttribute('data-group');
+        if (activeGroups[id]) {
+          delete activeGroups[id];
+          groupById(id).subs.forEach(function(sb){ delete activeSubs[sb.id]; });
+        } else activeGroups[id] = true;
+      }
       renderChips();
       render();
     });
@@ -3134,7 +3388,7 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     });
 
     elResults.addEventListener('click', function(e){
-      var a = e.target.closest('.kb-result');
+      var a = e.target.closest('.kb-result, .kb-card');
       if (!a) return;
       e.preventDefault();
       var anchor = e.target.closest('.kb-anchor');
@@ -3166,7 +3420,7 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
        отработать раньше, поэтому гасим событие на подходе. */
     elRefresh.addEventListener('mousedown', function(e){ e.stopPropagation(); });
     elRefresh.addEventListener('click', function(){
-      activeGroups = {};
+      activeGroups = {}; activeSubs = {};
       store.set(CACHE_KEY, '');
       build(true);
     });
@@ -3178,7 +3432,7 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
         return;
       }
       if (!elPanel.classList.contains('on')) return;
-      var items = elResults.querySelectorAll('.kb-result');
+      var items = elResults.querySelectorAll('.kb-result, .kb-card');
       if (!items.length) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
@@ -3196,10 +3450,25 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     /* В конструкторе индекс не собираем: страницы Confluence лежат на
        другом домене и без сессии не отдаются. Показываем разделы и
        раскрытую панель, чтобы модуль можно было рассмотреть. */
+    if (KB_DEMO && CATALOG) {
+      /* Каталог в превью: настоящих заголовков нет, берём их из ссылок. */
+      PAGES = allTargets().map(function(t){
+        return { url:t.url, title:guessTitle(t.url), groups:t.groups, subs:t.subs, text:'', headings:[] };
+      });
+      indexByKey();
+      elPanel.classList.add('on');
+      elShell.classList.add('open');
+      renderChips();
+      elNote.classList.add('on');
+      elNoteText.textContent = 'Превью каталога: названия взяты из ссылок, на странице будут настоящие заголовки и начало текста. Индекс собирается только на опубликованной странице.';
+      if (PAGES.length) renderCatalog();
+      else elResults.innerHTML = '<div class="kb-empty"><h3>Каталог пуст</h3><p>Добавьте ссылки в разделы — здесь появятся карточки статей.</p></div>';
+      return;
+    }
     if (KB_DEMO) {
       var chips = CFG.groups.length < 2 ? '' : CFG.groups.map(function(g){
         return '<button type="button" class="kb-chip"><span class="kb-dot" style="background:' + esc(g.color) + '"></span>' +
-               esc(g.name) + ' <span class="kb-count">' + (g.pages || []).length + '</span></button>';
+               esc(g.name) + ' <span class="kb-count">' + allTargets().filter(function(t){ return t.groups.indexOf(g.id) !== -1; }).length + '</span></button>';
       }).join('');
       elPanel.classList.add('on');
       elShell.classList.add('open');
@@ -4443,17 +4712,28 @@ function newChatsSection(){
   return { id:uid('s'), type:'chats', title:'Чаты направления',
            accent:ACCENTS[0], grid:'320', chats:[newChat('Первый чат')] };
 }
-/* Раздел поисковика: имя, цвет плашки и список ссылок на страницы,
-   которые в него попадают. Одна страница может стоять в нескольких. */
+/* Раздел поисковика: имя, цвет плашки, свои ссылки на страницы и
+   подразделы со своими ссылками. Одна страница может стоять в
+   нескольких разделах и подразделах. Цвет подраздел берёт у раздела. */
 function newSearchGroup(n){
   return { id:uid('q'), name:n || 'Новый раздел',
-           color:ACCENTS[Math.floor(Math.random()*ACCENTS.length)], pages:[] };
+           color:ACCENTS[Math.floor(Math.random()*ACCENTS.length)], pages:[], subs:[] };
+}
+function newSearchSub(n){
+  return { id:uid('u'), name:n || 'Новый подраздел', pages:[] };
+}
+/** Все ссылки раздела — свои и из подразделов. */
+function searchGroupPages(g){
+  var out = (g.pages || []).slice();
+  (g.subs || []).forEach(function(sb){ out = out.concat(sb.pages || []); });
+  return out;
 }
 function newSearchSection(){
   return { id:uid('s'), type:'search', title:'Поиск по базе знаний',
            accent:ACCENTS[2],
            placeholder:'Поиск по базе знаний: лимиты, статусы, шаблоны ответов',
            idle:'Ищет по заголовкам, подзаголовкам и тексту страниц. Разделами сверху можно сузить поиск.',
+           view:'bar', cardText:true,
            panelHeight:460, base:'', cacheHours:6, snippets:3,
            useStorage:false, followIframes:false,
            groups:[ newSearchGroup('Первый раздел') ],
@@ -4761,6 +5041,10 @@ function switchSectionHtml(s, editing, activeTab){
    скриптом и раскрывается панелью поверх страницы. Настройки лежат
    рядом с модулем — так страница остаётся самодостаточной, а импорт
    возвращает поисковик вместе с разделами и синонимами. */
+function cleanLinks(list){
+  return (list || []).map(function(u){ return String(u).trim(); })
+                     .filter(function(u){ return !!u; });
+}
 function searchHtml(s, editing){
   var cfg = {
     key: s.id,
@@ -4776,10 +5060,14 @@ function searchHtml(s, editing){
     snippets: Number(s.snippets) || 3,
     panelHeight: Number(s.panelHeight) || 460,
     idle: s.idle || '',
+    view: s.view === 'catalog' ? 'catalog' : 'bar',
+    cardText: s.cardText !== false,
     groups: (s.groups || []).map(function(g){
-      return { id:g.id, name:g.name, color:g.color,
-               pages: (g.pages || []).map(function(u){ return String(u).trim(); })
-                                     .filter(function(u){ return !!u; }) };
+      var out = { id:g.id, name:g.name, color:g.color, pages: cleanLinks(g.pages) };
+      if ((g.subs || []).length) {
+        out.subs = g.subs.map(function(sb){ return { id:sb.id, name:sb.name, pages: cleanLinks(sb.pages) }; });
+      }
+      return out;
     }),
     synonyms: (s.synonyms || []).filter(function(row){ return row && row.length > 1; })
   };
@@ -5554,7 +5842,13 @@ function sectionRows(s, depth){
     s.groups.forEach(function(g){
       h += rowHtml('s:' + s.id, g.name, {
         child:true, depth:depth, acts:false, dot:g.color,
-        sub: (g.pages || []).length + ''
+        sub: searchGroupPages(g).length + ''
+      });
+      (g.subs || []).forEach(function(sb){
+        h += rowHtml('s:' + s.id, sb.name, {
+          child:true, depth:(depth || 0) + 1, acts:false,
+          sub: (sb.pages || []).length + ''
+        });
       });
     });
   } else if (s.type === 'tabs') {
@@ -5640,7 +5934,7 @@ function reid(o){
       r.c = c;
     });
   }
-  ['tiles','chats','charts','groups','people','stats','tabs','sections','rows'].forEach(function(k){
+  ['tiles','chats','charts','groups','subs','people','stats','tabs','sections','rows'].forEach(function(k){
     if (Array.isArray(o[k])) o[k].forEach(reid);
   });
 }
@@ -5806,14 +6100,23 @@ function renderInspector(){
       }
     }
     if (o.type === 'search') {
-      var pageN = (o.groups || []).reduce(function(a, g){ return a + (g.pages || []).length; }, 0);
+      var pageN = (o.groups || []).reduce(function(a, g){ return a + searchGroupPages(g).length; }, 0);
+      var subN = (o.groups || []).reduce(function(a, g){ return a + (g.subs || []).length; }, 0);
+      h += fLabel('Вид', 'что видно по клику в строку');
+      h += fSeg('view', o.view || 'bar', [['bar','Строка поиска'], ['catalog','Каталог статей']]);
+      h += '<div class="hintbox" style="margin-top:6px">' + (o.view === 'catalog'
+        ? 'По клику в строку раскрываются все статьи модуля карточками — по разделам и подразделам. Как только читатель начинает печатать, карточки сменяются выдачей поиска.'
+        : 'По клику в строку раскрывается пустая панель с подсказкой; статьи появляются, только когда читатель что-то ищет.') + '</div>';
       h += fLabel('Что уже настроено');
       h += '<div class="insp-sum">' +
              '<div><b>' + (o.groups || []).length + '</b> ' + plural((o.groups || []).length, 'раздел', 'раздела', 'разделов') + '</div>' +
+             (subN ? '<div><b>' + subN + '</b> ' + plural(subN, 'подраздел', 'подраздела', 'подразделов') + '</div>' : '') +
              '<div><b>' + pageN + '</b> ' + plural(pageN, 'ссылка', 'ссылки', 'ссылок') + '</div>' +
              '<div><b>' + (o.synonyms || []).length + '</b> ' + plural((o.synonyms || []).length, 'группа', 'группы', 'групп') + ' синонимов</div>' +
            '</div>';
       h += '<button class="btn primary" data-open-search="' + att(o.id) + '" style="width:100%;justify-content:center;margin-top:12px">Открыть редактор поиска</button>';
+      h += '<button class="btn" data-copy-search="' + att(o.id) + '" style="width:100%;justify-content:center;margin-top:6px" title="Разделы, ссылки, синонимы и настройки — чтобы вставить в другой хаб">' +
+           SVG_DUP + ' Скопировать поисковик</button>';
       h += '<div class="hintbox">На странице модуль — это одна строка: ни заголовка секции, ни полоски, ни подписи вокруг неё не рисуется. Разделы, ссылки, синонимы и настройки правятся в окне на весь экран.</div>';
     } else if (o.type === 'table') {
       h += fLabel('Вид') + fSeg('view', o.view || 'cards', [['cards','Карточки'], ['table','Таблица']]);
@@ -6126,6 +6429,9 @@ insp.addEventListener('click', function(e){
     var rs = sel();
     if (!rs) return;
     rs.obj[seg.dataset.seg] = seg.dataset.segVal;
+    /* Каталогу карточек тесно в панели под одну выдачу */
+    if (rs.obj.type === 'search' && seg.dataset.seg === 'view' && seg.dataset.segVal === 'catalog' &&
+        (Number(rs.obj.panelHeight) || 460) < 560) rs.obj.panelHeight = 600;
     commit(true);
     return;
   }
@@ -6153,6 +6459,8 @@ insp.addEventListener('click', function(e){
 
   var openSearch = e.target.closest('[data-open-search]');
   if (openSearch) { openSearchEditor(openSearch.dataset.openSearch); return; }
+  var copySrch = e.target.closest('[data-copy-search]');
+  if (copySrch) { copySearch(copySrch.dataset.copySearch); return; }
 
   var refreshChart = e.target.closest('[data-refresh-chart]');
   if (refreshChart) { refreshChartItem(refreshChart.dataset.refreshChart); return; }
@@ -6666,7 +6974,15 @@ function normalizeSections(list){
         if (!g.id) g.id = uid('q');
         if (!g.color) g.color = ACCENTS[0];
         g.pages = Array.isArray(g.pages) ? g.pages : [];
+        g.subs = Array.isArray(g.subs) ? g.subs : [];
+        g.subs.forEach(function(sb){
+          if (!sb.id) sb.id = uid('u');
+          if (!sb.name) sb.name = 'Подраздел';
+          sb.pages = Array.isArray(sb.pages) ? sb.pages : [];
+        });
       });
+      if (s.view !== 'catalog') s.view = 'bar';
+      if (s.cardText === undefined) s.cardText = true;
       s.synonyms = Array.isArray(s.synonyms) ? s.synonyms.filter(Array.isArray) : [];
       if (!s.placeholder) s.placeholder = 'Поиск по базе знаний';
       if (!s.panelHeight) s.panelHeight = 460;
@@ -6808,6 +7124,11 @@ function sectionMarkdown(sec, out, level){
       out.push(hd + '# ' + (g.name || ''), '');
       (g.pages || []).forEach(function(u){ out.push('- ' + u); });
       out.push('');
+      (g.subs || []).forEach(function(sb){
+        out.push(hd + '## ' + (sb.name || ''), '');
+        (sb.pages || []).forEach(function(u){ out.push('- ' + u); });
+        out.push('');
+      });
     });
     if ((sec.synonyms || []).length) {
       out.push('**Синонимы:** ' + sec.synonyms.map(function(row){ return row.join(' = '); }).join('; '), '');
@@ -7204,9 +7525,14 @@ function parseHubHtml(html){
         snippets: cfg.snippets || 3,
         useStorage: !!cfg.useStorage,
         followIframes: !!cfg.followIframes,
+        view: cfg.view === 'catalog' ? 'catalog' : 'bar',
+        cardText: cfg.cardText !== false,
         groups: (cfg.groups || []).map(function(g){
           return { id: uid('q'), name: g.name || 'Раздел',
-                   color: normHex(g.color) || ACCENTS[0], pages: g.pages || [] };
+                   color: normHex(g.color) || ACCENTS[0], pages: g.pages || [],
+                   subs: (Array.isArray(g.subs) ? g.subs : []).map(function(sb){
+                     return { id: uid('u'), name: sb.name || 'Подраздел', pages: sb.pages || [] };
+                   }) };
         }),
         synonyms: (cfg.synonyms || []).filter(Array.isArray)
       });
@@ -7335,23 +7661,214 @@ function parseHubHtml(html){
   return out;
 }
 
+/* ── Импорт: заменить хаб или добавить блоки ─────────
+   Сначала страница разбирается, потом автор решает, что с ней
+   делать: открыть вместо текущего хаба, дописать в него все
+   секции или только отмеченные. Шапка в «добавить» не идёт сама:
+   она у хаба одна, и заменить её можно только явно. */
+
+var importModel = null;
+
+var SEC_KIND = { tiles:'Плитки', chats:'Чаты', search:'Поиск', charts:'Схемы',
+                 tabs:'Переключатель', table:'Таблица', contacts:'Контакты' };
+
+function importStep(n){
+  $('import-step1').hidden = n !== 1;
+  $('import-ft1').hidden = n !== 1;
+  $('import-step2').hidden = n !== 2;
+  $('import-ft2').hidden = n !== 2;
+  $('import-sub').textContent = n === 1
+    ? 'Вставьте разметку существующей хаб-страницы — она разберётся на секции, плитки и контакты.'
+    : 'Отметьте, что забрать в этот хаб, или замените его целиком.';
+}
+
 function runImport(){
   var raw = $('import-in').value.trim();
   var err = $('import-err');
   if (!raw) { err.textContent = 'Вставьте HTML страницы.'; return; }
-  var m;
   try {
-    m = parseHubHtml(raw);
+    importModel = parseHubHtml(raw);
   } catch (e) {
     err.textContent = 'Не удалось разобрать: ' + e.message;
     return;
   }
   err.textContent = '';
-  adopt(m);
+  renderImportPick();
+  importStep(2);
+}
+
+function ipRow(key, label, type, accent, opts){
+  opts = opts || {};
+  return '<label class="ip-row' + (opts.child ? ' child' : '') + (opts.hero ? ' hero' : '') + '">' +
+    '<input type="checkbox" data-ip="' + att(key) + '"' + (opts.on ? ' checked' : '') + '>' +
+    '<span class="ip-stripe"' + (accent ? ' style="background:' + att(accent) + '"' : '') + '></span>' +
+    '<span class="ip-name">' + esc(label || 'Без названия') + '</span>' +
+    '<span class="ip-type">' + esc(type) + '</span></label>';
+}
+
+function renderImportPick(){
+  var m = importModel, h = '';
+  var hero = m.hero || {};
+  var heroName = [hero.titleMain, hero.titleAccent].filter(Boolean).join(' ') || hero.kicker || 'Шапка';
+  h += ipRow('hero', heroName, 'Шапка · заменит текущую', '', { hero:true });
+  (m.sections || []).forEach(function(sec, i){
+    h += ipRow(String(i), sec.title, (SEC_KIND[sec.type] || sec.type) + ' · ' + sectionSub(sec), sec.accent, { on:true });
+    if (sec.type === 'tabs') {
+      (sec.sections || []).forEach(function(sub, j){
+        h += ipRow(i + '.' + j, sub.title, (SEC_KIND[sub.type] || sub.type) + ' · ' + sectionSub(sub), sub.accent, { child:true, on:true });
+      });
+    }
+  });
+  $('ip-list').innerHTML = h;
+  var n = (m.sections || []).length;
+  $('ip-found').innerHTML = 'Нашёл <b>' + n + ' ' + plural(n, 'секцию', 'секции', 'секций') + '</b>' +
+    (m.docTitle ? ' в «' + esc(m.docTitle) + '»' : '');
+  updateImportPick();
+}
+
+/** Что отмечено: шапка и список секций. Переключатель целиком — если
+    отмечен он сам; иначе его отмеченные разделы идут отдельными секциями. */
+function importPicked(){
+  var box = $('ip-list'), m = importModel;
+  var on = function(k){ var el = box.querySelector('[data-ip="' + k + '"]'); return !!(el && el.checked); };
+  var out = { hero: on('hero'), sections: [] };
+  (m.sections || []).forEach(function(sec, i){
+    if (on(String(i))) { out.sections.push(sec); return; }
+    if (sec.type === 'tabs') {
+      (sec.sections || []).forEach(function(sub, j){ if (on(i + '.' + j)) out.sections.push(sub); });
+    }
+  });
+  return out;
+}
+
+function updateImportPick(){
+  var p = importPicked();
+  var n = p.sections.length + (p.hero ? 1 : 0);
+  var b = $('ip-add-sel');
+  b.textContent = 'Добавить выбранное' + (n ? ' (' + n + ')' : '');
+  b.disabled = !n;
+  var all = $('ip-list').querySelectorAll('[data-ip]');
+  var every = [].every.call(all, function(c){ return c.checked; });
+  $('ip-all').textContent = every ? 'Снять все' : 'Выбрать все';
+}
+
+$('ip-list').addEventListener('change', function(e){
+  var k = e.target.dataset.ip;
+  if (!k) return;
+  var box = this;
+  if (/^\d+$/.test(k)) {
+    /* Переключатель тянет за собой свои разделы */
+    box.querySelectorAll('[data-ip^="' + k + '."]').forEach(function(c){ c.checked = e.target.checked; });
+  } else if (k.indexOf('.') > 0) {
+    var parent = box.querySelector('[data-ip="' + k.split('.')[0] + '"]');
+    var kids = box.querySelectorAll('[data-ip^="' + k.split('.')[0] + '."]');
+    if (parent) parent.checked = [].every.call(kids, function(c){ return c.checked; });
+  }
+  updateImportPick();
+});
+$('ip-all').addEventListener('click', function(){
+  var all = $('ip-list').querySelectorAll('[data-ip]');
+  var every = [].every.call(all, function(c){ return c.checked; });
+  [].forEach.call(all, function(c){ c.checked = !every; });
+  updateImportPick();
+});
+$('ip-back').addEventListener('click', function(){ importStep(1); });
+
+$('ip-replace').addEventListener('click', function(){
+  var m = importModel;
+  if (!m) return;
+  adopt(JSON.parse(JSON.stringify(m)));
   scheduleSave();
   closeOv();
   var custom = Object.keys(m.lib.icons).length + Object.keys(m.lib.badges).length + m.lib.colors.length;
   toast('Импортировано: ' + m.sections.length + ' секц.' + (custom ? ', в библиотеку добавлено ' + custom : ''));
+});
+$('ip-add-all').addEventListener('click', function(){
+  if (importModel) addImported({ hero:false, sections: importModel.sections || [] });
+});
+$('ip-add-sel').addEventListener('click', function(){
+  if (importModel) addImported(importPicked());
+});
+
+/** Обход секций вместе с вложенными в переключатель. */
+function eachSection(list, fn){
+  (list || []).forEach(function(sec){
+    fn(sec);
+    if (sec.type === 'tabs') eachSection(sec.sections, fn);
+  });
+}
+
+/** Библиотека импортированной страницы вливается в текущую: берём
+    только то, чем пользуются добавленные блоки. Ключ уже занят чем-то
+    другим — свой элемент хаба не трогаем, а пришедший кладём под
+    новым ключом и переписываем ссылки на него в добавленных блоках. */
+function mergeImportLib(src, sections, hero){
+  src = src || {};
+  var l = lib();
+  var used = { icons:{}, badges:{}, chatBadges:{} };
+  eachSection(sections, function(sec){
+    (sec.tiles || []).forEach(function(t){
+      if (t.icon) used.icons[t.icon] = 1;
+      if (t.badge) used.badges[t.badge] = 1;
+    });
+    (sec.chats || []).forEach(function(c){ if (c.kind) used.chatBadges[c.kind] = 1; });
+  });
+  Object.keys(used.badges).forEach(function(k){
+    var b = (src.badges || {})[k];
+    if (b && b.icon) used.icons[b.icon] = 1;
+  });
+
+  var ren = { icons:{}, badges:{}, chatBadges:{} }, added = 0;
+  var same = function(a, b){ return JSON.stringify(a) === JSON.stringify(b); };
+  ['icons', 'badges', 'chatBadges'].forEach(function(kind){
+    var from = src[kind] || {};
+    if (!l[kind]) l[kind] = {};
+    Object.keys(used[kind]).forEach(function(k){
+      if (!from[k]) return;
+      var item = JSON.parse(JSON.stringify(from[k]));
+      if (item.icon && ren.icons[item.icon]) item.icon = ren.icons[item.icon];
+      if (!l[kind][k]) { l[kind][k] = item; added++; return; }
+      if (same(l[kind][k], item)) return;
+      var n = 2;
+      while (l[kind][k + '-' + n]) n++;
+      ren[kind][k] = k + '-' + n;
+      l[kind][k + '-' + n] = item;
+      added++;
+    });
+  });
+  eachSection(sections, function(sec){
+    (sec.tiles || []).forEach(function(t){
+      if (ren.icons[t.icon]) t.icon = ren.icons[t.icon];
+      if (ren.badges[t.badge]) t.badge = ren.badges[t.badge];
+    });
+    (sec.chats || []).forEach(function(c){ if (ren.chatBadges[c.kind]) c.kind = ren.chatBadges[c.kind]; });
+  });
+
+  var text = JSON.stringify([sections, hero || null]).toLowerCase();
+  (src.colors || []).forEach(function(c){
+    if (text.indexOf(String(c).toLowerCase()) < 0) return;
+    if (ACCENTS.indexOf(c) < 0 && l.colors.indexOf(c) < 0) { l.colors.push(c); added++; }
+  });
+  return added;
+}
+
+function addImported(pick){
+  var sections = JSON.parse(JSON.stringify(pick.sections || []));
+  var hero = pick.hero ? JSON.parse(JSON.stringify(importModel.hero)) : null;
+  if (!sections.length && !hero) return;
+  /* новые id: блоки могли прийти из этого же хаба */
+  sections.forEach(reid);
+  normalizeSections(sections);
+  var added = mergeImportLib(importModel.lib, sections, hero);
+  if (hero) model.hero = hero;
+  sections.forEach(function(sec){ model.sections.push(sec); });
+  selId = sections.length ? 's:' + sections[0].id : 'hero';
+  commit(true);
+  closeOv();
+  var parts = [];
+  if (sections.length) parts.push(sections.length + ' ' + plural(sections.length, 'секция', 'секции', 'секций'));
+  if (hero) parts.push('шапка');
+  toast('Добавлено: ' + parts.join(' и ') + (added ? ', в библиотеку — ' + added : ''));
 }
 
 $('code-copy').addEventListener('click', function(){
@@ -7646,11 +8163,13 @@ function openSearchEditor(id){
 }
 
 function searchSummary(o){
-  var pages = (o.groups || []).reduce(function(a, g){ return a + (g.pages || []).length; }, 0);
+  var pages = (o.groups || []).reduce(function(a, g){ return a + searchGroupPages(g).length; }, 0);
+  var subs = (o.groups || []).reduce(function(a, g){ return a + (g.subs || []).length; }, 0);
   var bad = (o.groups || []).reduce(function(a, g){
-    return a + (g.pages || []).filter(function(u){ return !kbLinkOk(u); }).length;
+    return a + searchGroupPages(g).filter(function(u){ return !kbLinkOk(u); }).length;
   }, 0);
   var txt = (o.groups || []).length + ' ' + plural((o.groups || []).length, 'раздел', 'раздела', 'разделов') +
+            (subs ? ' · ' + subs + ' ' + plural(subs, 'подраздел', 'подраздела', 'подразделов') : '') +
             ' · ' + pages + ' ' + plural(pages, 'ссылка', 'ссылки', 'ссылок') +
             ' · ' + (o.synonyms || []).length + ' ' + plural((o.synonyms || []).length, 'группа', 'группы', 'групп') + ' синонимов';
   if (bad) txt += ' · ' + bad + ' ' + plural(bad, 'ссылка не распознана', 'ссылки не распознаны', 'ссылок не распознано');
@@ -7668,10 +8187,9 @@ function renderSearchEditor(){
   var h = '';
 
   if (searchTab === 'groups') {
-    h += '<div class="import-note">Раздел — это набор страниц и кнопка-фильтр над выдачей. Одну и ту же страницу можно положить в несколько разделов: скачается она один раз, а найдётся под любым из своих фильтров.</div>';
+    h += '<div class="import-note">Раздел — это набор страниц и кнопка-фильтр над выдачей. Внутри раздела могут быть и свои ссылки, и подразделы со своими — подраздел становится вторым рядом фильтров и подзаголовком в каталоге. Одну и ту же страницу можно положить в несколько мест: скачается она один раз, а найдётся под любым из своих фильтров.</div>';
     h += '<div class="se-grid">';
-    (o.groups || []).forEach(function(g, i){
-      var bad = (g.pages || []).filter(function(u){ return !kbLinkOk(u); }).length;
+    (o.groups || []).forEach(function(g){
       h += '<div class="se-card" data-g="' + att(g.id) + '">';
       h += '<div class="se-card-hd">' +
              '<span class="se-dot" style="background:' + att(g.color) + '"></span>' +
@@ -7684,11 +8202,30 @@ function renderSearchEditor(){
         return '<button class="se-sw' + (c === g.color ? ' on' : '') + '" data-gcolor="' + att(c) +
                '" style="background:' + att(c) + '" title="' + att(c) + '"></button>';
       }).join('') + '</div>';
-      h += '<textarea data-gk="pages" spellcheck="false" placeholder="https://doc.example.com/spaces/KEY/pages/123456/Название&#10;https://doc.example.com/pages/viewpage.action?pageId=123456">' +
+      h += '<textarea data-gk="pages" spellcheck="false" placeholder="' +
+           ((g.subs || []).length ? 'Ссылки прямо в разделе, вне подразделов — можно оставить пустым' :
+            'https://doc.example.com/spaces/KEY/pages/123456/Название&#10;https://doc.example.com/pages/viewpage.action?pageId=123456') + '">' +
            esc((g.pages || []).join('\n')) + '</textarea>';
-      h += '<div class="se-meta"><span><b>' + (g.pages || []).length + '</b> ' +
-           plural((g.pages || []).length, 'ссылка', 'ссылки', 'ссылок') + '</span>' +
-           (bad ? '<span class="bad">' + bad + ' не распознано</span>' : '') + '</div>';
+      h += '<div class="se-meta" data-meta="g">' + seLinksMeta(g.pages) + '</div>';
+      if ((g.subs || []).length) {
+        h += '<div class="se-subs">';
+        g.subs.forEach(function(sb){
+          h += '<div class="se-sub" data-sub="' + att(sb.id) + '">' +
+                 '<div class="se-card-hd">' +
+                   '<span class="se-sub-mark" style="border-color:' + att(g.color) + '"></span>' +
+                   '<input type="text" data-sk="name" value="' + att(sb.name) + '" placeholder="Название подраздела">' +
+                   '<button class="mini" data-sact="up" title="Выше">' + SVG_UP + '</button>' +
+                   '<button class="mini" data-sact="down" title="Ниже">' + SVG_DOWN + '</button>' +
+                   '<button class="mini del" data-sact="del" title="Удалить подраздел">' + SVG_DEL + '</button>' +
+                 '</div>' +
+                 '<textarea data-sk="pages" spellcheck="false" placeholder="Ссылки подраздела, по одной в строке">' +
+                   esc((sb.pages || []).join('\n')) + '</textarea>' +
+                 '<div class="se-meta" data-meta="s">' + seLinksMeta(sb.pages) + '</div>' +
+               '</div>';
+        });
+        h += '</div>';
+      }
+      h += '<button class="btn se-add-sub" data-add-sub="1">+ Подраздел</button>';
       h += '</div>';
     });
     h += '</div>';
@@ -7717,8 +8254,17 @@ function renderSearchEditor(){
 
   } else if (searchTab === 'cfg') {
     h += '<div class="se-cfg">';
+    h += fLabel('Вид', 'что видно по клику в строку') + fSel('view', o.view || 'bar', [
+      ['bar', 'Строка поиска — статьи только по запросу'],
+      ['catalog', 'Каталог — сразу все статьи карточками по разделам']
+    ]);
+    if (o.view === 'catalog') {
+      h += '<div style="margin-top:6px">' + fChk('cardText', o.cardText !== false, 'Начало статьи на карточке') + '</div>';
+    }
     h += fLabel('Текст в строке поиска') + fText('placeholder', o.placeholder, 'Поиск по базе знаний: лимиты, статусы…');
-    h += fLabel('Текст в пустой панели', 'пока ничего не набрано') + fText('idle', o.idle, 'Разделами сверху можно сузить поиск.');
+    if (o.view !== 'catalog') {
+      h += fLabel('Текст в пустой панели', 'пока ничего не набрано') + fText('idle', o.idle, 'Разделами сверху можно сузить поиск.');
+    }
     h += fLabel('Высота панели выдачи') +
          '<div class="range-row">' +
          '<input type="range" min="240" max="760" step="20" data-srange="panelHeight" value="' + att(o.panelHeight || 460) + '">' +
@@ -7768,12 +8314,22 @@ function renderSearchEditor(){
       '<p>Ранжирование — BM25F: совпадение в <b>названии</b> весит примерно в восемь раз больше, чем в тексте, в <b>подзаголовке</b> — втрое. Сверху добавляются бонусы за точную фразу и за то, что слова запроса стоят рядом, а не разбросаны по странице. Сначала показываются страницы, где нашлись все слова; частичные совпадения — только если полных нет вообще.</p>' +
       '<p>В каждом результате подсвечиваются найденные слова и показывается до нескольких фрагментов с указанием подзаголовка, в котором они нашлись. Клик открывает страницу в новой вкладке.</p>' +
 
-      '<h5>Разделы</h5>' +
+      '<h5>Разделы и подразделы</h5>' +
       '<p>Разделы — это кнопки-фильтры над выдачей. Пока ни один не нажат, ищется по всем страницам. Одна страница может стоять в нескольких разделах: скачается она один раз, а найдётся под любым из своих фильтров. Цвет раздела попадает на плашку в выдаче.</p>' +
+      '<p>В разделе могут лежать и свои ссылки, и подразделы. Подразделы появляются вторым рядом кнопок, когда раздел включён (или сразу, если раздел один), и сужают выдачу внутри него. На плашке результата подраздел пишется рядом с разделом, цвет у него — раздела.</p>' +
+
+      '<h5>Вид: строка или каталог</h5>' +
+      '<ul>' +
+        '<li><b>Строка поиска</b> — как раньше: по клику раскрывается пустая панель с подсказкой, статьи появляются только по запросу.</li>' +
+        '<li><b>Каталог</b> — по клику сразу видны все проиндексированные статьи карточками, по разделам и подразделам: название и начало текста. Кнопки разделов фильтруют и каталог. Стоит начать печатать — карточки сменяются обычной выдачей. Недоступные читателю страницы в каталог не попадают, как и в выдачу.</li>' +
+      '</ul>' +
+
+      '<h5>Перенос в другой хаб</h5>' +
+      '<p>«Скопировать поисковик» внизу этого окна или в свойствах секции забирает модуль целиком — разделы, подразделы, ссылки, синонимы и настройки. В другом хабе появится кнопка «Вставить поисковик» под кнопками секций; Ctrl+V в превью или дереве делает то же самое. «Добавить разделы из скопированного» дописывает разделы и синонимы к уже открытому модулю, не трогая его настройки.</p>' +
 
       '<h5>Чего он не делает</h5>' +
       '<ul>' +
-        '<li><b>Не показывает список проиндексированных страниц.</b> Модуль — строка поиска, а не оглавление базы.</li>' +
+        '<li><b>Не показывает список страниц в виде «Строка поиска».</b> Нужно оглавление — переключите вид на «Каталог».</li>' +
         '<li><b>Не ищет по вложениям</b> — только по тексту самих страниц.</li>' +
         '<li><b>Не работает в конструкторе.</b> Превью живёт на другом домене, и Confluence не отдаёт ему страницы. Здесь виден только внешний вид модуля; индекс собирается на опубликованной странице.</li>' +
       '</ul>' +
@@ -7790,6 +8346,13 @@ function renderSearchEditor(){
   box.innerHTML = h;
   box.scrollTop = 0;
   if (searchTab === 'syn') updateSynCount();
+}
+
+function seLinksMeta(list){
+  list = list || [];
+  var bad = list.filter(function(u){ return !kbLinkOk(u); }).length;
+  return '<span><b>' + list.length + '</b> ' + plural(list.length, 'ссылка', 'ссылки', 'ссылок') + '</span>' +
+         (bad ? '<span class="bad">' + bad + ' не распознано</span>' : '');
 }
 
 function updateSynCount(){
@@ -7839,19 +8402,30 @@ seBody.addEventListener('input', function(e){
     commit(false);
     return;
   }
+  if (t.dataset.sk) {
+    var sCard = t.closest('[data-g]'), sBox = t.closest('[data-sub]');
+    var sg = sCard && findSearchGroup(o, sCard.dataset.g);
+    var sb = sg && sBox && findSearchSub(sg, sBox.dataset.sub);
+    if (!sb) return;
+    if (t.dataset.sk === 'pages') {
+      sb.pages = kbLines(t.value);
+      var sMeta = sBox.querySelector('[data-meta]');
+      if (sMeta) sMeta.innerHTML = seLinksMeta(sb.pages);
+    } else {
+      sb[t.dataset.sk] = t.value;
+    }
+    commit(false);
+    $('search-sum').textContent = searchSummary(o);
+    return;
+  }
   if (t.dataset.gk) {
     var card = t.closest('[data-g]');
     var g = card && findSearchGroup(o, card.dataset.g);
     if (!g) return;
     if (t.dataset.gk === 'pages') {
       g.pages = kbLines(t.value);
-      var meta = card.querySelector('.se-meta');
-      var bad = g.pages.filter(function(u){ return !kbLinkOk(u); }).length;
-      if (meta) {
-        meta.innerHTML = '<span><b>' + g.pages.length + '</b> ' +
-          plural(g.pages.length, 'ссылка', 'ссылки', 'ссылок') + '</span>' +
-          (bad ? '<span class="bad">' + bad + ' не распознано</span>' : '');
-      }
+      var meta = card.querySelector('[data-meta="g"]');
+      if (meta) meta.innerHTML = seLinksMeta(g.pages);
     } else {
       g[t.dataset.gk] = t.value;
     }
@@ -7872,9 +8446,21 @@ seBody.addEventListener('change', function(e){
   if (t.type === 'checkbox') o[t.dataset.k] = t.checked;
   else if (t.tagName === 'SELECT') o[t.dataset.k] = /^\d+$/.test(t.value) ? +t.value : t.value;
   else return;
+  if (t.dataset.k === 'view') {
+    if (o.view === 'catalog' && (Number(o.panelHeight) || 460) < 560) o.panelHeight = 600;
+    commit(true);
+    renderSearchEditor();
+    return;
+  }
   commit(false);
 });
 
+function findSearchSub(g, id){
+  for (var i = 0; i < (g.subs || []).length; i++) {
+    if (g.subs[i].id === id) return g.subs[i];
+  }
+  return null;
+}
 function findSearchGroup(o, id){
   for (var i = 0; i < (o.groups || []).length; i++) {
     if (o.groups[i].id === id) return o.groups[i];
@@ -7900,6 +8486,32 @@ seBody.addEventListener('click', function(e){
   o.groups.forEach(function(g, i){ if (g.id === id) idx = i; });
   if (idx < 0) return;
 
+  var grp = o.groups[idx];
+  if (e.target.closest('[data-add-sub]')) {
+    grp.subs = grp.subs || [];
+    grp.subs.push(newSearchSub('Подраздел ' + (grp.subs.length + 1)));
+    commit(true);
+    renderSearchEditor();
+    var subs = seBody.querySelectorAll('[data-g="' + grp.id + '"] [data-sub] input[data-sk="name"]');
+    if (subs.length) { subs[subs.length - 1].focus(); subs[subs.length - 1].select(); }
+    return;
+  }
+  var sact = e.target.closest('[data-sact]');
+  if (sact) {
+    var sBox = sact.closest('[data-sub]');
+    var list = grp.subs || [], si = -1;
+    list.forEach(function(sb, i){ if (sb.id === sBox.dataset.sub) si = i; });
+    if (si < 0) return;
+    var sa = sact.dataset.sact;
+    if (sa === 'up' && si > 0) list.splice(si - 1, 0, list.splice(si, 1)[0]);
+    else if (sa === 'down' && si < list.length - 1) list.splice(si + 1, 0, list.splice(si, 1)[0]);
+    else if (sa === 'del') list.splice(si, 1);
+    else return;
+    commit(true);
+    renderSearchEditor();
+    return;
+  }
+
   var sw = e.target.closest('[data-gcolor]');
   if (sw) {
     o.groups[idx].color = sw.dataset.gcolor;
@@ -7918,6 +8530,118 @@ seBody.addEventListener('click', function(e){
   commit(true);
   renderSearchEditor();
 });
+
+
+/* ═══════════════════════════════════════════════════
+   11d. КОПИЯ ПОИСКОВИКА
+   Готовый модуль — разделы, подразделы, ссылки, синонимы и
+   настройки — переносится в другой хаб без повторного набора.
+   Копия кладётся и в localStorage (хабы живут в одном браузере,
+   кнопка «Вставить поисковик» появляется сама), и в буфер обмена
+   (Ctrl+V в другом хабе вставляет её новой секцией).
+   ═══════════════════════════════════════════════════ */
+
+var LS_SEARCH_CLIP = 'studio:clip:search';
+var SEARCH_CLIP_TAG = 'studio-hub-search';
+
+function parseSearchClip(text){
+  if (!text || text.indexOf(SEARCH_CLIP_TAG) < 0) return null;
+  try {
+    var d = JSON.parse(text);
+    if (d && d.studio === SEARCH_CLIP_TAG && d.section && d.section.type === 'search') return d;
+  } catch (e) {}
+  return null;
+}
+function storedSearchClip(){
+  try { return parseSearchClip(localStorage.getItem(LS_SEARCH_CLIP) || ''); }
+  catch (e) { return null; }
+}
+
+function copySearch(id){
+  var r = resolve('s:' + id);
+  if (!r || !r.obj || r.obj.type !== 'search') return;
+  var text = JSON.stringify({
+    studio: SEARCH_CLIP_TAG, v: 1,
+    from: model.docTitle || '', section: r.obj
+  });
+  try { localStorage.setItem(LS_SEARCH_CLIP, text); } catch (e) {}
+  refreshSearchClip();
+  var done = function(){ toast('Поисковик скопирован — откройте другой хаб и нажмите «Вставить поисковик» или Ctrl+V'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+  else done();
+}
+
+/** Цвета разделов, которых нет в этом хабе, — в его библиотеку,
+    иначе их не выбрать заново в редакторе. */
+function adoptSearchColors(sec){
+  var l = lib();
+  (sec.groups || []).map(function(g){ return g.color; }).concat([sec.accent]).forEach(function(c){
+    c = normHex(c);
+    if (c && ACCENTS.indexOf(c) < 0 && l.colors.indexOf(c) < 0) l.colors.push(c);
+  });
+}
+
+function pasteSearchSection(clip){
+  var sec = JSON.parse(JSON.stringify(clip.section));
+  /* Новые id: у копии свой ключ кэша индекса и свои разделы */
+  reid(sec);
+  normalizeSections([sec]);
+  adoptSearchColors(sec);
+  model.sections.push(sec);
+  selId = 's:' + sec.id;
+  commit(true);
+  var n = (sec.groups || []).length;
+  toast('Поисковик вставлен: ' + n + ' ' + plural(n, 'раздел', 'раздела', 'разделов'));
+}
+
+/** Слить скопированное в открытый модуль: разделы дописываются
+    в конец, синонимы — без повторов. Настройки остаются свои. */
+function mergeSearchClip(o, clip){
+  var src = JSON.parse(JSON.stringify(clip.section));
+  normalizeSections([src]);
+  (src.groups || []).forEach(function(g){ reid(g); o.groups.push(g); });
+  var have = {};
+  (o.synonyms || []).forEach(function(row){ have[row.join(',')] = 1; });
+  o.synonyms = o.synonyms || [];
+  (src.synonyms || []).forEach(function(row){
+    if (!have[row.join(',')]) { have[row.join(',')] = 1; o.synonyms.push(row); }
+  });
+  adoptSearchColors(src);
+  return (src.groups || []).length;
+}
+
+function refreshSearchClip(){
+  var clip = storedSearchClip();
+  var b = $('paste-search');
+  b.hidden = !clip;
+  if (clip) {
+    var nm = clip.section.title || 'Поиск';
+    b.title = 'Скопирован «' + nm + '»' + (clip.from ? ' из хаба «' + clip.from + '»' : '') +
+              ' — вставить сюда новой секцией';
+  }
+  $('se-paste').hidden = !clip;
+}
+
+$('paste-search').addEventListener('click', function(){
+  var clip = storedSearchClip();
+  if (clip) pasteSearchSection(clip);
+  else refreshSearchClip();
+});
+$('se-copy').addEventListener('click', function(){ if (searchEditId) copySearch(searchEditId); });
+$('se-paste').addEventListener('click', function(){
+  var o = searchSec(), clip = storedSearchClip();
+  if (!o || !clip) return;
+  var n = mergeSearchClip(o, clip);
+  commit(true);
+  searchTab = 'groups';
+  [].forEach.call($('search-tabs').children, function(c){ c.classList.toggle('on', c.dataset.tab === 'groups'); });
+  renderSearchEditor();
+  toast('Добавлено ' + n + ' ' + plural(n, 'раздел', 'раздела', 'разделов'));
+});
+/* Копию сделали в другой вкладке — кнопка появляется без перезагрузки */
+window.addEventListener('storage', function(e){ if (e.key === LS_SEARCH_CLIP) refreshSearchClip(); });
+window.addEventListener('focus', refreshSearchClip);
+refreshSearchClip();
 
 
 /* ═══════════════════════════════════════════════════
@@ -7967,6 +8691,7 @@ $('btn-export').addEventListener('click', showCode);
 $('btn-lib').addEventListener('click', function(){ renderLib(); openOv('ov-lib'); });
 $('btn-import').addEventListener('click', function(){
   $('import-err').textContent = '';
+  importStep(1);
   openOv('ov-import');
   setTimeout(function(){ $('import-in').focus(); }, 60);
 });
@@ -8010,6 +8735,9 @@ $('add-table').addEventListener('click', function(){
 document.addEventListener('paste', function(e){
   var t = e.target && e.target.closest ? e.target : null;
   if (t && (t.closest('input, textarea, select, [contenteditable="true"]') || t.closest('.ov.on'))) return;
+  /* Скопированный поисковик вставляется новой секцией */
+  var clip = e.clipboardData && parseSearchClip(e.clipboardData.getData('text/plain'));
+  if (clip) { e.preventDefault(); pasteSearchSection(clip); return; }
   var r = sel();
   var sec = r && (r.kind === 'section' ? r.obj : r.kind === 'row' ? r.section : null);
   if (!sec || sec.type !== 'table') return;
