@@ -66,7 +66,7 @@
         }
         return;
       }
-      if (el.nodeType !== 1 || SKIP[el.tagName]) return;
+      if (el.nodeType !== 1 || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
       if (el.hasAttribute('data-en')) { el.innerHTML = el.getAttribute('data-en'); el.removeAttribute('data-en'); return; }
       for (var i = 0; i < ATTRS.length; i++) {
         var a = el.getAttribute(ATTRS[i]);
@@ -75,6 +75,7 @@
       if (el.tagName === 'INPUT' && (el.type === 'button' || el.type === 'submit') && el.value) {
         var tv = tr(el.value); if (tv != null) el.value = tv;
       }
+      if (SKIP[el.tagName]) return;  /* attributes yes, contents no */
       for (var c = el.firstChild; c; c = c.nextSibling) walk(c);
     })(root);
     if (root === document.body) {

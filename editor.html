@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="lang.js"></script>
 <title>Studio · Charts</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzM3MzBhMyIvPgogIDxyZWN0IHg9IjEyIiB5PSI0IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiByeD0iMiIgZmlsbD0id2hpdGUiLz4KICA8cmVjdCB4PSI0IiB5PSIxNCIgd2lkdGg9IjgiIGhlaWdodD0iNiIgcng9IjIiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjg1Ii8+CiAgPHJlY3QgeD0iMjAiIHk9IjE0IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiByeD0iMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuODUiLz4KICA8cmVjdCB4PSI0IiB5PSIyMyIgd2lkdGg9IjUiIGhlaWdodD0iNSIgcng9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNTUiLz4KICA8cmVjdCB4PSIxMy41IiB5PSIyMyIgd2lkdGg9IjUiIGhlaWdodD0iNSIgcng9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNTUiLz4KICA8cmVjdCB4PSIyMyIgeT0iMjMiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIHJ4PSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU1Ii8+CiAgPGxpbmUgeDE9IjE2IiB5MT0iMTAiIHgyPSI4IiB5Mj0iMTQiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC42Ii8+CiAgPGxpbmUgeDE9IjE2IiB5MT0iMTAiIHgyPSIyNCIgeTI9IjE0IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuNiIvPgogIDxsaW5lIHgxPSI4IiB5MT0iMjAiIHgyPSI2LjUiIHkyPSIyMyIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIwLjUiLz4KICA8bGluZSB4MT0iOCIgeTE9IjIwIiB4Mj0iMTYiIHkyPSIyMyIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIwLjUiLz4KICA8bGluZSB4MT0iMjQiIHkxPSIyMCIgeDI9IjE2IiB5Mj0iMjMiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC41Ii8+CiAgPGxpbmUgeDE9IjI0IiB5MT0iMjAiIHgyPSIyNS41IiB5Mj0iMjMiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC41Ii8+Cjwvc3ZnPg==">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -417,7 +418,7 @@ input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,1
 <div class="body">
 <div class="sb">
   <div class="sb-head" id="sb-head">Свойства</div>
-  <div class="sb-scroll" id="sb-body"><div class="sb-empty">Нажмите <b>+ Блок</b> чтобы добавить карточку, затем кликните на неё для редактирования.<br><br>Shift+клик — выбор нескольких.<br>Ctrl+C / Ctrl+V — копировать и вставить блоки.</div></div>
+  <div class="sb-scroll" id="sb-body"><div class="sb-empty" data-en="Click <b>+ Block</b> to add a card, then click it to edit.<br><br>Shift+click selects several.<br>Ctrl+C / Ctrl+V copies and pastes blocks.">Нажмите <b>+ Блок</b> чтобы добавить карточку, затем кликните на неё для редактирования.<br><br>Shift+клик — выбор нескольких.<br>Ctrl+C / Ctrl+V — копировать и вставить блоки.</div></div>
 </div>
 <div class="cv-wrap" id="cv-wrap">
   <div id="sel-box"></div>
@@ -487,6 +488,58 @@ input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,1
 <div class="toast" id="toast"></div>
 
 <script>
+
+/* English for the static markup (see lang.js); the mobile part
+   below the main script is translated by the last script */
+var I18N_STATIC = {
+  "Блок": "Block",
+  "Группа": "Group",
+  "Шапка направления над блоками": "A department header above the blocks",
+  "Связать": "Connect",
+  "Удалить": "Delete",
+  "Отменить (Ctrl+Z)": "Undo (Ctrl+Z)",
+  "Повторить (Ctrl+Y)": "Redo (Ctrl+Y)",
+  "Вписать": "Fit",
+  "Импорт": "Import",
+  "Пример": "Example",
+  "Очистить": "Clear",
+  "Выгрузить файл": "Export file",
+  "Мои схемы": "My charts",
+  "Экспорт": "Export",
+  "Свойства": "Properties",
+  "Кликните на источник": "Click the source",
+  "Стрелки на обоих концах новой связи": "Arrows on both ends of the new link",
+  "↔ Двусторонняя": "↔ Two-way",
+  "Отмена": "Cancel",
+  "Импорт HTML": "Import HTML",
+  "Вставьте код ранее экспортированного HTML-файла. Редактор извлечёт все блоки и связи.": "Paste the code of a previously exported HTML file. The editor will pull out all blocks and links.",
+  "Вставьте HTML сюда...": "Paste HTML here...",
+  "Импортировать": "Import",
+  "Экспорт HTML": "Export HTML",
+  "Полностью автономный файл — вставьте в сайт или скачайте.": "A fully standalone file — embed it in a site or download it.",
+  "Аватарки сотрудников": "Employee avatars",
+  "Встроить в файл": "Embed in file",
+  "Ссылки на GitHub": "Links to GitHub",
+  "URL папки с аватарками в репозитории:": "URL of the avatar folder in the repository:",
+  "Файлы называются": "Files are named",
+  "emp_имя.jpg": "emp_name.jpg",
+  "— загрузите их в указанную папку. Аватарки, заданные ссылкой, остаются на своём хосте.": "— upload them to that folder. Avatars set by a link stay on their own host.",
+  "Копировать": "Copy",
+  "Скачать .html": "Download .html",
+  "Свойства блока": "Block properties",
+  "Схемы": "Charts",
+  "Загрузка...": "Loading...",
+  "Импортировать HTML": "Import HTML",
+  "Экспортировать HTML": "Export HTML",
+  "Загрузить пример": "Load example",
+  "Очистить холст": "Clear canvas",
+  "Отменить": "Undo",
+  "Вернуть": "Redo",
+  "Блок выбран · нажми Свойства": "Block selected · tap Properties",
+  "Сохранить файл": "Save file",
+  "К списку схем": "Back to charts"
+};
+STUDIO_I18N.apply(I18N_STATIC);
 // ═══════════════════════════ STATE ═══════════════════════════
 const REDDY_ICON = 'data:image/png;base64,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';
 let nodes = {};
@@ -611,8 +664,8 @@ function addNode(data) {
   const kind = data?.kind === 'group' ? 'group' : 'role';
   nodes[id] = normNode({ id, x: data?.x??Math.round(cx-NW/2), y: data?.y??Math.round(cy-NH/2),
     kind: kind,
-    role: data?.role ?? (kind === 'group' ? 'Новая группа' : 'Новая должность'),
-    dept: data?.dept ?? (kind === 'group' ? '' : 'Команда · Направление'),
+    role: data?.role ?? (kind === 'group' ? L('Новая группа', 'New group') : L('Новая должность', 'New role')),
+    dept: data?.dept ?? (kind === 'group' ? '' : L('Команда · Направление', 'Team · Department')),
     sched: data?.sched??'5/2', color: data?.color??COLORS[nc%COLORS.length],
     desc: data?.desc??'',
     duties: data?.duties??[], emps: data?.emps!==undefined ? data.emps : (kind === 'group' ? null : []) });
@@ -853,30 +906,30 @@ function addMulti(id) { multiSel.add(id); document.getElementById(id)?.classList
 function clearMulti() { multiSel.forEach(id => document.getElementById(id)?.classList.remove('multi-sel')); multiSel.clear(); }
 function updateMultiSidebar() {
   if (multiSel.size === 0) return;
-  document.getElementById('sb-head').textContent = `Выбрано: ${multiSel.size}`;
+  document.getElementById('sb-head').textContent = `${L('Выбрано:', 'Selected:')} ${multiSel.size}`;
   document.getElementById('sb-body').innerHTML = `
-    <div class="fl">Выравнивание</div>
+    <div class="fl">${L('Выравнивание', 'Align')}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
-      <button class="btn" style="justify-content:center;font-size:11px" onclick="alignSel('left')">◀ Лево</button>
-      <button class="btn" style="justify-content:center;font-size:11px" onclick="alignSel('cx')">↔ Центр X</button>
-      <button class="btn" style="justify-content:center;font-size:11px" onclick="alignSel('right')">▶ Право</button>
-      <button class="btn" style="justify-content:center;font-size:11px" onclick="alignSel('top')">▲ Верх</button>
-      <button class="btn" style="justify-content:center;font-size:11px" onclick="alignSel('cy')">↕ Центр Y</button>
-      <button class="btn" style="justify-content:center;font-size:11px" onclick="alignSel('bottom')">▼ Низ</button>
+      <button class="btn" style="justify-content:center;font-size:11px" onclick="alignSel('left')">${L('◀ Лево', '◀ Left')}</button>
+      <button class="btn" style="justify-content:center;font-size:11px" onclick="alignSel('cx')">${L('↔ Центр X', '↔ Center X')}</button>
+      <button class="btn" style="justify-content:center;font-size:11px" onclick="alignSel('right')">${L('▶ Право', '▶ Right')}</button>
+      <button class="btn" style="justify-content:center;font-size:11px" onclick="alignSel('top')">${L('▲ Верх', '▲ Top')}</button>
+      <button class="btn" style="justify-content:center;font-size:11px" onclick="alignSel('cy')">${L('↕ Центр Y', '↕ Center Y')}</button>
+      <button class="btn" style="justify-content:center;font-size:11px" onclick="alignSel('bottom')">${L('▼ Низ', '▼ Bottom')}</button>
     </div>
-    <div class="fl">Распределение</div>
+    <div class="fl">${L('Распределение', 'Distribute')}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
-      <button class="btn" style="justify-content:center;font-size:11px" onclick="distributeH()">⇔ По гориз.</button>
-      <button class="btn" style="justify-content:center;font-size:11px" onclick="distributeV()">⇕ По верт.</button>
+      <button class="btn" style="justify-content:center;font-size:11px" onclick="distributeH()">${L('⇔ По гориз.', '⇔ Horizontally')}</button>
+      <button class="btn" style="justify-content:center;font-size:11px" onclick="distributeV()">${L('⇕ По верт.', '⇕ Vertically')}</button>
     </div>
     <div style="height:10px"></div>
-    <button class="btn danger" style="width:100%;justify-content:center" onclick="deleteMulti()">Удалить выбранные (${multiSel.size})</button>`;
+    <button class="btn danger" style="width:100%;justify-content:center" onclick="deleteMulti()">${L('Удалить выбранные (', 'Delete selected (')}${multiSel.size})</button>`;
 }
 
 // ═══════════════════════════ ALIGN ═══════════════════════════
 function getAlignIds() { return multiSel.size >= 2 ? [...multiSel] : []; }
 function alignSel(dir) {
-  const ids = getAlignIds(); if (!ids.length) { toast('Выберите 2+ блока'); return; }
+  const ids = getAlignIds(); if (!ids.length) { toast(L('Выберите 2+ блока', 'Select 2+ blocks')); return; }
   const ns = ids.map(id=>nodes[id]).filter(Boolean);
   const sz = {}; ns.forEach(n=>{ sz[n.id]=nodeSize(n.id); });
   if (dir==='left')   { const v=Math.min(...ns.map(n=>n.x));            ns.forEach(n=>{n.x=v}); }
@@ -889,14 +942,14 @@ function alignSel(dir) {
   drawLines(); snapshot();
 }
 function distributeH() {
-  const ids = getAlignIds().sort((a,b)=>nodes[a].x-nodes[b].x); if(ids.length<3){toast('Нужно 3+ блока');return;}
+  const ids = getAlignIds().sort((a,b)=>nodes[a].x-nodes[b].x); if(ids.length<3){toast(L('Нужно 3+ блока', 'Needs 3+ blocks'));return;}
   const tot = ids.length, minX=nodes[ids[0]].x, maxX=nodes[ids[tot-1]].x;
   const step=(maxX-minX)/(tot-1);
   ids.forEach((id,i)=>{nodes[id].x=Math.round(minX+step*i);document.getElementById(id).style.left=nodes[id].x+'px';});
   drawLines(); snapshot();
 }
 function distributeV() {
-  const ids = getAlignIds().sort((a,b)=>nodes[a].y-nodes[b].y); if(ids.length<3){toast('Нужно 3+ блока');return;}
+  const ids = getAlignIds().sort((a,b)=>nodes[a].y-nodes[b].y); if(ids.length<3){toast(L('Нужно 3+ блока', 'Needs 3+ blocks'));return;}
   const tot=ids.length, minY=nodes[ids[0]].y, maxY=nodes[ids[tot-1]].y;
   const step=(maxY-minY)/(tot-1);
   ids.forEach((id,i)=>{nodes[id].y=Math.round(minY+step*i);document.getElementById(id).style.top=nodes[id].y+'px';});
@@ -966,58 +1019,58 @@ function selectConn(c, docIdx) {
 function selectConnAt(i){ selectConn(conns[i]); }
 /** Панель без выделения: подсказка и настройки всей схемы. */
 function renderEmptySidebar(){
-  document.getElementById('sb-head').textContent='Свойства';
-  document.getElementById('sb-body').innerHTML=`<div class="sb-empty">Выберите блок или линию для редактирования. К линии, блоку и группе можно прикрепить документы — регламенты, соглашения, SLA.</div>
-    <div class="fl" style="margin-top:18px">Документы на связях</div>
+  document.getElementById('sb-head').textContent=L('Свойства', 'Properties');
+  document.getElementById('sb-body').innerHTML=`<div class="sb-empty">${L('Выберите блок или линию для редактирования. К линии, блоку и группе можно прикрепить документы — регламенты, соглашения, SLA.', 'Select a block or a line to edit it. Lines, blocks and groups can carry documents — policies, agreements, SLAs.')}</div>
+    <div class="fl" style="margin-top:18px">${L('Документы на связях', 'Documents on links')}</div>
     ${viewSegHtml(DK.view(null, chartSettings), 'setChartView')}
-    <div class="hint-line">Вид для всей схемы. У отдельной связи его можно поменять — выделите линию.</div>`;
+    <div class="hint-line">${L('Вид для всей схемы. У отдельной связи его можно поменять — выделите линию.', 'The style for the whole chart. A single link can have its own — select the line.')}</div>`;
   syncMobSheet();
 }
 function renderSidebar(id) {
   const d=nodes[id]; if(!d) return;
-  document.getElementById('sb-head').textContent='Свойства блока';
+  document.getElementById('sb-head').textContent=L('Свойства блока', 'Block properties');
   const cBtns=COLORS.map(c=>`<div class="cp ${c===d.color?'sel':''}" style="background:${c}" title="${c}" onclick="setColor('${id}','${c}')"></div>`).join('');
   const lcBtns=LINE_COLORS.map(c=>`<div class="cp ${c===connLineColor?'sel':''}" style="background:${c}" title="${c}" onclick="setLC('${c}')"></div>`).join('');
-  const dRows=d.duties.map((t,i)=>`<div style="display:flex;gap:4px;margin-bottom:4px"><input type="text" value="${esc(t)}" placeholder="Обязанность" oninput="setDuty('${id}',${i},this.value)"><div class="xb" onclick="remDuty('${id}',${i})">×</div></div>`).join('');
+  const dRows=d.duties.map((t,i)=>`<div style="display:flex;gap:4px;margin-bottom:4px"><input type="text" value="${esc(t)}" placeholder="${L('Обязанность', 'Responsibility')}" oninput="setDuty('${id}',${i},this.value)"><div class="xb" onclick="remDuty('${id}',${i})">×</div></div>`).join('');
   /* Аватар — ссылкой или файлом. Вшитый файл показываем плашкой с
      размером: длинный data-URI в поле ввода не прочитать и не поправить. */
   const eRows=(d.emps||[]).map((e,i)=>{
     const av=e.avatar||'';
     const embedded=av.indexOf('data:')===0;
     const avField=embedded
-      ? `<span class="av-chip" title="Картинка вшита в схему">Файл в схеме · ${humanSize(av)}</span>`
-      : `<input type="text" value="${esc(av)}" placeholder="ссылка на аватар" oninput="setEA('${id}',${i},this.value)">`;
-    return `<div class="emp-item"><div class="av-btn" id="av-${id}-${i}" onclick="pickAv('${id}',${i})" title="Выбрать файл на компьютере">${av?`<img src="${esc(av)}">`:'📷'}</div><input type="text" value="${esc(e.name||'')}" placeholder="Имя" oninput="setEN('${id}',${i},this.value)"><input type="text" value="${esc(e.reddy||'')}" style="width:76px" placeholder="ID Reddy" oninput="setER('${id}',${i},this.value)"><div class="xb" onclick="remEmp('${id}',${i})">×</div></div>`
-      + `<div class="av-row">${avField}<button class="btn" style="padding:4px 8px;font-size:11px" onclick="pickAv('${id}',${i})">Файл</button>${av?`<div class="xb" onclick="clearAv('${id}',${i})" title="Убрать аватар">×</div>`:''}</div>`;
+      ? `<span class="av-chip" title="${L('Картинка вшита в схему', 'The image is embedded in the chart')}">${L('Файл в схеме ·', 'File in chart ·')} ${humanSize(av)}</span>`
+      : `<input type="text" value="${esc(av)}" placeholder="${L('ссылка на аватар', 'avatar link')}" oninput="setEA('${id}',${i},this.value)">`;
+    return `<div class="emp-item"><div class="av-btn" id="av-${id}-${i}" onclick="pickAv('${id}',${i})" title="${L('Выбрать файл на компьютере', 'Choose a file on your computer')}">${av?`<img src="${esc(av)}">`:'📷'}</div><input type="text" value="${esc(e.name||'')}" placeholder="${L('Имя', 'Name')}" oninput="setEN('${id}',${i},this.value)"><input type="text" value="${esc(e.reddy||'')}" style="width:76px" placeholder="ID Reddy" oninput="setER('${id}',${i},this.value)"><div class="xb" onclick="remEmp('${id}',${i})">×</div></div>`
+      + `<div class="av-row">${avField}<button class="btn" style="padding:4px 8px;font-size:11px" onclick="pickAv('${id}',${i})">${L('Файл', 'File')}</button>${av?`<div class="xb" onclick="clearAv('${id}',${i})" title="${L('Убрать аватар', 'Remove avatar')}">×</div>`:''}</div>`;
   }).join('');
-  const cConns=conns.map((c,i)=>{if(c.from!==id&&c.to!==id)return'';const out=c.from===id;const other=nodes[out?c.to:c.from];const nd=(c.docs||[]).length;return`<div class="conn-chip"><span class="lbl go" title="Открыть связь и её документы" onclick="selectConnAt(${i})">${c.both?'↔':out?'→':'←'} ${esc(other?.role||'')}</span>${nd?`<span class="nd" title="${DK.docWord(nd)}">${nd} док.</span>`:''}<div class="conn-dir ${c.both?'on':''}" title="${c.both?'Сделать односторонней':'Сделать двусторонней'}" onclick="toggleConnBoth(${i})">⇄</div><div class="xb" style="font-size:13px" onclick="removeConn(${i})">×</div></div>`;}).join('');
+  const cConns=conns.map((c,i)=>{if(c.from!==id&&c.to!==id)return'';const out=c.from===id;const other=nodes[out?c.to:c.from];const nd=(c.docs||[]).length;return`<div class="conn-chip"><span class="lbl go" title="${L('Открыть связь и её документы', 'Open the link and its documents')}" onclick="selectConnAt(${i})">${c.both?'↔':out?'→':'←'} ${esc(other?.role||'')}</span>${nd?`<span class="nd" title="${DK.docWord(nd)}">${nd} ${L('док.', 'docs')}</span>`:''}<div class="conn-dir ${c.both?'on':''}" title="${c.both?L('Сделать односторонней', 'Make one-way'):L('Сделать двусторонней', 'Make two-way')}" onclick="toggleConnBoth(${i})">⇄</div><div class="xb" style="font-size:13px" onclick="removeConn(${i})">×</div></div>`;}).join('');
   const isGroup = d.kind === 'group';
   /* У группы своя половина полей: описание вместо обязанностей,
      ни графика, ни сотрудников — так же, как на готовой странице. */
   const roleFields = `
-    <div class="fl">График</div><input type="text" value="${esc(d.sched)}" oninput="setF('${id}','sched',this.value)" style="max-width:90px">`;
+    <div class="fl">${L('График', 'Hours')}</div><input type="text" value="${esc(d.sched)}" oninput="setF('${id}','sched',this.value)" style="max-width:90px">`;
   const kindFields = isGroup ? `
-    <div class="fl">Описание</div><textarea placeholder="Чем занимается направление" oninput="setF('${id}','desc',this.value)">${esc(d.desc||'')}</textarea>
-    <div class="hint-line">Пустое описание — карточка на странице не раскрывается: это просто шапка над блоками.</div>` : `
-    <div class="fl">Обязанности</div><div id="duties-${id}">${dRows}</div>
-    <button class="btn" style="width:100%;justify-content:center;margin-top:4px" onclick="addDuty('${id}')">+ Добавить</button>
-    ${d.emps!==null?`<div class="fl" style="display:flex;align-items:center;justify-content:space-between"><span>Сотрудники</span><button class="btn" style="padding:2px 8px;font-size:11px;border-radius:6px" onclick="toggleEmps('${id}')">✕ Скрыть</button></div><div id="emps-${id}">${eRows}</div><button class="btn" style="width:100%;justify-content:center;margin-top:4px" onclick="addEmp('${id}')">+ Добавить</button>`:`<div class="fl" style="display:flex;align-items:center;justify-content:space-between"><span style="color:var(--t3)">Сотрудники скрыты</span><button class="btn" style="padding:2px 8px;font-size:11px;border-radius:6px" onclick="toggleEmps('${id}')">＋ Показать</button></div>`}`;
+    <div class="fl">${L('Описание', 'Description')}</div><textarea placeholder="${L('Чем занимается направление', 'What this department does')}" oninput="setF('${id}','desc',this.value)">${esc(d.desc||'')}</textarea>
+    <div class="hint-line">${L('Пустое описание — карточка на странице не раскрывается: это просто шапка над блоками.', 'With no description the card doesn\'t expand on the page: it\'s just a header above the blocks.')}</div>` : `
+    <div class="fl">${L('Обязанности', 'Responsibilities')}</div><div id="duties-${id}">${dRows}</div>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:4px" onclick="addDuty('${id}')">${L('+ Добавить', '+ Add')}</button>
+    ${d.emps!==null?`<div class="fl" style="display:flex;align-items:center;justify-content:space-between"><span>${L('Сотрудники', 'Employees')}</span><button class="btn" style="padding:2px 8px;font-size:11px;border-radius:6px" onclick="toggleEmps('${id}')">${L('✕ Скрыть', '✕ Hide')}</button></div><div id="emps-${id}">${eRows}</div><button class="btn" style="width:100%;justify-content:center;margin-top:4px" onclick="addEmp('${id}')">${L('+ Добавить', '+ Add')}</button>`:`<div class="fl" style="display:flex;align-items:center;justify-content:space-between"><span style="color:var(--t3)">${L('Сотрудники скрыты', 'Employees hidden')}</span><button class="btn" style="padding:2px 8px;font-size:11px;border-radius:6px" onclick="toggleEmps('${id}')">${L('＋ Показать', '＋ Show')}</button></div>`}`;
   document.getElementById('sb-body').innerHTML=`
-    <div class="fl">Вид блока</div>
-    <div class="kind-seg"><button class="${isGroup?'':'on'}" onclick="setKind('${id}','role')">Должность</button><button class="${isGroup?'on':''}" onclick="setKind('${id}','group')">Группа</button></div>
-    <div class="fl">${isGroup?'Название группы':'Должность'}</div><input type="text" value="${esc(d.role)}" oninput="setF('${id}','role',this.value)">
-    <div class="fl">Подпись</div><input type="text" value="${esc(d.dept)}" oninput="setF('${id}','dept',this.value)">
+    <div class="fl">${L('Вид блока', 'Block type')}</div>
+    <div class="kind-seg"><button class="${isGroup?'':'on'}" onclick="setKind('${id}','role')">${L('Должность', 'Role')}</button><button class="${isGroup?'on':''}" onclick="setKind('${id}','group')">${L('Группа', 'Group')}</button></div>
+    <div class="fl">${isGroup?L('Название группы', 'Group name'):L('Должность', 'Role')}</div><input type="text" value="${esc(d.role)}" oninput="setF('${id}','role',this.value)">
+    <div class="fl">${L('Подпись', 'Caption')}</div><input type="text" value="${esc(d.dept)}" oninput="setF('${id}','dept',this.value)">
     ${isGroup?'':roleFields}
-    <div class="fl">Цвет блока</div><div class="color-row">${cBtns}</div>
+    <div class="fl">${L('Цвет блока', 'Block color')}</div><div class="color-row">${cBtns}</div>
     <div class="custom-c"><input type="color" value="${d.color}" oninput="setColor('${id}',this.value)"><input type="text" value="${d.color}" oninput="setColor('${id}',this.value)"></div>
-    <div class="fl">Цвет новых линий</div><div class="color-row">${lcBtns}</div>
+    <div class="fl">${L('Цвет новых линий', 'Color of new lines')}</div><div class="color-row">${lcBtns}</div>
     <div class="custom-c"><input type="color" id="lc-pick" value="${connLineColor}" oninput="setLC(this.value)"><input type="text" id="lc-text" value="${connLineColor}" oninput="setLC(this.value)"></div>
     ${kindFields}
     ${docsEditorHtml(d.docs)}
-    <div class="fl">Связи</div><div id="cc-${id}">${cConns||'<div style="font-size:11.5px;color:var(--t3);font-style:italic">Нет связей</div>'}</div>
-    <div class="hint-line">Нажмите на связь, чтобы прикрепить к ней документы.</div>
+    <div class="fl">${L('Связи', 'Links')}</div><div id="cc-${id}">${cConns||L('<div style="font-size:11.5px;color:var(--t3);font-style:italic">Нет связей</div>', '<div style="font-size:11.5px;color:var(--t3);font-style:italic">No links</div>')}</div>
+    <div class="hint-line">${L('Нажмите на связь, чтобы прикрепить к ней документы.', 'Click a link to attach documents to it.')}</div>
     <div style="height:8px"></div>
-    <button class="btn danger" style="width:100%;justify-content:center" onclick="deleteSelected()">Удалить блок</button>`;
+    <button class="btn danger" style="width:100%;justify-content:center" onclick="deleteSelected()">${L('Удалить блок', 'Delete block')}</button>`;
   syncMobSheet();
 }
 
@@ -1027,7 +1080,7 @@ function renderSidebar(id) {
    раскрытый документ правится на месте. Обработчики — в атрибутах,
    чтобы работала и копия панели в мобильной шторке. */
 const VIEW_ORDER=['beads','lines','count','collapse'];
-const VIEW_SHORT={beads:'Бусины',lines:'Линии',count:'Счётчик',collapse:'Свернуть'};
+const VIEW_SHORT={beads:L('Бусины', 'Beads'),lines:L('Линии', 'Lines'),count:L('Счётчик', 'Counter'),collapse:L('Свернуть', 'Collapse')};
 const VIEW_ICON={
   beads:'<path d="M9 1v16"/><rect class="pl" x="4.5" y="3.5" width="9" height="4" rx="2"/><rect class="pl" x="4.5" y="10.5" width="9" height="4" rx="2"/>',
   lines:'<path d="M6 1v16M9 1v16M12 1v16"/><rect class="pl" x="2.5" y="4" width="7" height="3.6" rx="1.8"/><rect class="pl" x="8.5" y="10.4" width="7" height="3.6" rx="1.8"/>',
@@ -1043,19 +1096,19 @@ function docsEditorHtml(list){
   const dark=isDark();
   const rows=list.map((x,i)=>{
     const open=i===docOpenIdx, ty=DK.ty(x.type);
-    let h=`<div class="dl-row${open?' open':''}" onclick="docToggle(${i})">${DK.icon(x.type,dark)}<span class="t" data-doc-t="${i}">${esc(x.title||'Без названия')}</span>${DK.safeUrl(x.url)?'<span class="lk" title="Есть ссылка">↗</span>':''}</div>`;
+    let h=`<div class="dl-row${open?' open':''}" onclick="docToggle(${i})">${DK.icon(x.type,dark)}<span class="t" data-doc-t="${i}">${esc(x.title||L('Без названия', 'Untitled'))}</span>${DK.safeUrl(x.url)?L('<span class="lk" title="Есть ссылка">↗</span>', '<span class="lk" title="Has a link">↗</span>'):''}</div>`;
     if(open) h+=`<div class="dl-edit">
-      <div class="fl">Тип</div><div class="tseg">${DOC_TYPES.map(k=>`<button type="button" class="${k===ty?'on':''}" style="--tc:${DK.tcolor(k,dark)}" onclick="docSetType(${i},'${k}')">${DK.icon(k,dark)}${DK.TYPES[k].name}</button>`).join('')}</div>
-      <div class="fl">Название</div><input type="text" maxlength="28" value="${esc(x.title||'')}" placeholder="Регламент скидок" oninput="docSet(${i},'title',this.value)">
-      <div class="fl">Описание</div><textarea placeholder="О чём документ и кто за что отвечает" oninput="docSet(${i},'desc',this.value)">${esc(x.desc||'')}</textarea>
-      <div class="fl">Ссылка</div><input type="text" value="${esc(x.url||'')}" placeholder="https://confluence…" oninput="docSet(${i},'url',this.value)">
-      <div class="dl-acts"><button class="btn" title="Выше" onclick="docMove(${i},-1)"${i===0?' disabled':''}>↑</button><button class="btn" title="Ниже" onclick="docMove(${i},1)"${i===list.length-1?' disabled':''}>↓</button><button class="btn danger" onclick="docDel(${i})">Удалить</button></div>
+      <div class="fl">${L('Тип', 'Type')}</div><div class="tseg">${DOC_TYPES.map(k=>`<button type="button" class="${k===ty?'on':''}" style="--tc:${DK.tcolor(k,dark)}" onclick="docSetType(${i},'${k}')">${DK.icon(k,dark)}${DK.TYPES[k].name}</button>`).join('')}</div>
+      <div class="fl">${L('Название', 'Title')}</div><input type="text" maxlength="28" value="${esc(x.title||'')}" placeholder="${L('Регламент скидок', 'Discount policy')}" oninput="docSet(${i},'title',this.value)">
+      <div class="fl">${L('Описание', 'Description')}</div><textarea placeholder="${L('О чём документ и кто за что отвечает', 'What the document covers and who is responsible for what')}" oninput="docSet(${i},'desc',this.value)">${esc(x.desc||'')}</textarea>
+      <div class="fl">${L('Ссылка', 'Link')}</div><input type="text" value="${esc(x.url||'')}" placeholder="https://confluence…" oninput="docSet(${i},'url',this.value)">
+      <div class="dl-acts"><button class="btn" title="${L('Выше', 'Up')}" onclick="docMove(${i},-1)"${i===0?' disabled':''}>↑</button><button class="btn" title="${L('Ниже', 'Down')}" onclick="docMove(${i},1)"${i===list.length-1?' disabled':''}>↓</button><button class="btn danger" onclick="docDel(${i})">${L('Удалить', 'Delete')}</button></div>
     </div>`;
     return h;
   }).join('');
-  return `<div class="fl">Документы${list.length?' · '+list.length:''}</div>
-    <div class="dl">${rows||'<div class="dl-empty">Регламенты, соглашения, SLA — всё, что относится к этому месту схемы</div>'}</div>
-    <button class="btn" style="width:100%;justify-content:center;margin-top:6px" onclick="docAdd()">+ Документ</button>`;
+  return `<div class="fl">${L('Документы', 'Documents')}${list.length?' · '+list.length:''}</div>
+    <div class="dl">${rows||L('<div class="dl-empty">Регламенты, соглашения, SLA — всё, что относится к этому месту схемы</div>', '<div class="dl-empty">Policies, agreements, SLAs — anything that belongs to this place on the chart</div>')}</div>
+    <button class="btn" style="width:100%;justify-content:center;margin-top:6px" onclick="docAdd()">${L('+ Документ', '+ Document')}</button>`;
 }
 function renderConnSidebar(){
   const c=selConn; if(!c) return;
@@ -1063,18 +1116,18 @@ function renderConnSidebar(){
   if(!Array.isArray(c.docs)) c.docs=[];
   const own=DK.VIEWS[c.docsView], cur=DK.view(c, chartSettings), n=c.docs.length;
   const lcBtns=LINE_COLORS.map(col=>`<div class="cp ${col===c.color?'sel':''}" style="background:${col}" title="${col}" onclick="connSet('color','${col}')"></div>`).join('');
-  document.getElementById('sb-head').textContent='Связь';
+  document.getElementById('sb-head').textContent=L('Связь', 'Link');
   document.getElementById('sb-body').innerHTML=`
     <div class="route"><span class="d" style="background:${esc(a.color||'#999')}"></span><span>${esc(a.role||'')}</span><span class="ar">${c.both?'↔':'→'}</span><span class="d" style="background:${esc(b.color||'#999')}"></span><span>${esc(b.role||'')}</span></div>
-    <div class="fl">Направление</div>
-    <div class="kind-seg"><button class="${c.both?'':'on'}" onclick="connSet('both',false)">→ В одну</button><button class="${c.both?'on':''}" onclick="connSet('both',true)">↔ В обе</button></div>
-    <div class="fl">Цвет линии</div><div class="color-row">${lcBtns}</div>
+    <div class="fl">${L('Направление', 'Direction')}</div>
+    <div class="kind-seg"><button class="${c.both?'':'on'}" onclick="connSet('both',false)">${L('→ В одну', '→ One-way')}</button><button class="${c.both?'on':''}" onclick="connSet('both',true)">${L('↔ В обе', '↔ Two-way')}</button></div>
+    <div class="fl">${L('Цвет линии', 'Line color')}</div><div class="color-row">${lcBtns}</div>
     ${docsEditorHtml(c.docs)}
-    <div class="fl">Вид документов на линии</div>
+    <div class="fl">${L('Вид документов на линии', 'Documents on the line')}</div>
     ${viewSegHtml(cur,'connSetView')}
-    <div class="hint-line">${own?`Своя настройка этой связи. <a onclick="connSetView('')">Как во всей схеме</a>`:'Как во всей схеме — меняется, когда ничего не выделено.'}${cur==='collapse'&&n>3?' На линии видны первые три документа, остальные — в «+'+(n-2)+'».':''}</div>
+    <div class="hint-line">${own?`${L('Своя настройка этой связи.', 'This link has its own setting.')} <a onclick="connSetView('')">${L('Как во всей схеме', 'Same as the whole chart')}</a>`:L('Как во всей схеме — меняется, когда ничего не выделено.', 'Same as the whole chart — change it with nothing selected.')}${cur==='collapse'&&n>3?L(' На линии видны первые три документа, остальные — в «+', ' The line shows the first three documents, the rest are under “+')+(n-2)+L('».','”.'):''}</div>
     <div style="height:10px"></div>
-    <button class="btn danger" style="width:100%;justify-content:center" onclick="deleteSelected()">Удалить связь</button>`;
+    <button class="btn danger" style="width:100%;justify-content:center" onclick="deleteSelected()">${L('Удалить связь', 'Delete link')}</button>`;
   syncMobSheet();
 }
 /** Перерисовать то, что выделено, — панель, карточку, линии. */
@@ -1097,7 +1150,7 @@ function docAdd(){
 function docSet(i,f,v){
   const l=docList(); if(!l||!l[i]) return;
   l[i][f]=v;
-  if(f==='title') document.querySelectorAll(`[data-doc-t="${i}"]`).forEach(el=>{el.textContent=v||'Без названия';});
+  if(f==='title') document.querySelectorAll(`[data-doc-t="${i}"]`).forEach(el=>{el.textContent=v||L('Без названия', 'Untitled');});
   if(selConn) drawLines();
 }
 function docSetType(i,k){ const l=docList(); if(!l||!l[i]) return; l[i].type=k; refreshSel(); snapshot(); }
@@ -1105,7 +1158,7 @@ function docMove(i,d){
   const l=docList(); const j=i+d; if(!l||j<0||j>=l.length) return;
   const x=l[i]; l[i]=l[j]; l[j]=x; docOpenIdx=j; refreshSel(); snapshot();
 }
-function docDel(i){ const l=docList(); if(!l||!l[i]) return; l.splice(i,1); docOpenIdx=-1; refreshSel(); snapshot(); toast('Документ удалён'); }
+function docDel(i){ const l=docList(); if(!l||!l[i]) return; l.splice(i,1); docOpenIdx=-1; refreshSel(); snapshot(); toast(L('Документ удалён', 'Document deleted')); }
 function connSet(f,v){
   const c=selConn; if(!c) return;
   if(f==='both'){ if(v) c.both=true; else delete c.both; }
@@ -1166,7 +1219,7 @@ function clearAv(id,i){if(!nodes[id]?.emps[i])return;nodes[id].emps[i].avatar=''
 /** Размер вшитой картинки: data-URI это base64, ~3/4 от длины строки. */
 function humanSize(v){
   const bytes=Math.round(String(v||'').length*0.75);
-  return bytes>1048576?(bytes/1048576).toFixed(1)+' МБ':Math.max(1,Math.round(bytes/1024))+' КБ';
+  return bytes>1048576?(bytes/1048576).toFixed(1)+L(' МБ', ' MB'):Math.max(1,Math.round(bytes/1024))+L(' КБ', ' KB');
 }
 function pickAv(id,i){
   const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
@@ -1195,17 +1248,17 @@ function pickAv(id,i){
 }
 
 // ═══════════════════════════ CONNECTIONS ═════════════════════
-function toggleConn(){connMode=!connMode;connFrom=null;document.getElementById('conn-banner').classList.toggle('show',connMode);document.getElementById('btn-conn').classList.toggle('active',connMode);if(!connMode){document.querySelectorAll('.onode').forEach(n=>n.classList.remove('conn-src','conn-tgt-ok'));document.getElementById('conn-text').textContent='Кликните на источник';}}
+function toggleConn(){connMode=!connMode;connFrom=null;document.getElementById('conn-banner').classList.toggle('show',connMode);document.getElementById('btn-conn').classList.toggle('active',connMode);if(!connMode){document.querySelectorAll('.onode').forEach(n=>n.classList.remove('conn-src','conn-tgt-ok'));document.getElementById('conn-text').textContent=L('Кликните на источник', 'Click the source');}}
 function handleConn(id){
-  if(!connFrom){connFrom=id;document.getElementById(id)?.classList.add('conn-src');document.getElementById('conn-text').textContent='Теперь кликните на цель';document.querySelectorAll(`.onode:not(#${id})`).forEach(n=>n.classList.add('conn-tgt-ok'));}
+  if(!connFrom){connFrom=id;document.getElementById(id)?.classList.add('conn-src');document.getElementById('conn-text').textContent=L('Теперь кликните на цель', 'Now click the target');document.querySelectorAll(`.onode:not(#${id})`).forEach(n=>n.classList.add('conn-tgt-ok'));}
   else if(connFrom!==id){
     const rev=conns.find(c=>c.from===id&&c.to===connFrom);
-    if(conns.some(c=>c.from===connFrom&&c.to===id))toast('Связь уже существует');
+    if(conns.some(c=>c.from===connFrom&&c.to===id))toast(L('Связь уже существует', 'The link already exists'));
     /* Обратная связь уже есть — второй линии поверх не рисуем,
        а делаем существующую двусторонней. */
-    else if(rev){if(rev.both)toast('Связь уже существует');else{rev.both=true;toast('Связь стала двусторонней');snapshot();}}
-    else{const c={from:connFrom,to:id,color:connLineColor};if(connBoth)c.both=true;conns.push(c);toast(connBoth?'Двусторонняя связь добавлена':'Связь добавлена');snapshot();}
-    document.getElementById(connFrom)?.classList.remove('conn-src');document.querySelectorAll('.onode').forEach(n=>n.classList.remove('conn-tgt-ok'));connFrom=null;document.getElementById('conn-text').textContent='Кликните на источник';drawLines();if(selId)renderSidebar(selId);
+    else if(rev){if(rev.both)toast(L('Связь уже существует', 'The link already exists'));else{rev.both=true;toast(L('Связь стала двусторонней', 'The link is now two-way'));snapshot();}}
+    else{const c={from:connFrom,to:id,color:connLineColor};if(connBoth)c.both=true;conns.push(c);toast(connBoth?L('Двусторонняя связь добавлена', 'Two-way link added'):L('Связь добавлена', 'Link added'));snapshot();}
+    document.getElementById(connFrom)?.classList.remove('conn-src');document.querySelectorAll('.onode').forEach(n=>n.classList.remove('conn-tgt-ok'));connFrom=null;document.getElementById('conn-text').textContent=L('Кликните на источник', 'Click the source');drawLines();if(selId)renderSidebar(selId);
   }
 }
 function removeConn(i){conns.splice(i,1);drawLines();if(selId)renderSidebar(selId);snapshot();}
@@ -1218,13 +1271,13 @@ function toggleConnBoth(i){const c=conns[i];if(!c)return;if(c.both)delete c.both
 function chartDocsKit(){
   if (window.__chartDocs) return window.__chartDocs;
   var TYPES = {
-    reg:  { name:'Регламент',  c:['#4f46e5','#a5b4fc'], ic:'<path d="M3.5 1.5h4l2.5 2.5v7.5h-6.5z"/><path d="M7.5 1.5V4H10"/><path d="M5.3 7h3M5.3 9h2"/>' },
-    agr:  { name:'Соглашение', c:['#0e7490','#67e8f9'], ic:'<circle cx="4.9" cy="6.5" r="2.9"/><circle cx="8.1" cy="6.5" r="2.9"/>' },
+    reg:  { name:L('Регламент', 'Policy'),  c:['#4f46e5','#a5b4fc'], ic:'<path d="M3.5 1.5h4l2.5 2.5v7.5h-6.5z"/><path d="M7.5 1.5V4H10"/><path d="M5.3 7h3M5.3 9h2"/>' },
+    agr:  { name:L('Соглашение', 'Agreement'), c:['#0e7490','#67e8f9'], ic:'<circle cx="4.9" cy="6.5" r="2.9"/><circle cx="8.1" cy="6.5" r="2.9"/>' },
     sla:  { name:'SLA',        c:['#b45309','#fcd34d'], ic:'<circle cx="6.5" cy="6.5" r="4.6"/><path d="M6.5 4v2.7l1.8 1.1"/>' },
-    proc: { name:'Процесс',    c:['#475569','#cbd5e1'], ic:'<circle cx="3.2" cy="3.4" r="1.5"/><circle cx="9.8" cy="9.6" r="1.5"/><path d="M4.7 3.4h2.8a2.2 2.2 0 0 1 2.2 2.2v2.5"/>' },
-    none: { name:'Без типа',   c:['#85837e','#8a8781'], ic:'<circle cx="6.5" cy="6.5" r="1.9" fill="currentColor" stroke="none"/>' }
+    proc: { name:L('Процесс', 'Process'),    c:['#475569','#cbd5e1'], ic:'<circle cx="3.2" cy="3.4" r="1.5"/><circle cx="9.8" cy="9.6" r="1.5"/><path d="M4.7 3.4h2.8a2.2 2.2 0 0 1 2.2 2.2v2.5"/>' },
+    none: { name:L('Без типа', 'No type'),   c:['#85837e','#8a8781'], ic:'<circle cx="6.5" cy="6.5" r="1.9" fill="currentColor" stroke="none"/>' }
   };
-  var VIEWS = { collapse:'Со сворачиванием', beads:'Бусины', lines:'Отдельные линии', count:'Счётчик' };
+  var VIEWS = { collapse:L('Со сворачиванием', 'Collapsed'), beads:L('Бусины', 'Beads'), lines:L('Отдельные линии', 'Separate lines'), count:L('Счётчик', 'Counter') };
   /* На линии — не больше трёх баблов в виде «Со сворачиванием»;
      шаг по вертикали, отступ от карточек, зазор и шаг пучка линий. */
   var CAP = 3, SLOT = 36, EDGE = 24, GAP = 8, LANE = 11;
@@ -1307,10 +1360,10 @@ function chartDocsKit(){
     var c = tcolor(t, dark);
     return '<span class="cd-ic" style="color:' + c + ';background:' + ha(c, dark ? .16 : .13) + '"><svg viewBox="0 0 13 13" aria-hidden="true">' + TYPES[ty(t)].ic + '</svg></span>';
   }
-  function plural(n, f){ var a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2]; }
-  function docWord(n){ return n + ' ' + plural(n, ['документ','документа','документов']); }
+  function plural(n, f){ if (typeof STUDIO_LANG !== 'undefined' && STUDIO_LANG === 'en') return n === 1 ? f[0] : f[2]; var a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2]; }
+  function docWord(n){ return n + ' ' + plural(n, [L('документ', 'document'),L('документа', 'documents'),L('документов', 'documents')]); }
   function docsOf(x){ return x && Array.isArray(x.docs) ? x.docs.filter(function(d){ return d && typeof d === 'object'; }) : []; }
-  function title(d){ return String(d.title || '').trim() || 'Без названия'; }
+  function title(d){ return String(d.title || '').trim() || L('Без названия', 'Untitled'); }
   function view(c, settings){
     var v = c && c.docsView;
     if (!VIEWS[v]) v = settings && settings.docsView;
@@ -1319,14 +1372,14 @@ function chartDocsKit(){
   /* Подпись источника по адресу — так же, как плитки в хабах. */
   function source(url){
     var h = String(url || '');
-    if (/docs\.google\.com\/spreadsheets|sheets\.google\./i.test(h)) return 'Google Таблица';
-    if (/docs\.google\.com\/document/i.test(h)) return 'Google Документ';
-    if (/docs\.google\.com\/forms|forms\.gle\//i.test(h)) return 'Google Форма';
-    if (/docs\.google\.com\/presentation/i.test(h)) return 'Google Презентация';
-    if (/drive\.google\.com/i.test(h)) return 'Google Диск';
+    if (/docs\.google\.com\/spreadsheets|sheets\.google\./i.test(h)) return L('Google Таблица', 'Google Sheet');
+    if (/docs\.google\.com\/document/i.test(h)) return L('Google Документ', 'Google Doc');
+    if (/docs\.google\.com\/forms|forms\.gle\//i.test(h)) return L('Google Форма', 'Google Form');
+    if (/docs\.google\.com\/presentation/i.test(h)) return L('Google Презентация', 'Google Slides');
+    if (/drive\.google\.com/i.test(h)) return L('Google Диск', 'Google Drive');
     if (/confluence|\/wiki\/|\/display\/|viewpage\.action|\/pages\/\d/i.test(h)) return 'Confluence';
     var m = h.match(/^https?:\/\/(?:www\.)?([^\/?#]+)/i);
-    return m ? m[1] : 'Ссылка';
+    return m ? m[1] : L('Ссылка', 'Link');
   }
   function safeUrl(u){
     u = String(u || '').trim();
@@ -1440,7 +1493,7 @@ function chartDocsKit(){
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'cd-bead cd-more';
     b.style.setProperty('--c', 'var(--cd-t3,#999)'); b.style.setProperty('--cr', 'rgba(127,127,127,.18)');
-    b.textContent = '+' + n; b.setAttribute('aria-label', 'Ещё ' + docWord(n));
+    b.textContent = '+' + n; b.setAttribute('aria-label', L('Ещё ', 'More: ') + docWord(n));
     return b;
   }
   function countEl(docs, dark){
@@ -1448,8 +1501,8 @@ function chartDocsKit(){
     b.type = 'button'; b.className = 'cd-bead cd-count';
     b.style.setProperty('--c', 'var(--cd-t3,#999)'); b.style.setProperty('--cr', 'rgba(127,127,127,.18)');
     b.innerHTML = '<span class="cd-stack">' + docs.slice(0, 3).map(function(d){ return icon(d.type, dark); }).join('') + '</span>' +
-      '<span><span class="cd-n">' + docs.length + '</span> ' + plural(docs.length, ['документ','документа','документов']) + '</span>';
-    b.setAttribute('aria-label', docWord(docs.length) + ' на связи');
+      '<span><span class="cd-n">' + docs.length + '</span> ' + plural(docs.length, [L('документ', 'document'),L('документа', 'documents'),L('документов', 'documents')]) + '</span>';
+    b.setAttribute('aria-label', docWord(docs.length) + L(' на связи', ' on the link'));
     return b;
   }
 
@@ -1572,8 +1625,8 @@ function chartDocsKit(){
       var url = safeUrl(d.url), desc = String(d.desc || '').trim();
       return '<div class="cd-li"><button type="button" class="cd-li-btn" aria-expanded="false">' + icon(d.type, dark) +
         '<span class="cd-li-t">' + esc(title(d)) + '</span>' + CHEV + '</button><div class="cd-li-more">' +
-        (desc ? '<div class="cd-li-desc">' + esc(desc) + '</div>' : (url ? '' : '<div class="cd-li-desc">Описания нет.</div>')) +
-        (url ? linkHtml('cd-ext', url, 'Открыть · ' + esc(source(url)) + ' ' + LINK) : '') + '</div></div>';
+        (desc ? '<div class="cd-li-desc">' + esc(desc) + '</div>' : (url ? '' : L('<div class="cd-li-desc">Описания нет.</div>', '<div class="cd-li-desc">No description.</div>'))) +
+        (url ? linkHtml('cd-ext', url, L('Открыть · ', 'Open · ') + esc(source(url)) + ' ' + LINK) : '') + '</div></div>';
     }).join('') + '</div>';
   }
   var pop = null, popAnchor = null, popKey = '', raf = 0;
@@ -1601,19 +1654,19 @@ function chartDocsKit(){
   function openDoc(anchor, d, via, dark){
     var c = tcolor(d.type, dark), url = safeUrl(d.url), desc = String(d.desc || '').trim();
     show(anchor,
-      '<div class="cd-bar" style="background:' + c + '"></div><div class="cd-head"><button type="button" class="cd-x" aria-label="Закрыть">' + XSVG + '</button>' +
+      '<div class="cd-bar" style="background:' + c + L('"></div><div class="cd-head"><button type="button" class="cd-x" aria-label="Закрыть">', '"></div><div class="cd-head"><button type="button" class="cd-x" aria-label="Close">') + XSVG + '</button>' +
       '<span class="cd-ty" style="color:' + c + ';background:' + ha(c, dark ? .16 : .12) + '">' + icon(d.type, dark) + TYPES[ty(d.type)].name + '</span>' +
       '<div class="cd-title">' + esc(title(d)) + '</div>' + viaHtml(via) + '</div>' +
       (desc ? '<div class="cd-body">' + esc(desc) + '</div>' : '') +
-      (url ? linkHtml('cd-open', url, 'Открыть документ<span class="cd-src">' + esc(source(url)) + ' ' + LINK + '</span>')
-           : '<div class="cd-nolink">' + (desc ? 'Ссылки нет — только описание.' : 'Ни описания, ни ссылки пока нет.') + '</div>'),
+      (url ? linkHtml('cd-open', url, L('Открыть документ<span class="cd-src">', 'Open document<span class="cd-src">') + esc(source(url)) + ' ' + LINK + '</span>')
+           : '<div class="cd-nolink">' + (desc ? L('Ссылки нет — только описание.', 'No link — description only.') : L('Ни описания, ни ссылки пока нет.', 'No description or link yet.')) + '</div>'),
       title(d));
   }
   function openList(anchor, docs, via, dark){
     show(anchor,
-      '<div class="cd-head"><button type="button" class="cd-x" aria-label="Закрыть">' + XSVG + '</button>' +
+      L('<div class="cd-head"><button type="button" class="cd-x" aria-label="Закрыть">', '<div class="cd-head"><button type="button" class="cd-x" aria-label="Close">') + XSVG + '</button>' +
       '<div class="cd-title">' + docWord(docs.length) + '</div>' + viaHtml(via) + '</div>' +
-      '<div class="cd-body cd-listbody">' + listHtml(docs, dark) + '</div>', 'Документы на связи');
+      '<div class="cd-body cd-listbody">' + listHtml(docs, dark) + '</div>', L('Документы на связи', 'Documents on the link'));
   }
   function position(){
     if (!popAnchor || !pop) return;
@@ -1740,7 +1793,7 @@ function copySel() {
     conns: conns.filter(c => set.has(c.from) && set.has(c.to)).map(c => ({ ...c })) };
   clipMem = JSON.stringify(data); clipSrc = clipMem; pasteN = 0;
   try { localStorage.setItem(CLIP_KEY, clipMem); } catch (e) {}
-  toast(ids.length === 1 ? 'Блок скопирован' : 'Скопировано блоков: ' + ids.length);
+  toast(ids.length === 1 ? L('Блок скопирован', 'Block copied') : L('Скопировано блоков: ', 'Blocks copied: ') + ids.length);
   return true;
 }
 function pasteClip() {
@@ -1774,7 +1827,7 @@ function pasteClip() {
   if (ids.length === 1) select(ids[0]);
   else { deselect(); ids.forEach(addMulti); updateMultiSidebar(); }
   drawLines(); snapshot();
-  toast(ids.length === 1 ? 'Блок вставлен' : 'Вставлено блоков: ' + ids.length);
+  toast(ids.length === 1 ? L('Блок вставлен', 'Block pasted') : L('Вставлено блоков: ', 'Blocks pasted: ') + ids.length);
   return true;
 }
 
@@ -1805,31 +1858,31 @@ cvWrap.addEventListener('click',e=>{
 });
 
 // ═══════════════════════════ CLEAR / EXAMPLE ═════════════════
-function clearAll(s){if(!s&&!confirm('Очистить?'))return;document.querySelectorAll('.onode').forEach(n=>n.remove());nodes={};conns=[];nc=0;clearMulti();deselect();drawLines();}
+function clearAll(s){if(!s&&!confirm(L('Очистить?', 'Clear the canvas?')))return;document.querySelectorAll('.onode').forEach(n=>n.remove());nodes={};conns=[];nc=0;clearMulti();deselect();drawLines();}
 function loadExample(){
   clearAll(true);
   const ex=[
-    {role:'Руководитель службы',dept:'Поддержка',sched:'5/2',color:'#5850c8',x:500,y:0,duties:['Стратегическое управление','Координация направлений','Эскалация инцидентов'],emps:[{name:'Иван Иванов',reddy:'@ivanov',avatar:''}]},
-    {role:'Супервайзер',dept:'Направление А',sched:'5/2',color:'#7c3aed',x:250,y:160,duties:['Управление направлением А','Мониторинг SLA'],emps:[{name:'Пётр Петров',reddy:'@petrov',avatar:''}]},
-    {role:'Супервайзер',dept:'Направление Б',sched:'5/2',color:'#9333ea',x:760,y:160,duties:['Управление направлением Б','Мониторинг SLA'],emps:[{name:'Анна Смирнова',reddy:'@smirnova',avatar:''}]},
-    {role:'Тимлид поддержки',dept:'Первая линия',sched:'5/2',color:'#0f766e',x:80,y:320,duties:['Руководство поддержкой','Анализ ошибок'],emps:[{name:'Мария Кузнецова',reddy:'@kuznetsova',avatar:''}]},
-    {role:'Тимлид контроля',dept:'Контроль качества',sched:'5/2',color:'#059669',x:850,y:320,duties:['Руководство контролем','Стандарты качества'],emps:[{name:'Сергей Попов',reddy:'@popov',avatar:''}]},
-    {role:'Специалист поддержки',dept:'Ведущий · А',sched:'5/2',color:'#1d4ed8',x:0,y:480,duties:['Сложные обращения А','Менторство'],emps:[{name:'Ольга Новикова',reddy:'@novikova',avatar:''}]},
-    {role:'Специалист поддержки',dept:'Ведущий · Б',sched:'5/2',color:'#2563eb',x:420,y:480,duties:['Сложные обращения Б'],emps:[{name:'Дмитрий Морозов',reddy:'@morozov',avatar:''}]},
-    {role:'Специалист контроля',dept:'Ведущий · А',sched:'5/2',color:'#0369a1',x:660,y:480,duties:['Контроль качества А'],emps:[{name:'Елена Волкова',reddy:'@volkova',avatar:''}]},
-    {role:'Специалист контроля',dept:'Ведущий · Б',sched:'5/2',color:'#0284c7',x:900,y:480,duties:['Контроль качества Б'],emps:[{name:'Алексей Соколов',reddy:'@sokolov',avatar:''}]},
-    {role:'Специалист поддержки',dept:'Смена · А · 2/2',sched:'2/2',color:'#3b82f6',x:0,y:640,duties:['Обработка обращений А'],emps:[{name:'Наталья Лебедева',reddy:'@lebedeva',avatar:''},{name:'Павел Козлов',reddy:'@kozlov',avatar:''}]},
-    {role:'Специалист поддержки',dept:'Смена · А и Б · 5/2',sched:'5/2',color:'#4338ca',x:210,y:640,duties:['Обработка обращений А и Б'],emps:[{name:'Ирина Соловьёва',reddy:'@soloveva',avatar:''},{name:'Роман Никитин',reddy:'@nikitin',avatar:''}]},
-    {role:'Специалист поддержки',dept:'Смена · Б · 2/2',sched:'2/2',color:'#4f46e5',x:420,y:640,duties:['Обработка обращений Б'],emps:[{name:'Юлия Орлова',reddy:'@orlova',avatar:''},{name:'Артём Макаров',reddy:'@makarov',avatar:''}]},
-    {role:'Специалист контроля',dept:'Смена · А · 2/2',sched:'2/2',color:'#0891b2',x:660,y:640,duties:['Проверка обращений А'],emps:[{name:'Дарья Зайцева',reddy:'@zaytseva',avatar:''},{name:'Максим Белов',reddy:'@belov',avatar:''}]},
-    {role:'Специалист контроля',dept:'Смена · Б · 2/2',sched:'2/2',color:'#06b6d4',x:900,y:640,duties:['Проверка обращений Б'],emps:[{name:'Ксения Титова',reddy:'@titova',avatar:''},{name:'Никита Фомин',reddy:'@fomin',avatar:''}]},
-    {role:'Оператор',dept:'Первая линия · А',sched:'2/2',color:'#be185d',x:100,y:800,duties:['Первичная обработка А'],emps:[]},
-    {role:'Оператор',dept:'Первая линия · Б',sched:'2/2',color:'#db2777',x:680,y:800,duties:['Первичная обработка Б'],emps:[]},
+    {role:L('Руководитель службы', 'Head of Service'),dept:L('Поддержка', 'Support'),sched:'5/2',color:'#5850c8',x:500,y:0,duties:[L('Стратегическое управление', 'Strategic management'),L('Координация направлений', 'Coordinating departments'),L('Эскалация инцидентов', 'Incident escalation')],emps:[{name:L('Иван Иванов', 'John Smith'),reddy:L('@ivanov', '@jsmith'),avatar:''}]},
+    {role:L('Супервайзер', 'Supervisor'),dept:L('Направление А', 'Department A'),sched:'5/2',color:'#7c3aed',x:250,y:160,duties:[L('Управление направлением А', 'Running department A'),L('Мониторинг SLA', 'SLA monitoring')],emps:[{name:L('Пётр Петров', 'Peter Brown'),reddy:L('@petrov', '@pbrown'),avatar:''}]},
+    {role:L('Супервайзер', 'Supervisor'),dept:L('Направление Б', 'Department B'),sched:'5/2',color:'#9333ea',x:760,y:160,duties:[L('Управление направлением Б', 'Running department B'),L('Мониторинг SLA', 'SLA monitoring')],emps:[{name:L('Анна Смирнова', 'Anna White'),reddy:L('@smirnova', '@awhite'),avatar:''}]},
+    {role:L('Тимлид поддержки', 'Support team lead'),dept:L('Первая линия', 'First line'),sched:'5/2',color:'#0f766e',x:80,y:320,duties:[L('Руководство поддержкой', 'Leading support'),L('Анализ ошибок', 'Error analysis')],emps:[{name:L('Мария Кузнецова', 'Maria Clark'),reddy:L('@kuznetsova', '@mclark'),avatar:''}]},
+    {role:L('Тимлид контроля', 'QA team lead'),dept:L('Контроль качества', 'Quality assurance'),sched:'5/2',color:'#059669',x:850,y:320,duties:[L('Руководство контролем', 'Leading QA'),L('Стандарты качества', 'Quality standards')],emps:[{name:L('Сергей Попов', 'Sam Taylor'),reddy:L('@popov', '@staylor'),avatar:''}]},
+    {role:L('Специалист поддержки', 'Support specialist'),dept:L('Ведущий · А', 'Senior · A'),sched:'5/2',color:'#1d4ed8',x:0,y:480,duties:[L('Сложные обращения А', 'Complex tickets A'),L('Менторство', 'Mentoring')],emps:[{name:L('Ольга Новикова', 'Olivia Green'),reddy:L('@novikova', '@ogreen'),avatar:''}]},
+    {role:L('Специалист поддержки', 'Support specialist'),dept:L('Ведущий · Б', 'Senior · B'),sched:'5/2',color:'#2563eb',x:420,y:480,duties:[L('Сложные обращения Б', 'Complex tickets B')],emps:[{name:L('Дмитрий Морозов', 'David Miller'),reddy:L('@morozov', '@dmiller'),avatar:''}]},
+    {role:L('Специалист контроля', 'QA specialist'),dept:L('Ведущий · А', 'Senior · A'),sched:'5/2',color:'#0369a1',x:660,y:480,duties:[L('Контроль качества А', 'Quality assurance A')],emps:[{name:L('Елена Волкова', 'Helen Walker'),reddy:L('@volkova', '@hwalker'),avatar:''}]},
+    {role:L('Специалист контроля', 'QA specialist'),dept:L('Ведущий · Б', 'Senior · B'),sched:'5/2',color:'#0284c7',x:900,y:480,duties:[L('Контроль качества Б', 'Quality assurance B')],emps:[{name:L('Алексей Соколов', 'Alex Turner'),reddy:L('@sokolov', '@aturner'),avatar:''}]},
+    {role:L('Специалист поддержки', 'Support specialist'),dept:L('Смена · А · 2/2', 'Shift · A · 2/2'),sched:'2/2',color:'#3b82f6',x:0,y:640,duties:[L('Обработка обращений А', 'Handling tickets A')],emps:[{name:L('Наталья Лебедева', 'Natalie Hughes'),reddy:L('@lebedeva', '@nhughes'),avatar:''},{name:L('Павел Козлов', 'Paul Adams'),reddy:L('@kozlov', '@padams'),avatar:''}]},
+    {role:L('Специалист поддержки', 'Support specialist'),dept:L('Смена · А и Б · 5/2', 'Shift · A & B · 5/2'),sched:'5/2',color:'#4338ca',x:210,y:640,duties:[L('Обработка обращений А и Б', 'Handling tickets A & B')],emps:[{name:L('Ирина Соловьёва', 'Irene Wood'),reddy:L('@soloveva', '@iwood'),avatar:''},{name:L('Роман Никитин', 'Ryan Scott'),reddy:L('@nikitin', '@rscott'),avatar:''}]},
+    {role:L('Специалист поддержки', 'Support specialist'),dept:L('Смена · Б · 2/2', 'Shift · B · 2/2'),sched:'2/2',color:'#4f46e5',x:420,y:640,duties:[L('Обработка обращений Б', 'Handling tickets B')],emps:[{name:L('Юлия Орлова', 'Julia King'),reddy:L('@orlova', '@jking'),avatar:''},{name:L('Артём Макаров', 'Arthur Bell'),reddy:L('@makarov', '@abell'),avatar:''}]},
+    {role:L('Специалист контроля', 'QA specialist'),dept:L('Смена · А · 2/2', 'Shift · A · 2/2'),sched:'2/2',color:'#0891b2',x:660,y:640,duties:[L('Проверка обращений А', 'Reviewing tickets A')],emps:[{name:L('Дарья Зайцева', 'Diana Moore'),reddy:L('@zaytseva', '@dmoore'),avatar:''},{name:L('Максим Белов', 'Max Hill'),reddy:L('@belov', '@mhill'),avatar:''}]},
+    {role:L('Специалист контроля', 'QA specialist'),dept:L('Смена · Б · 2/2', 'Shift · B · 2/2'),sched:'2/2',color:'#06b6d4',x:900,y:640,duties:[L('Проверка обращений Б', 'Reviewing tickets B')],emps:[{name:L('Ксения Титова', 'Kate Lewis'),reddy:L('@titova', '@klewis'),avatar:''},{name:L('Никита Фомин', 'Nick Young'),reddy:L('@fomin', '@nyoung'),avatar:''}]},
+    {role:L('Оператор', 'Operator'),dept:L('Первая линия · А', 'First line · A'),sched:'2/2',color:'#be185d',x:100,y:800,duties:[L('Первичная обработка А', 'Initial handling A')],emps:[]},
+    {role:L('Оператор', 'Operator'),dept:L('Первая линия · Б', 'First line · B'),sched:'2/2',color:'#db2777',x:680,y:800,duties:[L('Первичная обработка Б', 'Initial handling B')],emps:[]},
   ];
   const ids=ex.map(d=>addNode(d));
   const c=(a,b)=>{if(ids[a]&&ids[b])conns.push({from:ids[a],to:ids[b],color:'#8b8b8b'});};
   c(0,1);c(0,2);c(1,3);c(1,4);c(2,3);c(2,4);c(3,5);c(3,10);c(3,6);c(4,7);c(4,8);c(5,9);c(5,10);c(6,10);c(6,11);c(7,12);c(7,13);c(8,12);c(8,13);c(9,14);c(10,14);c(10,15);c(11,15);c(12,14);c(13,15);
-  clearMulti();deselect();drawLines();setTimeout(fitView,50);toast('Пример загружен');snapshot();
+  clearMulti();deselect();drawLines();setTimeout(fitView,50);toast(L('Пример загружен', 'Example loaded'));snapshot();
 }
 
 // ═══════════════════════════ EXPORT ══════════════════════════
@@ -1852,7 +1905,7 @@ function updateExpCode(){
     const code=buildExport(_avMode);
     document.getElementById('exp-code').textContent=code;
     if(_avMode==='url') renderAvFileList();
-  }catch(e){document.getElementById('exp-code').textContent='Ошибка: '+e.message;}
+  }catch(e){document.getElementById('exp-code').textContent=L('Ошибка: ', 'Error: ')+e.message;}
 }
 function renderAvFileList(){
   const baseUrl=document.getElementById('av-base-url').value.trim().replace(/\/$/,'');
@@ -1864,23 +1917,23 @@ function renderAvFileList(){
   });
   const el=document.getElementById('av-file-list');
   if(!empsWithAv.length){el.textContent='';return;}
-  el.innerHTML='<div style="font-size:11px;font-weight:600;color:var(--t2);margin-bottom:4px">Загрузите в репозиторий:</div>'
+  el.innerHTML=L('<div style="font-size:11px;font-weight:600;color:var(--t2);margin-bottom:4px">Загрузите в репозиторий:</div>', '<div style="font-size:11px;font-weight:600;color:var(--t2);margin-bottom:4px">Upload to the repository:</div>')
     +empsWithAv.map(e=>`<div style="font-family:'Geist Mono',monospace;font-size:10.5px;color:var(--accent)">📁 ${e.filename}</div>`).join('');
 }
 function avFilename(name){return 'emp_'+name.toLowerCase().replace(/[^a-zа-яё0-9]/gi,'_').replace(/_+/g,'_')+'.jpg';}
 function closeExp(){document.getElementById('exp-modal').classList.remove('open');}
 function closeExpBg(e){if(e.target===document.getElementById('exp-modal'))closeExp();}
-function copyExp(){navigator.clipboard.writeText(document.getElementById('exp-code').textContent).then(()=>toast('Скопировано!'));}
+function copyExp(){navigator.clipboard.writeText(document.getElementById('exp-code').textContent).then(()=>toast(L('Скопировано!', 'Copied!')));}
 function downloadExp(){
   const a=document.createElement('a');
   const code=document.getElementById('exp-code').textContent;
   a.href='data:text/html;charset=utf-8,'+encodeURIComponent(code);
-  a.download='orgchart.html';a.click();toast('Скачано');
+  a.download='orgchart.html';a.click();toast(L('Скачано', 'Downloaded'));
 }
 
 
 function buildExport(avatarMode){
-  const ns=Object.values(nodes);if(!ns.length)return'<!-- нет карточек -->';
+  const ns=Object.values(nodes);if(!ns.length)returnL('<!-- нет карточек -->', '<!-- no cards -->');
   const title=document.getElementById('chart-title').value||'Org Chart';
   const padX=40, padTop=16, padBottom=40;
   /* Размеры берём измеренные: карточка группы шире обычной, а блок
@@ -1917,7 +1970,7 @@ function buildExport(avatarMode){
   const REDDY=REDDY_ICON;
 
 return `<!DOCTYPE html>
-<html lang="ru">
+<html lang="${STUDIO_LANG}">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
@@ -1991,16 +2044,16 @@ html,body{height:100%;font-family:'Geist',system-ui,sans-serif;background:var(--
   <div class="hdr-mark"><svg viewBox="0 0 12 12"><rect x="1" y="1" width="4" height="4" rx="1"/><rect x="7" y="1" width="4" height="4" rx="1"/><rect x="1" y="7" width="4" height="4" rx="1"/><rect x="7" y="7" width="4" height="4" rx="1"/></svg></div>
   <div><div class="hdr-title">${esc(title)}</div></div>
   <div id="pan-hint" style="position:absolute;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.62);color:#fff;font-size:11.5px;padding:5px 16px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .5s;z-index:99;white-space:nowrap">
-    Тяните мышью для навигации&nbsp;·&nbsp;+/− для масштаба
+    ${L('Тяните мышью для навигации&nbsp;·&nbsp;+/− для масштаба', 'Drag to pan&nbsp;·&nbsp;+/− to zoom')}
   </div>
-  <div class="hdr-tip">Нажмите на карточку</div>
+  <div class="hdr-tip">${L('Нажмите на карточку', 'Click a card')}</div>
 </div>
 <div class="body" id="body"><div id="stage"><svg id="svg-lines"></svg><div id="cd-layer" class="cd-layer"></div></div></div>
 <div class="zoom-ctrl" id="zoom-ctrl">
-  <button onclick="chgZ(.15)" title="Увеличить">+</button>
+  <button onclick="chgZ(.15)" title="${L('Увеличить', 'Zoom in')}">+</button>
   <div id="zlbl" style="font-size:10px;font-weight:600;color:var(--t3);text-align:center;cursor:default">100%</div>
-  <button onclick="chgZ(-.15)" title="Уменьшить">−</button>
-  <button onclick="fitV()" title="Вписать всё" style="font-size:11px">⊡</button>
+  <button onclick="chgZ(-.15)" title="${L('Уменьшить', 'Zoom out')}">−</button>
+  <button onclick="fitV()" title="${L('Вписать всё', 'Fit all')}" style="font-size:11px">⊡</button>
 </div>
 
 <div class="dp" id="dp">
@@ -2010,10 +2063,11 @@ html,body{height:100%;font-family:'Geist',system-ui,sans-serif;background:var(--
     <div class="dp-role" id="dp-role"></div><div class="dp-dept" id="dp-dept"></div>
     <div class="dp-sched" id="dp-sched-box"><span class="dp-sd" id="dp-sd"></span><span id="dp-st"></span></div>
   </div>
-  <div class="dp-body"><div class="dp-slb" id="dp-slb-duties">Обязанности</div><div id="dp-duties"></div><div class="dp-slb" id="dp-slb-emps">Сотрудники</div><div id="dp-emps"></div><div class="dp-slb" id="dp-slb-docs">Документы</div><div id="dp-docs"></div></div>
+  <div class="dp-body"><div class="dp-slb" id="dp-slb-duties">${L('Обязанности', 'Responsibilities')}</div><div id="dp-duties"></div><div class="dp-slb" id="dp-slb-emps">${L('Сотрудники', 'Employees')}</div><div id="dp-emps"></div><div class="dp-slb" id="dp-slb-docs">${L('Документы', 'Documents')}</div><div id="dp-docs"></div></div>
 </div>
 </div>
 <script>
+${STUDIO_I18N.inline()}
 var NODES=${NODES_J};var CONNS=${CONNS_J};var SETTINGS=${SETTINGS_J};
 ${chartDocsKit.toString()}
 var DK=chartDocsKit();
@@ -2145,26 +2199,26 @@ function openNode(id){
   document.getElementById('dp-role').textContent=d.role;
   document.getElementById('dp-dept').textContent=d.dept;
   document.getElementById('dp-sd').style.background=d.color;
-  document.getElementById('dp-st').textContent='График '+d.sched;
+  document.getElementById('dp-st').textContent=L('График ','Hours ')+d.sched;
   document.getElementById('dp-sched-box').style.display=d.kind==='group'?'none':'inline-flex';
   DK.close();
   var docs=DK.docsOf(d),dark=window.matchMedia('(prefers-color-scheme:dark)').matches;
   document.getElementById('dp-slb-docs').style.display=docs.length?'block':'none';
-  document.getElementById('dp-slb-docs').textContent='Документы · '+docs.length;
+  document.getElementById('dp-slb-docs').textContent=L('Документы · ','Documents · ')+docs.length;
   document.getElementById('dp-docs').innerHTML=docs.length?DK.listHtml(docs,dark):'';
   if(d.kind==='group'){
     /* Группа с одними документами раскрывается без пустого «Описания». */
-    document.getElementById('dp-slb-duties').textContent='Описание';
+    document.getElementById('dp-slb-duties').textContent=L('Описание','Description');
     document.getElementById('dp-slb-duties').style.display=d.desc||!docs.length?'block':'none';
     document.getElementById('dp-duties').innerHTML=d.desc?'<div class="dp-desc">'+esc(d.desc)+'</div>':(docs.length?'':'<div class="dp-none">—</div>');
     document.getElementById('dp-slb-emps').style.display='none';
     document.getElementById('dp-emps').innerHTML='';
   } else {
-    document.getElementById('dp-slb-duties').textContent='Обязанности';
+    document.getElementById('dp-slb-duties').textContent=L('Обязанности','Responsibilities');
     document.getElementById('dp-slb-duties').style.display='block';
     document.getElementById('dp-duties').innerHTML=d.duties&&d.duties.length?d.duties.map(function(t){return'<div class="dp-duty"><span class="dp-dd" style="background:'+esc(d.color)+'"></span>'+esc(t)+'</div>';}).join(''):'<div class="dp-none">—</div>';
     document.getElementById('dp-slb-emps').style.display=(d.emps===null||d.emps===undefined)?'none':'block';
-    document.getElementById('dp-emps').innerHTML=(d.emps===null||d.emps===undefined)?'':(!d.emps.length)?'<div class="dp-none">Список уточняется</div>':d.emps.slice().sort(function(a,b){return(a.name||'').localeCompare(b.name||'','ru');}).map(function(e){
+    document.getElementById('dp-emps').innerHTML=(d.emps===null||d.emps===undefined)?'':(!d.emps.length)?L('<div class="dp-none">Список уточняется</div>','<div class="dp-none">List to be confirmed</div>'):d.emps.slice().sort(function(a,b){return(a.name||'').localeCompare(b.name||'','ru');}).map(function(e){
       var ini=(e.name||'').split(' ').map(function(w){return w[0]||'';}).join('').slice(0,2).toUpperCase();
       var avHtml=e.avatar?'<img src="'+esc(e.avatar)+'" alt="">':ini;
       var reddyHtml=e.reddy?'<div class="dp-eid"><img class="reddy-ic" src="'+REDDY_IC+'" alt="Reddy">'+esc(e.reddy)+'</div>':'';
@@ -2242,12 +2296,12 @@ function doImport(){
   const code=document.getElementById('imp-code').value.trim();
   const errEl=document.getElementById('imp-err');
   errEl.style.display='none';
-  if(!code){errEl.textContent='Вставьте HTML-код';errEl.style.display='block';return;}
+  if(!code){errEl.textContent=L('Вставьте HTML-код', 'Paste the HTML code');errEl.style.display='block';return;}
   try{
     // extract NODES and CONNS JSON from exported file
     const nm=code.match(/var NODES=(\[[\s\S]*?\]);/);
     const cm=code.match(/var CONNS=(\[[\s\S]*?\]);/);
-    if(!nm||!cm){errEl.textContent='Не найдены данные блоков. Убедитесь что вы вставили экспортированный HTML.';errEl.style.display='block';return;}
+    if(!nm||!cm){errEl.textContent=L('Не найдены данные блоков. Убедитесь что вы вставили экспортированный HTML.', 'No block data found. Make sure you pasted an exported HTML file.');errEl.style.display='block';return;}
     const importedNodes=JSON.parse(nm[1]);
     const importedConns=JSON.parse(cm[1]);
     /* Настройки схемы есть только в выгрузках с документами. */
@@ -2269,9 +2323,9 @@ function doImport(){
     conns=importedConns;
     clearMulti();deselect();drawLines();
     setTimeout(fitView,50);
-    snapshot();toast('Импортировано: '+importedNodes.length+' блоков, '+importedConns.length+' связей');
+    snapshot();toast(L('Импортировано: ', 'Imported: ')+importedNodes.length+L(' блоков, ', ' blocks, ')+importedConns.length+L(' связей', ' links'));
     closeImp();
-  } catch(e){errEl.textContent='Ошибка разбора: '+e.message;errEl.style.display='block';}
+  } catch(e){errEl.textContent=L('Ошибка разбора: ', 'Parse error: ')+e.message;errEl.style.display='block';}
 }
 
 // toast
@@ -2303,9 +2357,9 @@ function loadDiagram() {
   if (!DIAGRAM_ID) return;
   const body = lsRead(LS_DOC + DIAGRAM_ID, null);
   const row = docIndex().filter(function(d){ return d.id === DIAGRAM_ID; })[0];
-  if (!body || !row) { toast('Схема не найдена в этом браузере'); return; }
+  if (!body || !row) { toast(L('Схема не найдена в этом браузере', 'Chart not found in this browser')); return; }
 
-  document.getElementById('chart-title').value = row.title || 'Без названия';
+  document.getElementById('chart-title').value = row.title || L('Без названия', 'Untitled');
   document.querySelectorAll('.onode').forEach(function(n){ n.remove(); });
   nodes = {};
   conns = body.conns || [];
@@ -2339,10 +2393,10 @@ function saveDiagram() {
   if (!DIAGRAM_ID) return;
   clearTimeout(saveTimer);
   updateSaveStatus('saving');
-  const title = document.getElementById('chart-title').value || 'Без названия';
+  const title = document.getElementById('chart-title').value || L('Без названия', 'Untitled');
   if (!lsWrite(LS_DOC + DIAGRAM_ID, {nodes: nodes, conns: conns, settings: chartSettings})) {
     updateSaveStatus('error');
-    toast('Не хватает места в браузере — выгрузите резервную копию и удалите лишнее');
+    toast(L('Не хватает места в браузере — выгрузите резервную копию и удалите лишнее', 'Not enough browser storage — download a backup and delete what you don\'t need'));
     return;
   }
   const ix = docIndex(), now = Date.now();
@@ -2356,18 +2410,18 @@ function saveDiagram() {
 function updateSaveStatus(status) {
   const el = document.getElementById('save-status');
   if (!el) return;
-  if (status === 'saving') { el.textContent = 'Сохраняю...'; el.style.color = 'var(--t3)'; }
-  else if (status === 'saved') { el.textContent = 'Сохранено'; el.style.color = '#16a34a'; }
-  else if (status === 'unsaved') { el.textContent = 'Не сохранено'; el.style.color = 'var(--t3)'; }
-  else if (status === 'error') { el.textContent = 'Ошибка'; el.style.color = '#dc2626'; }
+  if (status === 'saving') { el.textContent = L('Сохраняю...', 'Saving...'); el.style.color = 'var(--t3)'; }
+  else if (status === 'saved') { el.textContent = L('Сохранено', 'Saved'); el.style.color = '#16a34a'; }
+  else if (status === 'unsaved') { el.textContent = L('Не сохранено', 'Not saved'); el.style.color = 'var(--t3)'; }
+  else if (status === 'error') { el.textContent = L('Ошибка', 'Error'); el.style.color = '#dc2626'; }
 }
 
 /* Вместо публичной ссылки — файл: его можно переслать, а получатель
    откроет схему у себя через «Импорт» на дашборде. */
 function exportDiagramFile() {
-  if (!DIAGRAM_ID) { toast('Схема ещё не создана'); return; }
+  if (!DIAGRAM_ID) { toast(L('Схема ещё не создана', 'The chart hasn\'t been created yet')); return; }
   saveDiagram();
-  const title = document.getElementById('chart-title').value || 'Без названия';
+  const title = document.getElementById('chart-title').value || L('Без названия', 'Untitled');
   const payload = {studio: 1, kind: 'chart', id: DIAGRAM_ID, title: title,
                    updated: Date.now(), doc: {nodes: nodes, conns: conns, settings: chartSettings}};
   const map = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',
@@ -2382,7 +2436,7 @@ function exportDiagramFile() {
   a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-  toast('Файл сохранён — им можно поделиться');
+  toast(L('Файл сохранён — им можно поделиться', 'File saved — you can share it'));
 }
 
 (function() {
@@ -2506,6 +2560,8 @@ snapshot = function() { _origSnapshot(); if(!_undoRedoing && DIAGRAM_ID) schedul
 <div class="mob-sel-bar" id="mob-sel-bar" style="display:none">Блок выбран · нажми Свойства</div>
 
 <script>
+/* the mobile markup sits after the main script: translate it now */
+(function(){ var n = document.currentScript; while ((n = n.previousElementSibling) && n.tagName !== 'SCRIPT') STUDIO_I18N.apply(I18N_STATIC, n); })();
 // ═══════════════ MOBILE JS ═══════════════
 function isMobile(){ return window.innerWidth <= 768; }
 
@@ -2522,20 +2578,20 @@ function openMobSheet(){
   const body = document.getElementById('mob-sheet-body');
   const title = document.getElementById('mob-sheet-title');
   if(selConn){
-    title.textContent = 'Связь';
+    title.textContent = L('Связь', 'Link');
     const sbContent = document.getElementById('sb-body');
     body.innerHTML = sbContent ? sbContent.innerHTML : '';
   } else if(selId && nodes[selId]){
-    title.textContent = nodes[selId].role || 'Свойства блока';
+    title.textContent = nodes[selId].role || L('Свойства блока', 'Block properties');
     // Clone sidebar content into sheet
     const sbContent = document.getElementById('sb-body');
-    body.innerHTML = sbContent ? sbContent.innerHTML : '<p style="color:var(--t3);font-size:13px;padding:8px 0">Выберите блок на холсте</p>';
+    body.innerHTML = sbContent ? sbContent.innerHTML : L('<p style="color:var(--t3);font-size:13px;padding:8px 0">Выберите блок на холсте</p>', '<p style="color:var(--t3);font-size:13px;padding:8px 0">Select a block on the canvas</p>');
   } else if(multiSel && multiSel.size >= 2){
-    title.textContent = 'Выбрано: ' + multiSel.size;
+    title.textContent = L('Выбрано: ', 'Selected: ') + multiSel.size;
     const sbContent = document.getElementById('sb-body');
     body.innerHTML = sbContent ? sbContent.innerHTML : '';
   } else {
-    title.textContent = 'Схема';
+    title.textContent = L('Схема', 'Chart');
     const sbContent = document.getElementById('sb-body');
     body.innerHTML = sbContent ? sbContent.innerHTML : '';
   }
@@ -2553,9 +2609,9 @@ function updateMobSelBar(){
   const bar = document.getElementById('mob-sel-bar');
   if(!bar) return;
   bar.style.display = (selId || selConn || (multiSel && multiSel.size > 0)) ? 'block' : 'none';
-  if(selConn) bar.textContent = 'Связь · Свойства ↓';
-  else if(selId && nodes[selId]) bar.textContent = nodes[selId].role + ' · Свойства ↓';
-  else if(multiSel && multiSel.size > 0) bar.textContent = 'Выбрано: ' + multiSel.size + ' · Свойства ↓';
+  if(selConn) bar.textContent = L('Связь · Свойства ↓', 'Link · Properties ↓');
+  else if(selId && nodes[selId]) bar.textContent = nodes[selId].role + L(' · Свойства ↓', ' · Properties ↓');
+  else if(multiSel && multiSel.size > 0) bar.textContent = L('Выбрано: ', 'Selected: ') + multiSel.size + L(' · Свойства ↓', ' · Properties ↓');
 }
 // Tap mob-sel-bar opens sheet
 document.addEventListener('DOMContentLoaded', function(){
@@ -2596,7 +2652,7 @@ function closeMobMenu(){
 function syncMobNavTitle(){
   const el = document.getElementById('mob-nav-title');
   const titleEl = document.getElementById('chart-title');
-  if(el && titleEl) el.textContent = titleEl.value || 'Редактор';
+  if(el && titleEl) el.textContent = titleEl.value || L('Редактор', 'Editor');
 }
 document.addEventListener('DOMContentLoaded', function(){
   const titleEl = document.getElementById('chart-title');
