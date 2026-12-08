@@ -1,0 +1,2156 @@
+<!doctype html>
+<html lang="ru" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Первая неделя в команде</title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+<script>
+  var FORCE_THEME = null;
+  var AUTO_HEIGHT = true;
+  var BADGE_TYPES = {
+    "article": { label: "Статья", color: "bg-[#0052CC]", icon: "<svg class=\"w-3 h-3\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z\"/></svg>" },
+    "list": { label: "Список", color: "bg-[#00857A]", icon: "<svg class=\"w-3 h-3\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01\"/></svg>" },
+    "table": { label: "Таблица", color: "bg-[#047857]", icon: "<svg class=\"w-3 h-3\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 10h18M9 4v16M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z\"/></svg>" },
+    "hub": { label: "Хаб", color: "bg-[#5243AA]", icon: "<svg class=\"w-3 h-3\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z\"/></svg>" },
+    "course": { label: "Курс", color: "bg-[#B45309]", icon: "<svg class=\"w-3 h-3\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25\"/></svg>" },
+    "video": { label: "Видео", color: "bg-[#8B2F6B]", icon: "<svg class=\"w-3 h-3\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z\"/></svg>" },
+    "form": { label: "Форма", color: "bg-[#175E8C]", icon: "<svg class=\"w-3 h-3\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z\"/></svg>" },
+    "figma": { label: "Figma", color: "bg-[#D63B12]", icon: "<svg class=\"w-3 h-3\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5.35 5.33A3.33 3.33 0 0 0 8.68 8.67H12V2H8.68A3.33 3.33 0 0 0 5.35 5.33Z\"/><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5.35 12A3.33 3.33 0 0 0 8.68 15.33H12V8.67H8.68A3.33 3.33 0 0 0 5.35 12Z\"/><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5.35 18.67A3.33 3.33 0 0 1 8.68 15.33H12v3.34a3.33 3.33 0 1 1-6.65 0Z\"/><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 2v6.67h3.32a3.33 3.33 0 1 0 0-6.67H12Z\"/><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 12a3.33 3.33 0 1 1 6.66 0 3.33 3.33 0 0 1-6.66 0Z\"/></svg>" },
+    "miro": { label: "Miro", color: "bg-[#1A1449]", icon: "<svg class=\"w-3 h-3\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3.5 19.5 6 6l3 9.5L12 6l3 9.5L18 6l2.5 13.5\"/></svg>" },
+    "canva": { label: "Canva", color: "bg-[#7D2AE8]", icon: "<svg class=\"w-3 h-3\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18Z\"/><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M14.9 9.7a2.5 2.5 0 0 0-4.4 1c-.5 2 .3 3.8 1.8 4 1 .1 1.8-.4 2.3-1.3\"/></svg>" },
+    "youtrack": { label: "YouTrack", color: "bg-[#5C41E0]", icon: "<svg class=\"w-3 h-3\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z\"/><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 12.4l2.7 2.7L16 9.6\"/></svg>" }
+  };
+
+  const defaultConfig = {
+    background_color: "#FFFFFF",
+    surface_color: "#F7F8FA",
+    text_color: "#172B4D",
+    primary_action_color: "#0052CC",
+    secondary_action_color: "#2684FF",
+    font_family: "Manrope",
+    font_size: 16
+  };
+
+  const darkOverrides = {
+    background_color: "#1d2125",
+    surface_color: "#22272b",
+    text_color: "#b6c2cf"
+  };
+
+  const prefersDarkScheme =
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  const copyFeedback = new WeakMap();
+
+  function flashCopied(button) {
+    let feedback = copyFeedback.get(button);
+    if (feedback) clearTimeout(feedback.timer);
+    else feedback = {html:button.innerHTML};
+    button.innerHTML =
+      '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
+    feedback.timer = setTimeout(() => { button.innerHTML = feedback.html; copyFeedback.delete(button); }, 1500);
+    copyFeedback.set(button, feedback);
+  }
+
+  function fallbackCopy(text, button) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      if (document.execCommand("copy")) flashCopied(button);
+    } catch (err) {}
+    document.body.removeChild(textarea);
+  }
+
+  function copyToClipboard(text, button) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => { flashCopied(button); })
+        .catch(() => { fallbackCopy(text, button); });
+    } else {
+      fallbackCopy(text, button);
+    }
+  }
+
+  function hasBlueTextClass(node) {
+    let el = node;
+    while (el && el !== document.body) {
+      if (el.classList) {
+        for (const cls of el.classList) {
+          if (cls.includes("text-[#0052CC]") || cls.includes("text-[#0052cc]")) {
+            return true;
+          }
+        }
+      }
+      el = el.parentElement;
+    }
+    return false;
+  }
+
+  /* Логин берём из соседнего .contact-handle — ID правится в одном месте */
+  function copyHandle(button) {
+    const handle = button.parentElement.querySelector(".contact-handle");
+    copyToClipboard(handle ? handle.textContent.trim() : "", button);
+  }
+
+  /* Плитка с заполненным data-href превращается в ссылку:
+     серый бейдж «В работе» меняется на бейдж своего типа,
+     строка «...в работе» убирается. */
+  function activateTiles() {
+    document.querySelectorAll(".tile[data-href]").forEach((tile) => {
+      const href = (tile.getAttribute("data-href") || "").trim();
+      if (!href) return;
+
+      const link = document.createElement("a");
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      const area = tile.querySelector(':scope > .hub-tile-main') || tile;
+      link.className = area.className;
+      if (area === tile) {
+        link.classList.remove('cursor-default', 'opacity-90', 'hover:opacity-100');
+        link.classList.add('hover:border-[#0052CC]', 'hover:shadow-sm');
+      }
+
+      /* редактор помечает элементы data-eid — переносим на новый узел */
+      const eid = tile.getAttribute("data-eid");
+      if (eid && area === tile) link.setAttribute("data-eid", eid);
+      const preview = tile.getAttribute("data-preview");
+      if (preview && area === tile) link.setAttribute("data-preview", preview);
+
+      while (area.firstChild) link.appendChild(area.firstChild);
+      area.replaceWith(link);
+
+      const type =
+        BADGE_TYPES[tile.getAttribute("data-badge") || "article"] || BADGE_TYPES.article;
+
+      const badge = link.querySelector(".tile-badge");
+      if (badge) {
+        badge.className =
+          "tile-badge inline-flex items-center gap-1 w-fit text-[10px] font-semibold text-white uppercase tracking-wide " +
+          type.color + " rounded px-1.5 py-0.5";
+        badge.innerHTML = type.icon + type.label;
+      }
+
+      const status = link.querySelector(".tile-status");
+      if (status) status.remove();
+
+      const title = link.querySelector(".tile-title");
+      if (title) title.classList.add("group-hover:text-[#0052CC]", "transition-colors");
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    const copy = e.target.closest('[data-hub-copy]');
+    if (copy) { copyToClipboard(copy.getAttribute('data-hub-copy'), copy); return; }
+    const anchor = e.target.closest('[data-hub-jump]');
+    if (!anchor || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const target = document.getElementById(anchor.hash.slice(1));
+    if (!target) return;
+    const panel = target.closest('.hub-tab-panel');
+    if (panel && !panel.classList.contains('on')) {
+      const tab = Array.from(panel.parentElement.querySelectorAll('[data-hub-tab]'))
+        .find(button => button.dataset.hubTab === panel.dataset.hubPanel);
+      if (tab) tab.click();
+    }
+    if (target.classList.contains('is-collapsed')) {
+      const toggle = target.querySelector(':scope > .sec-toggle');
+      if (toggle) toggle.click();
+    }
+  });
+
+  document.addEventListener('toggle', function(e){
+    const disclosure = e.target;
+    if (!disclosure.open || !disclosure.classList.contains('hb-disclosure')) return;
+    const frame = disclosure.querySelector(':scope > iframe[data-hb-src]');
+    if (!frame) return;
+    frame.src = frame.dataset.hbSrc;
+    frame.removeAttribute('data-hb-src');
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('[data-hub-jump]').forEach(function(anchor){
+      if (document.getElementById(anchor.hash.slice(1))) return;
+      anchor.removeAttribute('href');
+      anchor.setAttribute('aria-disabled', 'true');
+    });
+  });
+
+  /* Фото контакта: заполненный data-photo заменяет серую заглушку */
+  function applyPhotos() {
+    document.querySelectorAll(".contact-photo[data-photo]").forEach((box) => {
+      const url = (box.getAttribute("data-photo") || "").trim();
+      if (!url) return;
+
+      const fallback = box.querySelector(".contact-photo-fallback");
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = "image";
+      img.className = "w-full h-full object-cover rounded-full";
+      img.addEventListener("error", () => {
+        img.remove();
+        if (fallback) fallback.style.display = "";
+      });
+
+      if (fallback) fallback.style.display = "none";
+      box.appendChild(img);
+    });
+  }
+
+  function applyConfig(config) {
+    const cfg = Object.assign({}, defaultConfig, config || {});
+
+    const app = document.getElementById("app-root");
+    const cards = document.querySelectorAll(".contact-card");
+    const sectionTitles = document.querySelectorAll(".section-title");
+    const groupTitles = document.querySelectorAll(".group-title");
+    const mainTitle = document.getElementById("main-title");
+    const subtitle = document.getElementById("subtitle");
+    const descriptions = document.querySelectorAll(".contact-description");
+    const names = document.querySelectorAll(".contact-name");
+    const roles = document.querySelectorAll(".contact-role");
+    const handles = document.querySelectorAll(".contact-handle");
+    const copyButtons = document.querySelectorAll(".copy-btn");
+
+    /* .group, а не a.group — иначе некликабельные плитки «В работе»
+       остаются белыми в тёмной теме */
+    const tiles = document.querySelectorAll(".group");
+
+    const baseFont =
+      cfg.font_family === "system"
+        ? "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+        : cfg.font_family + ", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+
+    const baseSize = Number(cfg.font_size) || defaultConfig.font_size;
+
+    const darkMode = (cfg.background_color || "").toLowerCase() === "#1d2125";
+
+    document.body.dataset.theme = darkMode ? "dark" : "light";
+
+    const cardBorderColor = darkMode ? "#2c333a" : "#DFE1E6";
+    const subtitleColor = darkMode ? cfg.text_color : "#42526E";
+    const descriptionColor = darkMode ? cfg.text_color : "#42526E";
+    const groupTitleColor = darkMode ? cfg.text_color : "#253858";
+    const roleColor = darkMode ? "#8a97ae" : "#44546F";
+
+    const darkTileBg = "#22272b";
+    const darkTextColor = cfg.text_color;
+
+    if (app) {
+      app.style.backgroundColor = cfg.background_color;
+      app.style.fontFamily = baseFont;
+    }
+    document.body.style.backgroundColor = cfg.background_color;
+    document.body.style.color = cfg.text_color;
+
+    cards.forEach((card) => {
+      card.style.backgroundColor = cfg.surface_color;
+      card.style.color = cfg.text_color;
+      card.style.borderColor = cardBorderColor;
+    });
+
+    tiles.forEach((tile) => {
+      if (darkMode) {
+        tile.style.borderColor = "transparent";
+        tile.style.boxShadow = "0 0 6px rgba(0,0,0,0.4)";
+        tile.style.backgroundColor = darkTileBg;
+        tile.style.color = darkTextColor;
+
+        tile.querySelectorAll("span").forEach((span) => {
+          /* текст внутри бейджа и счётчика «+N» всегда белый */
+          if (!span.closest(".tile-badge") && !span.classList.contains("tile-ico-more")) {
+            span.style.color = darkTextColor;
+          }
+        });
+
+        if (!tile.dataset.darkHoverBound) {
+          tile.addEventListener("mouseenter", () => {
+            if (document.body.dataset.theme === "dark") {
+              tile.style.boxShadow = "0 0 10px rgba(0,0,0,0.55)";
+            }
+          });
+          tile.addEventListener("mouseleave", () => {
+            if (document.body.dataset.theme === "dark") {
+              tile.style.boxShadow = "0 0 6px rgba(0,0,0,0.4)";
+            }
+          });
+          tile.dataset.darkHoverBound = "1";
+        }
+      } else {
+        tile.style.borderColor = "";
+        tile.style.boxShadow = "";
+        tile.style.backgroundColor = "";
+        tile.style.color = "";
+        tile.querySelectorAll("span").forEach((span) => { span.style.color = ""; });
+      }
+    });
+
+    if (mainTitle) {
+      mainTitle.style.color = cfg.text_color;
+      mainTitle.style.fontFamily =
+        "'Unbounded', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    }
+
+    if (subtitle) {
+      subtitle.style.color = subtitleColor;
+      subtitle.style.fontSize = baseSize + "px";
+      subtitle.style.fontFamily = baseFont;
+    }
+
+    sectionTitles.forEach((el) => {
+      el.style.color = cfg.text_color;
+      el.style.fontSize = (baseSize * 1.5) + "px";
+      el.style.fontFamily = baseFont;
+    });
+
+    groupTitles.forEach((el) => {
+      el.style.color = groupTitleColor;
+      el.style.fontSize = (baseSize * 1.1) + "px";
+      el.style.fontFamily = baseFont;
+    });
+
+    descriptions.forEach((el) => {
+      el.style.color = descriptionColor;
+      el.style.fontSize = (baseSize * 0.9) + "px";
+      el.style.fontFamily = baseFont;
+    });
+
+    document.querySelectorAll(".tile-subtitle").forEach((el) => {
+      el.style.fontFamily = baseFont;
+    });
+
+    names.forEach((el) => {
+      el.style.color = cfg.text_color;
+      el.style.fontSize = (baseSize * 0.9) + "px";
+      el.style.fontFamily = baseFont;
+    });
+
+    roles.forEach((el) => {
+      el.style.color = roleColor;
+      el.style.fontSize = (baseSize * 0.65) + "px";
+      el.style.fontFamily = baseFont;
+    });
+
+    handles.forEach((el) => {
+      el.style.fontSize = (baseSize * 0.75) + "px";
+      el.style.fontFamily = baseFont;
+    });
+
+    copyButtons.forEach((btn) => { btn.style.fontFamily = baseFont; });
+
+    if (darkMode) {
+      handles.forEach((el) => { el.style.color = darkTextColor; });
+      copyButtons.forEach((btn) => { btn.style.color = darkTextColor; });
+
+      document.querySelectorAll("svg, svg *").forEach((el) => {
+        if (el.closest(".tile-badge") || el.closest(".badge-status")) return;
+
+        const strokeAttr = el.getAttribute("stroke");
+        const fillAttr = el.getAttribute("fill");
+
+        if (strokeAttr === "#0052CC" ||
+            (strokeAttr === "currentColor" && hasBlueTextClass(el))) {
+          el.style.stroke = darkTextColor;
+        }
+        if (fillAttr === "#0052CC" ||
+            (fillAttr === "currentColor" && hasBlueTextClass(el))) {
+          el.style.fill = darkTextColor;
+        }
+      });
+    } else {
+      handles.forEach((el) => { el.style.color = ""; });
+      copyButtons.forEach((btn) => { btn.style.color = ""; });
+      document.querySelectorAll("svg, svg *").forEach((el) => {
+        el.style.stroke = "";
+        el.style.fill = "";
+      });
+    }
+  }
+
+  /* ── Предпросмотр плитки ───────────────────────────────
+     Карточка с картинкой по наведению. Плитка остаётся ссылкой:
+     предпросмотр ничего не перехватывает и сам события не ловит. */
+  const PREVIEW_W = 280, PREVIEW_H = 172, PREVIEW_DELAY = 220;
+  let previewBox = null, previewTimer = 0, hoverTile = null;
+
+  function previewEl() {
+    if (previewBox) return previewBox;
+    previewBox = document.createElement("div");
+    previewBox.className = "tile-preview";
+    previewBox.innerHTML = '<img alt="">';
+    (document.getElementById("app-root") || document.body).appendChild(previewBox);
+    return previewBox;
+  }
+
+  function hidePreview() {
+    clearTimeout(previewTimer);
+    hoverTile = null;
+    if (previewBox) previewBox.classList.remove("on");
+  }
+
+  function showPreview(tile) {
+    const src = (tile.getAttribute("data-preview") || "").trim();
+    const root = document.getElementById("app-root");
+    if (!src || !root) return;
+
+    const box = previewEl();
+    const img = box.querySelector("img");
+    if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+
+    const rootRect = root.getBoundingClientRect();
+    const tileRect = tile.getBoundingClientRect();
+    const left = tileRect.left - rootRect.left + root.scrollLeft;
+    const top = tileRect.top - rootRect.top + root.scrollTop;
+
+    /* Сначала пробуем над плиткой: страница подогнана по содержимому,
+       и снизу карточку обрезал бы край iframe. Границы держим внутри
+       страницы — по той же причине. */
+    const height = Math.max(root.scrollHeight, root.clientHeight);
+    let y = top - PREVIEW_H;
+    if (y < 0) y = top + tileRect.height + 8;
+
+    box.style.left = Math.min(Math.max(left, 8), Math.max(8, root.clientWidth - PREVIEW_W - 8)) + "px";
+    box.style.top = Math.min(Math.max(y, 0), Math.max(0, height - PREVIEW_H - 8)) + "px";
+    box.classList.add("on");
+  }
+
+  function activatePreviews() {
+    document.addEventListener("mouseover", (e) => {
+      const tile = e.target.closest ? e.target.closest("[data-preview]") : null;
+      if (tile === hoverTile) return;
+      clearTimeout(previewTimer);
+      hoverTile = tile;
+      if (!tile) { if (previewBox) previewBox.classList.remove("on"); return; }
+      /* Пауза перед показом: без неё карточка мигает, пока мышь
+         едет по сетке плиток к нужной. */
+      previewTimer = setTimeout(() => { if (hoverTile === tile) showPreview(tile); }, PREVIEW_DELAY);
+    });
+
+    /* С клавиатуры плитка тоже показывает картинку */
+    document.addEventListener("focusin", (e) => {
+      const tile = e.target.closest ? e.target.closest("[data-preview]") : null;
+      if (tile) showPreview(tile); else hidePreview();
+    });
+
+    document.addEventListener("click", hidePreview, true);
+    window.addEventListener("scroll", hidePreview, { passive: true });
+    const root = document.getElementById("app-root");
+    if (root) root.addEventListener("scroll", hidePreview, { passive: true });
+  }
+
+  /* ── Автовысота страницы ───────────────────────────────
+     В Confluence страница живёт в iframe той высоты, что
+     выставили в макросе: слишком маленькая — хаб обрезан и
+     скроллится внутри рамки, слишком большая — под ним пустое
+     поле. Меряем содержимое и подгоняем сам iframe, поэтому
+     высота в макросе перестаёт что-либо значить. */
+  const AUTO_HEIGHT_MIN = 220;
+  let autoHeightRaf = 0;
+
+  /* Меряем именно по содержимому. scrollHeight здесь брать нельзя:
+     когда контент короче окна, он равен высоте самого iframe — и
+     высота начинает наращивать сама себя на каждом пересчёте. */
+  function contentBottom() {
+    const root = document.getElementById("app-root");
+    if (!root) return 0;
+    const top = root.getBoundingClientRect().top - root.scrollTop;
+    let bottom = 0;
+    /* Раскрытая панель поиска висит поверх страницы: она не влияет
+       на поток, но обрезать её краем iframe нельзя. */
+    document.querySelectorAll("#app-root > *:not(.tile-preview), .kb-panel.on").forEach((el) => {
+      const b = el.getBoundingClientRect().bottom - top;
+      if (b > bottom) bottom = b;
+    });
+    return bottom + 8;
+  }
+
+  function syncFrameHeight() {
+    if (!AUTO_HEIGHT) return;
+    if (autoHeightRaf) cancelAnimationFrame(autoHeightRaf);
+    /* Замер откладываем на следующий кадр: сразу после правки разметки
+       шрифты ещё не применились и высота выходит заниженной. */
+    autoHeightRaf = requestAnimationFrame(() => {
+      autoHeightRaf = 0;
+      try {
+        const frame = window.frameElement;
+        if (!frame) return;
+        const want = Math.max(Math.ceil(contentBottom()), AUTO_HEIGHT_MIN);
+        /* Порог в 2px разрывает возможную петлю: если высота не
+           изменилась по существу, ничего не пишем и цикл затухает. */
+        if (Math.abs(want - (parseInt(frame.style.height, 10) || 0)) <= 2) return;
+        frame.style.height = want + "px";
+      } catch (_) {}
+    });
+  }
+
+  /* Панель поиска дёргает пересчёт сама, когда раскрывается */
+  window.hubSyncHeight = syncFrameHeight;
+
+  function watchHeight() {
+    if (!AUTO_HEIGHT) return;
+    const root = document.getElementById("app-root");
+    if (!root) return;
+
+    syncFrameHeight();
+    window.addEventListener("resize", syncFrameHeight);
+    window.addEventListener("load", syncFrameHeight);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncFrameHeight);
+    /* Картинки приходят позже разметки и меняют высоту */
+    document.addEventListener("load", syncFrameHeight, true);
+
+    if (typeof ResizeObserver !== "undefined") {
+      /* Наблюдаем за детьми, а не за #app-root: его высоту задаёт
+         сам iframe, и наблюдение за ним замкнуло бы круг. */
+      const ro = new ResizeObserver(syncFrameHeight);
+      Array.prototype.forEach.call(root.children, (el) => ro.observe(el));
+    }
+    if (typeof MutationObserver !== "undefined") {
+      new MutationObserver(syncFrameHeight).observe(root, {
+        subtree: true, childList: true, attributes: true,
+        attributeFilter: ["class", "style"]
+      });
+    }
+    /* Пара контрольных замеров: часть шрифтов и картинок доезжает
+       уже после того, как все события отработали. */
+    [120, 600, 1600].forEach((ms) => setTimeout(syncFrameHeight, ms));
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const wantDark = FORCE_THEME ? (FORCE_THEME === "dark") : prefersDarkScheme;
+    const initialConfig = wantDark
+      ? Object.assign({}, defaultConfig, darkOverrides)
+      : Object.assign({}, defaultConfig);
+
+    activateTiles();
+    applyPhotos();
+    activatePreviews();
+    applyConfig(initialConfig);
+    watchHeight();
+
+    if (!FORCE_THEME && window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq.addEventListener) {
+        mq.addEventListener("change", (e) => {
+          const newCfg = e.matches
+            ? Object.assign({}, defaultConfig, darkOverrides)
+            : Object.assign({}, defaultConfig);
+          applyConfig(newCfg);
+          if (window.elementSdk && typeof window.elementSdk.setConfig === "function") {
+            window.elementSdk.setConfig(newCfg);
+          }
+        });
+      }
+    }
+
+    if (window.elementSdk && typeof window.elementSdk.init === "function") {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => { applyConfig(config); },
+        mapToCapabilities: (config) => {
+          const cfg = Object.assign({}, defaultConfig, config || {});
+          const makeRecolorable = (key) => ({
+            get: () => cfg[key],
+            set: (value) => {
+              cfg[key] = value;
+              window.elementSdk.setConfig({ [key]: value });
+            }
+          });
+
+          return {
+            recolorables: [
+              makeRecolorable("background_color"),
+              makeRecolorable("surface_color"),
+              makeRecolorable("text_color"),
+              makeRecolorable("primary_action_color"),
+              makeRecolorable("secondary_action_color")
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => cfg.font_family,
+              set: (value) => {
+                cfg.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: () => cfg.font_size,
+              set: (value) => {
+                const sizeNumber = Number(value) || defaultConfig.font_size;
+                cfg.font_size = sizeNumber;
+                window.elementSdk.setConfig({ font_size: sizeNumber });
+              }
+            }
+          };
+        },
+        mapToEditPanelValues: () => new Map()
+      });
+    }
+  });
+
+</script>
+
+  <style>
+
+    /* ── Reset ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; }
+    html { line-height: 1.15; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    h1, h2, h3, h4, h5, h6 { margin: 0; font-size: inherit; font-weight: inherit; }
+    p { margin: 0; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: inherit; }
+    b, strong { font-weight: bolder; }
+    button { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; background-color: transparent; background-image: none; border: none; cursor: pointer; text-transform: none; }
+    button, [role="button"] { cursor: pointer; }
+    img, svg { display: block; vertical-align: middle; }
+    img { max-width: 100%; height: auto; }
+    svg { flex-shrink: 0; }
+
+    /* ── Utility-классы дизайн-системы ───────────────────── */
+    .flex { display: flex; } .inline-flex { display: inline-flex; } .grid { display: grid; } .hidden { display: none; }
+    .flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .flex-shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; } .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; } .justify-between { justify-content: space-between; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-auto-200 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+    .grid-auto-220 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+    .grid-auto-240 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+    .grid-auto-280 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+    .grid-auto-320 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+    .grid-auto-360 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+    @media (min-width: 768px) { .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .h-full { height: 100%; } .w-full { width: 100%; } .w-fit { width: fit-content; }
+    .w-1 { width: .25rem; } .w-3 { width: .75rem; } .w-3\.5 { width: .875rem; } .w-5 { width: 1.25rem; } .w-16 { width: 4rem; }
+    .h-3 { height: .75rem; } .h-3\.5 { height: .875rem; } .h-5 { height: 1.25rem; } .h-16 { height: 4rem; }
+
+    .gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}
+    .gap-3{gap:.75rem}.gap-4{gap:.75rem}.gap-5{gap:1.25rem}.gap-8{gap:1.5rem}
+
+    .m-0{margin:0}.p-0{padding:0}.mx-auto{margin-left:auto;margin-right:auto}
+    .my-4{margin-top:.75rem;margin-bottom:.75rem}
+    .mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}
+    .mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-1{margin-left:.25rem}
+    .p-0\.5{padding:.125rem}.p-4{padding:.875rem}.p-5{padding:1rem}.pb-4{padding-bottom:.75rem}.pb-8{padding-bottom:1.25rem}
+    .px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}
+    .px-6{padding-left:1.5rem;padding-right:1.5rem}
+    .py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}
+
+    .border{border-width:1px;border-style:solid}.border-slate-200{border-color:#e2e8f0}
+    .border-\[\#DFE1E6\]{border-color:#DFE1E6}
+    .rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}
+    .rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}
+    .shadow-sm{box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}
+    .hover\:shadow-sm:hover{box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}
+    .hover\:border-\[\#0052CC\]:hover{border-color:#0052CC}
+    .cursor-default{cursor:default}
+    .opacity-90{opacity:.9}.hover\:opacity-100:hover{opacity:1}
+
+    .bg-white{background-color:#FFFFFF}
+    .hover\:bg-blue-50:hover{background-color:#eff6ff}
+    .text-white{color:#FFFFFF}
+    .group:hover .group-hover\:text-\[\#0052CC\]{color:#0052CC}
+
+    .font-bold{font-weight:700}.font-semibold{font-weight:600}.font-medium{font-weight:500}.font-normal{font-weight:400}
+    .italic{font-style:italic}
+    .uppercase{text-transform:uppercase}.tracking-wide{letter-spacing:.025em}
+    .leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}
+    .text-base{font-size:1rem;line-height:1.5rem}
+    .text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}
+    .text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}
+
+    .overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.object-cover{object-fit:cover}
+    .transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+    .transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+    .duration-200{transition-duration:200ms}
+
+    /* ── Анимация шестерёнки в бейдже «В работе» ─────────── */
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .animate-spin-slow { animation: spin 3s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .animate-spin-slow { animation: none; } }
+
+    /* ── Hero ────────────────────────────────────────────── */
+    .hero { padding: 0 0 8px; display: grid; grid-template-columns: minmax(0, 620px) 1fr; align-items: center; gap: 24px; }
+    .hero.no-img { grid-template-columns: 1fr; }
+    .hero > * { min-width: 0; }
+    .hero-content { display: flex; flex-direction: column; justify-content: center; }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 8px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #0052CC; margin-bottom: 18px; }
+    .hero-kicker::before { content: ''; display: block; width: 22px; height: 2px; background: #0052CC; border-radius: 1px; flex-shrink: 0; }
+    .hero-h1 { font-family: 'Unbounded', sans-serif; font-size: clamp(34px, 4.2vw, 54px); font-weight: 700; line-height: 1.12; letter-spacing: -1px; color: #172B4D; margin-bottom: 20px; }
+    .hero-h1 em { font-style: normal; color: #0052CC; }
+    .hero-logo { height: 1.05em; width: auto; display: inline-block; vertical-align: -0.1em; }
+    .hero-body-text { display: flex; flex-direction: column; gap: 10px; max-width: 520px; }
+    .hero.no-img .hero-body-text { max-width: 760px; }
+    .hero-lead { font-family: 'Manrope', sans-serif; font-size: 17px; font-weight: 600; color: #1F2D45; line-height: 1.55; }
+    .hero-sub { font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 400; color: #6B778C; line-height: 1.6; }
+    .hero-meta { display: flex; align-items: center; gap: 22px; margin-top: 26px; flex-wrap: wrap; }
+    .hero-stat { display: flex; flex-direction: column; gap: 2px; }
+    .hero-stat-num { font-family: 'Manrope', sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -.5px; color: #172B4D; line-height: 1; }
+    .hero-stat-label { font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 500; color: #8492AA; letter-spacing: .3px; text-transform: uppercase; }
+    .hero-meta-sep { width: 1px; height: 30px; background: #DFE1E6; flex-shrink: 0; }
+    /* Счётчики стоят над разделительной полосой, а не внутри шапки:
+       так они не зависят от длины лид-текста и не съезжают. */
+    .hero-stats-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-bottom: 12px; }
+    .hero-img-wrap { width: 100%; display: flex; align-items: center; justify-content: var(--hero-img-align, flex-start); }
+    /* Картинка слева: меняем и порядок, и размеры колонок — иначе
+       широкая картинка упёрлась бы в потолок текстовой колонки. */
+    .hero.img-left { grid-template-columns: 1fr minmax(0, 620px); }
+    .hero.img-left .hero-img-wrap { order: -1; }
+    .hero-img { width: 100%; max-width: var(--hero-img-max, 680px); height: auto; display: block; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-content { align-items: center; }
+      .hero-kicker, .hero-meta, .hero-stats-row { justify-content: center; }
+      .hero-body-text { max-width: none; }
+      .hero-img-wrap { justify-content: center; }
+      .hero.img-left { grid-template-columns: 1fr; }
+      .hero-img { max-width: min(var(--hero-img-max, 680px), 238px); }
+    }
+    .hero-divider { height: 1px; background: #E3E6EC; }
+
+    /* ── Фото контакта ───────────────────────────────────── */
+    .contact-photo { box-shadow: 0 0 0 2px #F7F8FA, 0 0 0 3px #DFE1E6; }
+
+    /* ── Тёмная тема: по data-theme от applyConfig.
+          prefers-color-scheme не используем — иначе страница
+          рендерится тёмной в светлой теме Confluence. ───────── */
+    body[data-theme="dark"] .hero-divider { background: #2c333b; }
+    body[data-theme="dark"] .hero-h1,
+    body[data-theme="dark"] .hero-stat-num,
+    body[data-theme="dark"] .hero-lead { color: #b6c2cf; }
+    body[data-theme="dark"] .hero-sub,
+    body[data-theme="dark"] .hero-stat-label { color: #8a97ae; }
+    body[data-theme="dark"] .hero-meta-sep { background: #394149; }
+    body[data-theme="dark"] .hero-kicker,
+    body[data-theme="dark"] .hero-h1 em { color: #579DFF; }
+    body[data-theme="dark"] .hero-kicker::before { background: #579DFF; }
+    body[data-theme="dark"] .contact-photo { box-shadow: 0 0 0 2px #22272b, 0 0 0 3px #3a424c; }
+    /* Заглушка-силуэт: без этого светло-серый кружок светится на тёмном фоне.
+       С реальным фото подложку не видно — её перекрывает img. */
+    body[data-theme="dark"] .contact-photo { background-color: #2c333a; }
+
+    /* ── Блок чатов ──────────────────────────────────────
+       Свои токены, потому что у плитки чата другой набор
+       поверхностей, чем у обычной плитки-ссылки. Тёмная тема
+       переключается тем же data-theme, что и вся страница. */
+    :root {
+      --hub-tile:      #FFFFFF;
+      --hub-line:      #DFE1E6;
+      --hub-text:      #172B4D;
+      --hub-muted:     #5E6C84;
+      --hub-accent:    #0052CC;
+      --hub-soft:      #8492AA;
+      --hub-shadow-hv: 0 6px 18px rgba(13,27,72,.10);
+    }
+    body[data-theme="dark"] {
+      --hub-tile:      #1d2125;
+      --hub-line:      rgba(255,255,255,.12);
+      --hub-text:      #b6c2cf;
+      --hub-muted:     #9fadbc;
+      --hub-accent:    #579DFF;
+      --hub-soft:      #738496;
+      --hub-shadow-hv: 0 8px 22px rgba(0,0,0,.55);
+    }
+
+    .mt-auto { margin-top: auto; }
+
+    .hub-content {
+      display: grid; gap: 12px; min-width: 0; padding: 0; margin: 0;
+      color: var(--hub-text); font: 14px/1.6 'Manrope', sans-serif; overflow-wrap: anywhere;
+    }
+    .hub-content-block { min-width: 0; }
+    .hub-content-heading { margin: 0; font-size: 14px; font-weight: 750; line-height: 1.4; }
+    .hub-content-text { margin: 0; white-space: pre-wrap; }
+    .hub-content-heading + .hub-content-text { margin-top: 4px; }
+    .hub-content-plain > .hub-content-block + .hub-content-block {
+      padding-top: 12px; border-top: 1px solid var(--hub-line);
+    }
+    .hub-content-note .hub-content-block {
+      padding: 14px 16px; border: 1px solid var(--hub-line);
+      border-inline-start: 3px solid var(--hub-accent); border-radius: 8px;
+      background: var(--hub-soft-bg);
+    }
+    .hub-content-steps { list-style: decimal; padding-inline-start: 26px; }
+    .hub-content-steps .hub-content-block { padding-inline-start: 4px; }
+    .hub-content-steps .hub-content-block::marker { color: var(--hub-accent); font-weight: 750; }
+    .hub-content-faq .hub-content-block {
+      border: 1px solid var(--hub-line); border-radius: 8px; background: var(--hub-tile);
+    }
+    .hub-content-faq summary { padding: 12px 14px; cursor: pointer; font-weight: 750; }
+    .hub-content-faq summary:focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 2px; border-radius: 6px; }
+    .hub-content-faq .hub-content-text { padding: 0 14px 14px; color: var(--hub-muted); }
+    .hub-content-empty { margin: 0; color: var(--hub-muted); font-size: 13px; }
+
+    /* ── Предпросмотр плитки ─────────────────────────────
+       Ссылки на доски и макеты по названию неразличимы, а открывать
+       каждую, чтобы понять, та ли это, — дорого. Карточка висит над
+       страницей и в поток не встраивается: соседние плитки не едут. */
+    #app-root { position: relative; }
+    .tile-preview {
+      position: absolute; z-index: 40; width: 280px; padding: 5px;
+      background: var(--hub-tile);
+      border: 1px solid var(--hub-line);
+      border-radius: 10px;
+      box-shadow: var(--hub-shadow-hv);
+      opacity: 0; transform: translateY(3px); pointer-events: none;
+      transition: opacity 160ms cubic-bezier(.4,0,.2,1), transform 160ms cubic-bezier(.4,0,.2,1);
+    }
+    .tile-preview.on { opacity: 1; transform: translateY(0); }
+    .tile-preview img {
+      display: block; width: 100%; height: 158px;
+      object-fit: cover; object-position: top center;
+      border-radius: 6px; background: var(--hub-card);
+    }
+    /* На тач-экранах наведения нет, а тап по плитке должен открывать
+       ссылку, а не показывать картинку. */
+    @media (hover: none) { .tile-preview { display: none; } }
+    .hub-resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: .75rem; }
+    .hub-resource-card {
+      min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .75rem;
+      padding: 1rem; border: 1px solid var(--hub-line); border-radius: 12px;
+      background: var(--hub-tile); overflow-wrap: anywhere;
+    }
+    .hub-resource-card.is-embed { grid-column: 1 / -1; }
+    .hub-resource-title { color: var(--hub-text, #172B4D); font-size: 1rem; font-weight: 800; }
+    .hub-resource-desc, .hub-resource-empty { color: var(--hub-muted, #44546F); font-size: .875rem; line-height: 1.55; }
+    .hub-resource-card .hb-action { align-self: flex-start; margin-top: auto; }
+    .hub-resource-frame {
+      display: block; width: 100%; border: 1px solid var(--hub-line); border-radius: 8px;
+      background: var(--hub-soft-bg);
+    }
+    .hub-resource-placeholder {
+      width: 100%; min-height: 5rem; display: grid; place-items: center; padding: .75rem; text-align: center;
+      border: 1px dashed var(--hub-line); border-radius: 8px; color: var(--hub-muted, #44546F); font-size: .875rem;
+    }
+    .hub-resource-detail { width: 100%; color: var(--hub-muted, #44546F); font-size: .8125rem; line-height: 1.5; }
+    .hub-resource-detail summary { cursor: pointer; font-weight: 700; }
+    .hub-resource-detail ul { margin: .35rem 0 0; padding-inline-start: 1.25rem; list-style: disc; }
+    .hub-resource-detail a { color: var(--hub-accent, #0052CC); text-decoration: underline; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tile-preview { transition: opacity 160ms linear; transform: none; }
+      .tile-preview.on { transform: none; }
+    }
+
+    .chat-tile {
+      position: relative;
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 16px;
+      background: var(--hub-tile);
+      border: 1px solid var(--hub-line);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 200ms cubic-bezier(.4,0,.2,1),
+                  box-shadow    200ms cubic-bezier(.4,0,.2,1),
+                  transform     200ms cubic-bezier(.4,0,.2,1);
+    }
+    .chat-tile:hover {
+      border-color: var(--hub-accent);
+      box-shadow: var(--hub-shadow-hv);
+      transform: translateY(-2px);
+    }
+    .chat-tile:focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 2px; }
+
+    .tile-icon {
+      width: 48px; height: 48px;
+      min-width: 48px; min-height: 48px;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      padding: 3px;
+      background: var(--hub-tile);
+      border: 1px solid var(--hub-line);
+      border-radius: 50%;
+    }
+    .tile-icon-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+
+    /* ── Картинки вместо контурной иконки ────────────────
+       Флаги стран, аватарки, логотипы. Плитка кладёт их
+       стопкой внахлёст, последним кружком идёт счётчик «+N».
+       Своё имя классов, а не utility-набор: так стопка
+       переживает импорт и не зависит от порядка классов. */
+    .tile-icons { display: flex; align-items: center; flex-shrink: 0; }
+    .tile-icons > * + * { margin-left: -8px; }
+    .tile-ico {
+      width: 20px; height: 20px; flex-shrink: 0;
+      border-radius: 50%; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 2px #FFFFFF;
+    }
+    .tile-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tile-ico-more {
+      background: #8492AA; color: #FFFFFF !important;
+      font-size: 9px; font-weight: 700; line-height: 1;
+    }
+    body[data-theme="dark"] .tile-ico { box-shadow: 0 0 0 2px #22272b; }
+
+    .tile-name {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--hub-text);
+      transition: color 200ms cubic-bezier(.4,0,.2,1);
+    }
+    .chat-tile:hover .tile-name { color: var(--hub-accent); }
+    .tile-desc { font-size: 13px; line-height: 1.55; color: var(--hub-muted); }
+
+    /* Класс отличается от .tile-badge обычной плитки: тот собран
+       из utility-классов, и общее имя перебивало бы ему отступы. */
+    .chat-badge {
+      display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+      font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+      color: #FFFFFF; border-radius: 4px; padding: 2px 6px;
+    }
+
+    .tile-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; color: var(--hub-accent);
+      padding-top: 2px;
+    }
+    .tile-cta svg { transition: transform 200ms cubic-bezier(.4,0,.2,1); }
+    .chat-tile:hover .tile-cta svg { transform: translateX(3px); }
+
+    .hb-action {
+      --hb-action-color: var(--hub-accent);
+      --hb-contrast: #fff;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-sizing: border-box; width: fit-content; max-width: 100%; border-radius: 8px;
+      border: 1px solid var(--hb-action-color); color: var(--hb-action-color); background: var(--hub-tile);
+      font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .hb-action:hover { box-shadow: inset 0 0 0 1px currentColor; }
+    .hb-action:focus-visible { outline: 2px solid var(--hb-action-color); outline-offset: 3px; }
+    .hb-size-sm { min-height: 32px; padding: 4px 11px; font-size: 12px; }
+    .hb-size-md { min-height: 40px; padding: 7px 14px; font-size: 13px; }
+    .hb-size-lg { min-height: 48px; padding: 10px 18px; font-size: 15px; }
+    .hb-style-solid { background: var(--hb-action-color); color: var(--hb-contrast) !important; }
+    .hb-style-soft { background: color-mix(in srgb, var(--hb-action-color) 12%, var(--hub-tile)); border-color: transparent; }
+    .hb-style-text { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: .18em; }
+    .hb-tone-green { --hb-action-color: #087653; }
+    .hb-tone-amber { --hb-action-color: #955300; }
+    .hb-tone-neutral { --hb-action-color: #4b5a71; }
+    body[data-theme="dark"] .hb-action { --hb-contrast: #10141c; }
+    body[data-theme="dark"] .hb-tone-green { --hb-action-color: #65d6a5; }
+    body[data-theme="dark"] .hb-tone-amber { --hb-action-color: #f6c673; }
+    body[data-theme="dark"] .hb-tone-neutral { --hb-action-color: #c0cee1; }
+    .hb-action:disabled, .hb-action[aria-disabled="true"] { cursor: default; opacity: .65; }
+    .hb-actions { display: flex; align-items: start; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .hb-layout-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .hb-layout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+    .hb-layout-grid > .hb-action, .hb-layout-grid > details > summary { width: 100%; }
+    .hb-action-menu { margin-top: 10px; }
+    .hb-action-menu .hb-actions { border-left: 2px solid var(--hub-line); padding-left: 12px; }
+    .hb-disclosure { min-width: 0; max-width: 100%; }
+    .hb-disclosure[open] { flex-basis: 100%; }
+    .hb-layout-grid > .hb-disclosure[open] { grid-column: 1 / -1; }
+    .hb-disclosure > summary { list-style: none; cursor: pointer; }
+    .hb-disclosure > summary::-webkit-details-marker { display: none; }
+    .hb-disclosure > summary::after { content: '▾'; font-size: .82em; }
+    .hb-disclosure[open] > summary::after { content: '▴'; }
+    .hb-action-body { margin-top: 8px; padding: 12px; border: 1px solid var(--hub-line); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .hb-iframe { display: block; width: 100%; margin-top: 8px; border: 1px solid var(--hub-line); border-radius: 8px; background: var(--hub-tile); }
+    .hub-article-table { max-width: 100%; overflow-x: auto; margin-top: 10px; }
+    .hub-article-table table { width: 100%; border-collapse: collapse; font-size: 12px; color: var(--hub-text); }
+    .hub-article-table caption { font-weight: 700; text-align: left; margin-bottom: 5px; }
+    .hub-article-table th, .hub-article-table td { border: 1px solid var(--hub-line); padding: 6px 9px; text-align: left; }
+    .hub-article-table th { background: color-mix(in srgb, var(--hub-accent) 12%, var(--hub-tile)); }
+    .hub-tile-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    a.hub-tile-main { text-decoration: none; }
+    a.hub-tile-main:hover .tile-title { color: var(--hub-accent); }
+    .hub-tile-main:focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 3px; border-radius: 4px; }
+    .hub-sec { scroll-margin-top: 16px; }
+
+    .tile.hub-card-sm, .chat-tile.hub-card-sm { padding: 10px 12px; gap: 5px; }
+    .tile.hub-card-lg, .chat-tile.hub-card-lg { padding: 22px; gap: 12px; }
+    .hub-card-sm .tile-title, .hub-card-sm .tile-name { font-size: 12px; }
+    .hub-card-lg .tile-title, .hub-card-lg .tile-name { font-size: 17px; }
+    .chat-tile.hub-card-sm .tile-icon { width: 32px; height: 32px; min-width: 32px; min-height: 32px; }
+    .chat-tile.hub-card-lg .tile-icon { width: 56px; height: 56px; min-width: 56px; min-height: 56px; }
+
+    /* Подсказка у плитки без ссылки. Появляется в самой плитке, а не
+       внизу страницы: ответ должен быть там, куда человек смотрел.
+       Оформлена как карточка — те же граница, фон и тень. */
+    .chat-note {
+      position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2;
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 10px 12px;
+      background: var(--hub-tile);
+      border: 1px solid var(--hub-line);
+      border-radius: 8px;
+      box-shadow: var(--hub-shadow-hv);
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px; font-weight: 500; line-height: 1.45; color: var(--hub-text);
+      text-align: left;
+      opacity: 0; transform: translateY(4px); pointer-events: none;
+      transition: opacity 180ms cubic-bezier(.4,0,.2,1), transform 180ms cubic-bezier(.4,0,.2,1);
+    }
+    .chat-note.on { opacity: 1; transform: translateY(0); }
+    /* Пока подсказка открыта, приглушаем то, что под ней: иначе
+       её верхний край режет строку описания пополам. */
+    .chat-tile .tile-desc, .chat-tile .tile-cta { transition: opacity 180ms cubic-bezier(.4,0,.2,1); }
+    .chat-tile.note-on .tile-desc, .chat-tile.note-on .tile-cta { opacity: .25; }
+    .chat-note svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--hub-soft); margin-top: 1px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .chat-tile, .chat-tile:hover, .tile-cta svg { transition: none; transform: none; }
+      .chat-note, .chat-tile .tile-desc, .chat-tile .tile-cta { transition: opacity 180ms linear; }
+      .chat-note, .chat-note.on { transform: none; }
+    }
+
+    /* ── Модуль поиска ───────────────────────────────────
+       Сам модуль — только строка. Выдача раскрывается панелью
+       поверх страницы, поэтому она не двигает соседние секции.
+       Свои токены поверх тех, что объявлены выше для чатов. */
+    :root {
+      --hub-card:      #F7F8FA;
+      --hub-mark:      #FFF0B3;
+      --hub-mark-text: #172B4D;
+      --hub-mark-soft: rgba(0,82,204,.10);
+      --hub-accent-soft: rgba(0,82,204,.08);
+    }
+    body[data-theme="dark"] {
+      --hub-card:      #1f2328;
+      --hub-mark:      rgba(255,196,0,.30);
+      --hub-mark-text: #f4d98a;
+      --hub-mark-soft: rgba(87,157,255,.16);
+      --hub-accent-soft: rgba(87,157,255,.14);
+    }
+
+    .kb-root { font-family: 'Manrope', sans-serif; font-size: 14px; line-height: 1.6; color: var(--hub-text); }
+    .kb-root p { margin: 0; }
+    .kb-shell { position: relative; }
+    .kb-searchbar { position: relative; }
+    .kb-searchbar > svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--hub-soft); pointer-events: none; }
+    .kb-input {
+      width: 100%; padding: 14px 108px 14px 46px;
+      font-family: inherit; font-size: 15px; font-weight: 500; color: var(--hub-text);
+      background: var(--hub-tile); border: 1px solid var(--hub-line); border-radius: 10px; outline: none;
+      transition: border-color 200ms cubic-bezier(.4,0,.2,1), box-shadow 200ms cubic-bezier(.4,0,.2,1);
+    }
+    .kb-input::placeholder { color: var(--hub-soft); font-weight: 400; }
+    .kb-input:focus { border-color: var(--hub-accent); box-shadow: 0 0 0 3px var(--hub-accent-soft); }
+
+    .kb-clear {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      display: none; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 6px;
+      font-size: 11px; font-weight: 600; color: var(--hub-soft); background: var(--hub-accent-soft);
+      transition: color 200ms cubic-bezier(.4,0,.2,1);
+    }
+    .kb-clear:hover { color: var(--hub-accent); }
+    .kb-clear.on { display: inline-flex; }
+
+    /* Панель — продолжение поля ввода: общая рамка, скруглены только
+       верх у поля и низ у панели, стык закрыт наложением в 1px. */
+    .kb-panel {
+      position: absolute; left: 0; right: 0; top: calc(100% - 1px); z-index: 60;
+      display: none; flex-direction: column;
+      background: var(--hub-tile);
+      border: 1px solid var(--hub-accent); border-top: 0;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 10px 24px rgba(9,30,66,.10);
+      overflow: hidden;
+    }
+    body[data-theme="dark"] .kb-panel { box-shadow: 0 12px 28px rgba(0,0,0,.45); }
+    .kb-panel.on { display: flex; }
+    .kb-shell.open .kb-input {
+      border-color: var(--hub-accent);
+      border-bottom-color: transparent;
+      border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+      box-shadow: none;
+    }
+    .kb-shell.open .kb-panel-head { border-top: 1px solid var(--hub-line); }
+    .kb-panel-head { flex-shrink: 0; display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px 9px 14px; border-bottom: 1px solid var(--hub-line); background: var(--hub-card); }
+    .kb-panel-head .kb-chips { flex: 1; min-width: 0; padding: 2px 0; }
+    /* Разделов нет — значит, и полосе фильтров неоткуда взяться:
+       остаётся только значок обновления в углу панели. */
+    .kb-panel-head.bare { padding: 6px 8px 0; border-bottom: 0; background: transparent; }
+
+    /* Пересборка индекса: новые ссылки подхватываются сами, но кнопка
+       нужна, когда страницу правили только что и ждать нечего. */
+    .kb-refresh {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--hub-soft); background: transparent;
+      transition: color 200ms cubic-bezier(.4,0,.2,1), background-color 200ms cubic-bezier(.4,0,.2,1);
+    }
+    .kb-refresh svg { width: 14px; height: 14px; }
+    .kb-refresh:hover { color: var(--hub-accent); background: var(--hub-accent-soft); }
+    .kb-refresh.busy { color: var(--hub-accent); pointer-events: none; }
+    .kb-refresh.busy svg { animation: kbspin 900ms linear infinite; }
+    @keyframes kbspin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .kb-refresh.busy svg { animation: none; } }
+    .kb-panel-body { overflow-y: auto; overscroll-behavior: contain; padding: 0 14px 14px; }
+    .kb-panel-body::-webkit-scrollbar { width: 10px; }
+    .kb-panel-body::-webkit-scrollbar-thumb { background: var(--hub-line); border-radius: 8px; border: 3px solid transparent; background-clip: content-box; }
+    .kb-panel-body::-webkit-scrollbar-track { background: transparent; }
+
+    /* ── Разделы ── */
+    .kb-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .kb-chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 10px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12.5px; font-weight: 600; color: var(--hub-muted);
+      background: var(--hub-tile); border: 1px solid var(--hub-line); border-radius: 999px;
+      transition: border-color 200ms cubic-bezier(.4,0,.2,1), color 200ms cubic-bezier(.4,0,.2,1);
+    }
+    .kb-chip:hover { border-color: var(--hub-accent); color: var(--hub-text); }
+    .kb-chip .kb-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+    .kb-chip .kb-count { font-size: 11px; font-weight: 600; color: var(--hub-soft); font-variant-numeric: tabular-nums; }
+    .kb-chip.on { color: #fff; border-color: transparent; }
+    .kb-chip.on .kb-count { color: rgba(255,255,255,.75); }
+    .kb-chip.on .kb-dot { background: rgba(255,255,255,.85) !important; }
+    .kb-chip.kb-reset { color: var(--hub-soft); }
+    /* Подразделы — второй строкой под разделами, чуть мельче. */
+    .kb-subchips { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+    .kb-chip-sub { padding: 4px 10px 4px 9px; font-size: 12px; }
+    .kb-chip-sub .kb-dot { width: 6px; height: 6px; }
+
+    /* Сборка индекса показывается одной полоской прогресса: сколько
+       в индексе страниц, слов и основ — забота автора, а не читателя. */
+    .kb-progress { height: 2px; width: 100%; background: var(--hub-line); overflow: hidden; display: none; flex-shrink: 0; }
+    .kb-progress.on { display: block; }
+    .kb-progress span { display: block; height: 100%; width: 0; background: var(--hub-accent); transition: width 200ms linear; }
+
+    .kb-note {
+      display: none; align-items: flex-start; gap: 10px; margin-top: 14px; padding: 12px 14px;
+      font-size: 13px; line-height: 1.55; color: var(--hub-muted);
+      background: var(--hub-card); border: 1px solid var(--hub-line); border-radius: 8px;
+    }
+    .kb-note.on { display: flex; }
+    .kb-note svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+
+    /* ── Уточнение запроса ── */
+    .kb-fix { display: none; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 14px; font-size: 13px; color: var(--hub-muted); }
+    .kb-fix.on { display: flex; }
+    .kb-fix b { font-weight: 700; color: var(--hub-text); }
+    .kb-fix .kb-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 2px 7px; border-radius: 999px; color: var(--hub-accent); background: var(--hub-accent-soft); }
+    .kb-fix button { font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 600; color: var(--hub-accent); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ── Результаты ── */
+    .kb-results { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .kb-result {
+      display: block; padding: 16px 18px; background: var(--hub-tile);
+      border: 1px solid var(--hub-line); border-radius: 10px;
+      transition: border-color 200ms cubic-bezier(.4,0,.2,1), box-shadow 200ms cubic-bezier(.4,0,.2,1), transform 200ms cubic-bezier(.4,0,.2,1);
+    }
+    .kb-result:hover, .kb-result.sel { border-color: var(--hub-accent); box-shadow: 0 1px 2px rgba(0,0,0,.05); transform: translateX(2px); }
+    .kb-result-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .kb-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #fff; }
+    .kb-badge-sub { margin-left: 6px; padding-left: 6px; border-left: 1px solid rgba(255,255,255,.5); font-weight: 600; }
+    .kb-title { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 600; color: var(--hub-text); line-height: 1.35; }
+    .kb-result:hover .kb-title { color: var(--hub-accent); }
+    .kb-hits { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--hub-soft); font-variant-numeric: tabular-nums; }
+    .kb-snippets { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .kb-snippet { font-size: 13px; line-height: 1.6; color: var(--hub-muted); padding-left: 12px; border-left: 2px solid var(--hub-line); }
+    .kb-snippet mark { background: var(--hub-mark); color: var(--hub-mark-text); border-radius: 3px; padding: 0 2px; font-weight: 600; }
+    .kb-title mark { background: var(--hub-mark-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
+    .kb-anchor { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 3px; font-size: 11px; font-weight: 600; color: var(--hub-soft); }
+    .kb-anchor:hover { color: var(--hub-accent); }
+
+    .kb-empty { padding: 30px 20px; text-align: center; }
+    .kb-empty h3 { font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 600; color: var(--hub-text); }
+    .kb-empty p { margin-top: 8px; font-size: 13px; color: var(--hub-soft); max-width: 460px; margin-left: auto; margin-right: auto; }
+    .kb-skeleton { height: 78px; border-radius: 10px; background: var(--hub-card); animation: kbpulse 1.4s ease-in-out infinite; margin-top: 10px; }
+    @keyframes kbpulse { 0%,100% { opacity: 1 } 50% { opacity: .55 } }
+    /* ── Каталог ─────────────────────────────────────────
+       Все статьи модуля карточками, по разделам и подразделам.
+       Карточка — родня плитки чата: те же граница, радиус, тень
+       и подъём по наведению; цвет раздела — полоской сверху. */
+    .kb-cat { display: flex; flex-direction: column; gap: 22px; padding-bottom: 2px; }
+    .kb-cat-top { font-size: 12.5px; color: var(--hub-soft); }
+    .kb-cat-top b { font-weight: 700; color: var(--hub-text); font-variant-numeric: tabular-nums; }
+    .kb-cat-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .kb-cat-stripe { width: 4px; height: 18px; border-radius: 999px; background: var(--kb-c); flex-shrink: 0; }
+    .kb-cat-head h4 { margin: 0; font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--hub-text); }
+    .kb-cat .kb-count { font-size: 11px; font-weight: 600; color: var(--hub-soft); font-variant-numeric: tabular-nums; letter-spacing: 0; text-transform: none; }
+    .kb-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .kb-cat-grid + .kb-cat-sub { margin-top: 16px; }
+    .kb-cat-sub + .kb-cat-sub { margin-top: 16px; }
+    .kb-cat-sub { padding-left: 14px; border-left: 2px solid var(--hub-line); }
+    .kb-cat-subhead {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--hub-muted);
+    }
+    .kb-cat-subhead::before { content: ''; width: 6px; height: 6px; border-radius: 999px; background: var(--kb-c); flex-shrink: 0; }
+    .kb-card {
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; gap: 8px; min-height: 108px;
+      padding: 15px 16px 13px;
+      background: var(--hub-tile); color: inherit; text-decoration: none;
+      border: 1px solid var(--hub-line); border-radius: 8px;
+      transition: border-color 200ms cubic-bezier(.4,0,.2,1), box-shadow 200ms cubic-bezier(.4,0,.2,1), transform 200ms cubic-bezier(.4,0,.2,1);
+    }
+    .kb-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--kb-c); }
+    .kb-card:hover, .kb-card.sel { border-color: var(--hub-accent); box-shadow: var(--hub-shadow-hv); transform: translateY(-2px); }
+    .kb-card:focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 2px; }
+    .kb-card-title {
+      font-family: 'Unbounded', sans-serif; font-size: 13.5px; font-weight: 600; line-height: 1.35; color: var(--hub-text);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      transition: color 200ms cubic-bezier(.4,0,.2,1);
+    }
+    .kb-card:hover .kb-card-title, .kb-card.sel .kb-card-title { color: var(--hub-accent); }
+    .kb-card-text {
+      font-size: 12.5px; line-height: 1.5; color: var(--hub-muted);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .kb-card-text.ph { color: var(--hub-soft); font-style: italic; }
+    .kb-card-cta { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--hub-accent); }
+    .kb-card-cta svg { width: 14px; height: 14px; transition: transform 200ms cubic-bezier(.4,0,.2,1); }
+    .kb-card:hover .kb-card-cta svg { transform: translateX(3px); }
+
+    .kb-kbd { font-family: ui-monospace, 'JetBrains Mono', Consolas, monospace; font-size: 11px; padding: 1px 5px; border: 1px solid var(--hub-line); border-radius: 4px; color: var(--hub-soft); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .kb-root * { transition: none !important; animation: none !important; }
+      .kb-result:hover, .kb-result.sel, .kb-card:hover, .kb-card.sel { transform: none; }
+    }
+    @media (max-width: 640px) {
+      .kb-input { padding-right: 46px; }
+      .kb-clear span:first-child { display: none; }
+    }
+
+    /* ── Переключатель разделов ──────────────────────────
+       Вкладки стоят на месте заголовка секции: активная — обычный
+       заголовок с полоской, остальные — приглушённые. */
+    .hub-switch-bar {
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .hub-switch-tab {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: none; border: 0; padding: 0; cursor: pointer;
+      font: inherit; color: inherit;
+    }
+    .hub-switch-stripe { width: 4px; height: 20px; border-radius: 999px; flex-shrink: 0; display: none; }
+    .hub-switch-tab.on .hub-switch-stripe { display: block; }
+    .hub-switch-label { transition: color 180ms cubic-bezier(.4,0,.2,1); }
+    .hub-switch-tab:not(.on) .hub-switch-label { color: var(--hub-soft) !important; }
+    .hub-switch-tab:not(.on):hover .hub-switch-label { color: var(--hub-muted) !important; }
+    .hub-tab-panel { display: none; }
+    .hub-tab-panel.on { display: flex; flex-direction: column; gap: 16px; }
+
+    /* ── Секция схем (Studio Charts) ───────────────────────
+       Карточки и карточка сотрудника повторяют выгрузку из
+       редактора схем один в один: те же токены, шрифт Geist,
+       размеры и тени. Тёмная тема — по data-theme страницы,
+       а не по системной, как в отдельном файле схемы. */
+    :root {
+      --cw-bg:  #fff;
+      --cw-bg2: #f5f4f1;
+      --cw-b1:  rgba(0,0,0,.07);
+      --cw-b2:  rgba(0,0,0,.12);
+      --cw-t1:  #111;
+      --cw-t2:  #555;
+      --cw-t3:  #999;
+      --cw-sh:  0 1px 3px rgba(0,0,0,.05), 0 4px 16px rgba(0,0,0,.07);
+      --cw-sh2: 0 4px 20px rgba(0,0,0,.12);
+      --cw-line: rgba(0,0,0,.15);
+    }
+    body[data-theme="dark"] {
+      --cw-bg:  #1d2125;
+      --cw-bg2: #252a2f;
+      --cw-b1:  rgba(255,255,255,.07);
+      --cw-b2:  rgba(255,255,255,.13);
+      --cw-t1:  #e6e4de;
+      --cw-t2:  #9a9790;
+      --cw-t3:  #5a5855;
+      --cw-sh:  0 1px 3px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.3);
+      --cw-sh2: 0 4px 20px rgba(0,0,0,.45);
+      --cw-line: rgba(255,255,255,.28);
+    }
+
+    .chart-empty {
+      padding: 28px 20px; text-align: center; font-size: 12.5px; color: var(--hub-soft);
+      border: 1px dashed var(--hub-line); border-radius: 12px; background: var(--hub-card);
+    }
+    .chart-stack { display: flex; flex-direction: column; gap: 22px; width: 100%; }
+    .chart-block { width: 100%; }
+    .chart-block-title { font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; color: var(--hub-text); margin-bottom: 8px; }
+    .chart-embed {
+      width: 100%; position: relative;
+      border: 1px solid var(--cw-b1); border-radius: 12px; background: var(--cw-bg);
+      font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    .cw-empty { padding: 34px 16px; text-align: center; font-size: 12.5px; color: var(--cw-t3); }
+    /* Горизонтальная прокрутка нужна широким схемам: ужимать их
+       до нечитаемого размера хуже, чем дать прокрутить. */
+    .cw-viewport { position: relative; width: 100%; overflow-x: auto; overflow-y: hidden; border-radius: 12px; }
+    .cw-spacer { pointer-events: none; }
+    .cw-stage { position: absolute; top: 0; left: 0; transform-origin: top left; }
+    .cw-lines { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 1; }
+    .cw-node {
+      position: absolute; width: 200px; border-radius: 14px; overflow: hidden;
+      background: var(--cw-bg); border: 1.5px solid var(--cw-b1); box-shadow: var(--cw-sh);
+      cursor: pointer; z-index: 2;
+      transition: transform .18s cubic-bezier(.16,1,.3,1), box-shadow .18s, border-color .18s;
+    }
+    .cw-node:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,.12); }
+    .cw-node.cw-node-static { cursor: default; }
+    .cw-node.cw-node-static:hover { transform: none; box-shadow: var(--cw-sh); }
+    .cw-node.active { border-color: var(--nc, #3b82f6) !important; box-shadow: 0 4px 20px rgba(0,0,0,.12), 0 0 0 3px rgba(59,130,246,.15) !important; }
+    /* Карточка группы: шире по тексту, свои скругления и отступы. */
+    .cw-node.cw-node-group { border-radius: 18px; width: max-content; min-width: 140px; max-width: 640px; }
+    .cw-head { padding: 11px 12px 11px; display: flex; align-items: center; gap: 8px; }
+    .cw-node-group .cw-head { padding: 14px 14px 13px; }
+    .cw-texts { flex: 1; min-width: 0; }
+    .cw-role { font-size: 12.5px; font-weight: 700; color: #fff; line-height: 1.3; overflow-wrap: break-word; }
+    .cw-node-group .cw-role { font-size: 13.5px; white-space: nowrap; }
+    .cw-dept { font-size: 10.5px; color: rgba(255,255,255,.7); margin-top: 2px; overflow-wrap: break-word; }
+    .cw-arr { width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform .25s cubic-bezier(.4,0,.2,1), background .15s; }
+    .cw-node-group .cw-arr { border-radius: 8px; }
+    .cw-arr svg { width: 8px; height: 8px; stroke: #fff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .cw-node.active .cw-arr { transform: rotate(90deg); background: rgba(255,255,255,.35); }
+    /* Карточка сотрудника живёт в <body>, а не внутри схемы:
+       иначе её обрезает рамка блока. */
+    .cw-dp {
+      position: absolute; z-index: 90; width: 308px; max-width: calc(100vw - 40px);
+      font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--cw-bg); border: 1px solid var(--cw-b2); border-radius: 18px;
+      overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,.16); opacity: 0; pointer-events: none;
+      transform: scale(.96) translateX(-6px);
+      transition: opacity .2s, transform .22s cubic-bezier(.16,1,.3,1);
+      display: flex; flex-direction: column;
+    }
+    .cw-dp.on { opacity: 1; transform: scale(1) translateX(0); pointer-events: auto; }
+    .cw-dp-bar { height: 4px; flex-shrink: 0; }
+    .cw-dp-head { padding: 15px 16px 11px; position: relative; flex-shrink: 0; border-bottom: 1px solid var(--cw-b1); }
+    .cw-dp-x {
+      position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 7px;
+      background: var(--cw-bg2); border: 1px solid var(--cw-b1);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+    }
+    .cw-dp-x svg { width: 10px; height: 10px; stroke: var(--cw-t2); fill: none; stroke-width: 2; stroke-linecap: round; }
+    .cw-dp-role { font-size: 14.5px; font-weight: 700; letter-spacing: -.02em; color: var(--cw-t1); padding-right: 28px; line-height: 1.3; }
+    .cw-dp-dept { font-size: 11.5px; color: var(--cw-t2); margin-top: 3px; }
+    .cw-dp-sched {
+      display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; padding: 3px 10px;
+      border-radius: 20px; background: var(--cw-bg2); border: 1px solid var(--cw-b1);
+      font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--cw-t3);
+    }
+    .cw-dp-sd { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+    .cw-dp-body {
+      padding: 2px 16px 18px; flex: 1; min-height: 0; overflow-y: auto;
+      scrollbar-width: thin; scrollbar-color: var(--cw-b2) transparent;
+    }
+    .cw-dp-body::-webkit-scrollbar { width: 6px; }
+    .cw-dp-body::-webkit-scrollbar-track { background: transparent; }
+    .cw-dp-body::-webkit-scrollbar-thumb { background: var(--cw-b2); border-radius: 10px; }
+    .cw-desc { font-size: 12px; color: var(--cw-t2); line-height: 1.6; padding: 2px 0; white-space: pre-wrap; }
+    .cw-slb { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--cw-t3); margin: 13px 0 7px; }
+    .cw-duty { display: flex; gap: 9px; padding: 5px 0; border-bottom: 1px solid var(--cw-b1); font-size: 12px; color: var(--cw-t2); line-height: 1.5; }
+    .cw-duty:last-of-type { border-bottom: none; }
+    .cw-dd { width: 4px; height: 4px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; display: inline-block; }
+    .cw-emp { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 6px; background: var(--cw-bg2); border: 1px solid var(--cw-b1); border-radius: 11px; }
+    .cw-emp:last-child { margin-bottom: 0; }
+    .cw-av { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; overflow: hidden; }
+    .cw-av img { width: 100%; height: 100%; object-fit: cover; }
+    .cw-en { font-size: 12.5px; font-weight: 600; color: var(--cw-t1); }
+    .cw-eid { font-size: 11px; color: var(--cw-t2); margin-top: 3px; display: flex; align-items: center; gap: 5px; }
+    .cw-reddy-ic { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .cw-none { font-size: 11.5px; color: var(--cw-t3); font-style: italic; padding: 6px 0; }
+    /* Документы на схемах: баблы на линиях и карточка документа
+       (общий chartDocsKit) красятся токенами схемы. */
+    .cd-bead, .cd-pop, .cd-layer, .cd-list {
+      --cd-bg: var(--cw-bg); --cd-bg2: var(--cw-bg2); --cd-b1: var(--cw-b1); --cd-b2: var(--cw-b2);
+      --cd-t1: var(--cw-t1); --cd-t2: var(--cw-t2); --cd-t3: var(--cw-t3);
+    }
+
+    /* ── Сворачиваемые секции ────────────────────────────
+       Свёрнутое состояние — класс на секции. Высоту анимируем
+       через grid-template-rows: 0fr ↔ 1fr, без замеров в JS. */
+    .sec-toggle { display: flex; align-items: center; gap: .625rem; width: 100%; text-align: left; margin-bottom: .25rem; border-radius: 6px; }
+    .sec-toggle:focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 3px; }
+    .sec-sum {
+      display: inline-flex; align-items: center; gap: 8px; min-width: 0;
+      font-family: 'Manrope', sans-serif; font-size: 12.5px; font-weight: 600; color: var(--hub-soft);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      opacity: 0; transform: translateX(-4px);
+      transition: opacity 200ms cubic-bezier(.4,0,.2,1), transform 200ms cubic-bezier(.4,0,.2,1);
+    }
+    .is-collapsed .sec-sum, .sec-sum.is-pinned { opacity: 1; transform: none; }
+    .sec-sum i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .sec-chev {
+      margin-left: auto; width: 30px; height: 30px; min-width: 30px; border-radius: 8px;
+      border: 1px solid var(--hub-line); display: flex; align-items: center; justify-content: center;
+      color: var(--hub-muted); transition: border-color 150ms, color 150ms;
+    }
+    .sec-chev svg { width: 14px; height: 14px; transition: transform 250ms cubic-bezier(.4,0,.2,1); }
+    .is-collapsed .sec-chev svg { transform: rotate(-90deg); }
+    .sec-toggle:hover .sec-chev { border-color: var(--hub-accent); color: var(--hub-accent); }
+    .sec-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 300ms cubic-bezier(.4,0,.2,1); }
+    .is-collapsed .sec-body { grid-template-rows: 0fr; }
+    .sec-inner { min-height: 0; overflow: hidden; }
+    /* нижний отступ — чтобы overflow не срезал тень карточки */
+    .sec-pad { padding: .5rem 0 3px; display: flex; flex-direction: column; gap: .75rem; }
+
+    /* ── Блок «Таблица» ──────────────────────────────────
+       Два вида одних данных: карточки-строки и классическая
+       таблица. Оформление ячейки задаёт тип колонки. */
+    :root {
+      --hub-pill:      #EEF1F5;
+      --hub-pill-text: #344563;
+      --hub-row-hv:    #F4F7FD;
+      --hub-soft-bg:   #E9F2FF;
+      --hub-line2:     #EBECF0;
+    }
+    body[data-theme="dark"] {
+      --hub-pill:      rgba(255,255,255,.07);
+      --hub-pill-text: #b6c2cf;
+      --hub-row-hv:    rgba(255,255,255,.04);
+      --hub-soft-bg:   rgba(87,157,255,.14);
+      --hub-line2:     rgba(255,255,255,.07);
+    }
+    .tb-block [hidden] { display: none !important; }
+    .tb-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    .tb-search { position: relative; flex: 1 1 220px; max-width: 340px; }
+    .tb-search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--hub-soft); }
+    .tb-search input {
+      width: 100%; font: inherit; font-size: 13px; color: var(--hub-text); background: var(--hub-tile);
+      border: 1px solid var(--hub-line); border-radius: 8px; padding: 8px 10px 8px 34px; outline: none;
+    }
+    .tb-search input:focus { border-color: var(--hub-accent); box-shadow: 0 0 0 3px var(--hub-soft-bg); }
+    .tb-search input::placeholder { color: var(--hub-soft); }
+    .tb-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tb-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px;
+      font-size: 12.5px; font-weight: 700; color: var(--hub-muted);
+      border: 1px solid var(--hub-line); background: var(--hub-tile);
+      transition: border-color 150ms, color 150ms, background-color 150ms;
+    }
+    .tb-chip b { font-weight: 700; color: var(--hub-soft); }
+    .tb-chip:hover { border-color: var(--hub-accent); color: var(--hub-accent); }
+    .tb-chip.on { background: var(--hub-accent); border-color: var(--hub-accent); color: #FFFFFF; }
+    .tb-chip.on b { color: rgba(255,255,255,.75); }
+    .tb-count { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--hub-soft); font-variant-numeric: tabular-nums; }
+    .tb-empty { padding: 24px; text-align: center; color: var(--hub-soft); font-size: 13px; font-weight: 600; }
+
+    .tb-list { display: flex; flex-direction: column; gap: 18px; }
+    .tb-grp { display: flex; flex-direction: column; gap: 8px; }
+    .tb-grp-hd {
+      display: flex; align-items: center; gap: 9px; padding-left: 2px;
+      font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--hub-text);
+    }
+    .tb-dot { width: 8px; height: 8px; border-radius: 3px; flex-shrink: 0; }
+    .tb-grp-n { font-weight: 700; color: var(--hub-soft); letter-spacing: 0; text-transform: none; }
+
+    .tb-card {
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start;
+      background: var(--hub-tile); border: 1px solid var(--hub-line); border-radius: 10px; padding: 14px 16px;
+      transition: border-color 200ms cubic-bezier(.4,0,.2,1), box-shadow 200ms cubic-bezier(.4,0,.2,1), transform 200ms cubic-bezier(.4,0,.2,1);
+    }
+    .tb-card.has-desc.has-meta { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 1fr); }
+    .tb-card.has-desc.no-meta, .tb-card.has-meta.no-desc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+    .tb-card[data-href] { cursor: pointer; }
+    .tb-card[data-href]:hover { border-color: var(--hub-accent); box-shadow: var(--hub-shadow-hv); transform: translateY(-1px); }
+    @media (max-width: 860px) {
+      .tb-card, .tb-card.has-desc.has-meta, .tb-card.has-desc.no-meta, .tb-card.has-meta.no-desc { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    }
+
+    .tb-doc { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+    .tb-ic { width: 30px; height: 30px; min-width: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .tb-ic svg { width: 16px; height: 16px; }
+    .tb-doc-tx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .tb-title {
+      font-family: 'Unbounded', sans-serif; font-size: 13.5px; font-weight: 600; line-height: 1.4;
+      color: var(--hub-text); overflow-wrap: anywhere;
+    }
+    a.tb-title { color: var(--hub-accent); }
+    a.tb-title:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+    .tb-out { display: inline-block; width: 12px; height: 12px; margin-left: 5px; vertical-align: -1px; opacity: 0; transform: translate(-3px, 3px); transition: opacity 180ms, transform 180ms; }
+    .tb-card:hover .tb-out, .tb-r:hover .tb-out, a.tb-title:focus-visible .tb-out { opacity: 1; transform: none; }
+    .tb-src { font-size: 11.5px; font-weight: 600; color: var(--hub-soft); }
+
+    .tb-desc { display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.55; color: var(--hub-muted); overflow-wrap: anywhere; }
+    .tb-meta { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .tb-label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--hub-soft); margin-bottom: 3px; }
+    .tb-val { font-size: 12.5px; line-height: 1.45; color: var(--hub-text); overflow-wrap: anywhere; }
+    .tb-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tb-pill { font-size: 12px; font-weight: 600; line-height: 1.45; color: var(--hub-pill-text); background: var(--hub-pill); border-radius: 6px; padding: 3px 8px; }
+    a.tb-a { color: var(--hub-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+    a.tb-a:hover { text-decoration-thickness: 2px; }
+
+    .tb-wrap { overflow-x: auto; background: var(--hub-tile); border: 1px solid var(--hub-line); border-radius: 10px; }
+    .tb-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 720px; }
+    .tb-table th {
+      text-align: left; white-space: nowrap; padding: 12px 14px; border-bottom: 1px solid var(--hub-line);
+      font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--hub-soft);
+    }
+    .tb-table td { padding: 13px 14px; border-bottom: 1px solid var(--hub-line2); vertical-align: top; font-size: 13.5px; line-height: 1.5; color: var(--hub-muted); }
+    .tb-table tbody tr:last-child td { border-bottom: 0; }
+    .tb-table .tb-title { font-family: 'Manrope', sans-serif; font-weight: 700; }
+    .tb-r { transition: background-color 120ms; }
+    .tb-r[data-href] { cursor: pointer; }
+    .tb-r:hover td { background: var(--hub-row-hv); }
+    .tb-g td { background: var(--hub-row-hv); padding: 9px 14px; }
+
+    /* Тип документа по ссылке: иконка и подложка */
+    .tb-k-sheets { background: #E6F4EA; color: #1E8E3E; }
+    .tb-k-docs   { background: #E8F0FE; color: #1A73E8; }
+    .tb-k-forms  { background: #F1EAFA; color: #7248B9; }
+    .tb-k-slides { background: #FEF3E0; color: #C26401; }
+    .tb-k-page   { background: #E9F2FF; color: #0052CC; }
+    .tb-k-drive, .tb-k-mail, .tb-k-link { background: #EEF1F5; color: #5E6C84; }
+    body[data-theme="dark"] .tb-k-sheets { background: rgba(87,194,122,.14); color: #57C27A; }
+    body[data-theme="dark"] .tb-k-docs   { background: rgba(123,170,247,.14); color: #7BAAF7; }
+    body[data-theme="dark"] .tb-k-forms  { background: rgba(179,146,240,.15); color: #B392F0; }
+    body[data-theme="dark"] .tb-k-slides { background: rgba(245,166,35,.14); color: #F5A623; }
+    body[data-theme="dark"] .tb-k-page   { background: rgba(87,157,255,.14); color: #579DFF; }
+    body[data-theme="dark"] .tb-k-drive,
+    body[data-theme="dark"] .tb-k-mail,
+    body[data-theme="dark"] .tb-k-link  { background: rgba(255,255,255,.07); color: #9fadbc; }
+
+    .hd-root { display:grid; gap:14px; }
+    .hd-controls { display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; }
+    .hd-controls label { display:grid; gap:5px; font-size:12px; font-weight:700; color:var(--hub-muted); }
+    .hd-controls label:first-child { flex:1 1 250px; }
+    .hd-controls label:nth-child(2) { flex:0 1 240px; }
+    .hd-controls input, .hd-controls select, .hd-controls button {
+      width:100%; min-height:40px; padding:8px 11px; border:1px solid var(--hub-line);
+      border-radius:8px; background:var(--hub-tile); color:var(--hub-text); font-size:13px;
+    }
+    .hd-controls button { width:auto; cursor:pointer; }
+    .hd-controls input:focus-visible, .hd-controls select:focus-visible, .hd-controls button:focus-visible {
+      outline:2px solid var(--hub-accent); outline-offset:2px;
+    }
+    .hd-controls button:disabled { opacity:.5; cursor:default; }
+    .hd-count, .hd-empty, .hd-group-empty, .hd-team, .hd-unlinked, .hd-desk { color:var(--hub-muted); font-size:12px; }
+    .hd-people { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:10px; }
+    .hd-person { min-width:0; border:1px solid var(--hub-line); border-radius:10px; background:var(--hub-tile); overflow-wrap:anywhere; }
+    .hd-person .contact-photo { width:38px; height:38px; align-self:flex-start; margin-top:2px; }
+    .hd-person .hb-action { align-self:flex-start; margin-top:5px; }
+    .hd-team { margin-bottom:5px; font-weight:700; }
+    .hd-root [hidden] { display:none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sec-body, .sec-chev svg, .sec-sum, .tb-card, .tb-out { transition: none; }
+      .tb-card[data-href]:hover { transform: none; }
+    }
+
+    /* ── Цвета, использованные на этой странице ── */
+    .bg-\[\#0052CC\]{background-color:#0052CC}.text-\[\#0052CC\]{color:#0052CC}
+    .bg-\[\#172B4D\]{background-color:#172B4D}.text-\[\#172B4D\]{color:#172B4D}
+    .bg-\[\#253858\]{background-color:#253858}.text-\[\#253858\]{color:#253858}
+    .bg-\[\#42526E\]{background-color:#42526E}.text-\[\#42526E\]{color:#42526E}
+    .bg-\[\#44546F\]{background-color:#44546F}.text-\[\#44546F\]{color:#44546F}
+    .bg-\[\#5E6C84\]{background-color:#5E6C84}.text-\[\#5E6C84\]{color:#5E6C84}
+    .bg-\[\#6B778C\]{background-color:#6B778C}.text-\[\#6B778C\]{color:#6B778C}
+    .bg-\[\#8492AA\]{background-color:#8492AA}.text-\[\#8492AA\]{color:#8492AA}
+    .bg-\[\#F7F8FA\]{background-color:#F7F8FA}.text-\[\#F7F8FA\]{color:#F7F8FA}
+    .bg-\[\#EDEFF2\]{background-color:#EDEFF2}.text-\[\#EDEFF2\]{color:#EDEFF2}
+    .bg-\[\#00857A\]{background-color:#00857A}.text-\[\#00857A\]{color:#00857A}
+    .bg-\[\#047857\]{background-color:#047857}.text-\[\#047857\]{color:#047857}
+    .bg-\[\#5243AA\]{background-color:#5243AA}.text-\[\#5243AA\]{color:#5243AA}
+    .bg-\[\#B45309\]{background-color:#B45309}.text-\[\#B45309\]{color:#B45309}
+    .bg-\[\#8B2F6B\]{background-color:#8B2F6B}.text-\[\#8B2F6B\]{color:#8B2F6B}
+    .bg-\[\#175E8C\]{background-color:#175E8C}.text-\[\#175E8C\]{color:#175E8C}
+    .bg-\[\#D63B12\]{background-color:#D63B12}.text-\[\#D63B12\]{color:#D63B12}
+    .bg-\[\#1A1449\]{background-color:#1A1449}.text-\[\#1A1449\]{color:#1A1449}
+    .bg-\[\#7D2AE8\]{background-color:#7D2AE8}.text-\[\#7D2AE8\]{color:#7D2AE8}
+    .bg-\[\#5C41E0\]{background-color:#5C41E0}.text-\[\#5C41E0\]{color:#5C41E0}
+    .bg-\[\#00698C\]{background-color:#00698C}.text-\[\#00698C\]{color:#00698C}
+    .bg-\[\#943D73\]{background-color:#943D73}.text-\[\#943D73\]{color:#943D73}
+    .bg-\[\#229ED9\]{background-color:#229ED9}.text-\[\#229ED9\]{color:#229ED9}
+    .bg-\[\#5B4670\]{background-color:#5B4670}.text-\[\#5B4670\]{color:#5B4670}
+    .bg-\[\#7A4A2B\]{background-color:#7A4A2B}.text-\[\#7A4A2B\]{color:#7A4A2B}
+    .bg-\[\#3D5A73\]{background-color:#3D5A73}.text-\[\#3D5A73\]{color:#3D5A73}
+    .bg-\[\#6B2B3A\]{background-color:#6B2B3A}.text-\[\#6B2B3A\]{color:#6B2B3A}
+    .bg-\[\#2E6B4F\]{background-color:#2E6B4F}.text-\[\#2E6B4F\]{color:#2E6B4F}
+    .bg-\[\#5C7A6E\]{background-color:#5C7A6E}.text-\[\#5C7A6E\]{color:#5C7A6E}
+    .bg-\[\#7A5230\]{background-color:#7A5230}.text-\[\#7A5230\]{color:#7A5230}
+  </style>
+ </head>
+ <body class="h-full w-full m-0 p-0">
+  <div id="app-root" class="w-full h-full overflow-auto bg-white">
+
+   <header class="w-full px-6 pb-4">
+    <div class="w-full hero no-img">
+      <div class="hero-content">
+        <div class="hero-kicker">Служба городских проектов</div>
+        <h1 id="main-title" class="hero-h1">Первая неделя<br><em>в команде</em></h1>
+        <div class="hero-body-text">
+          <p id="subtitle" class="hero-lead">Маршрут для новых сотрудников. Настройте доступы, познакомьтесь с командой и разберите первый проект с наставником.</p>
+          <p class="hero-sub">Учебный пример с вымышленными данными.</p>
+        </div>
+<div class="hb-actions hb-layout-inline"><a class="hb-action hb-size-md hb-style-solid" data-hub-jump href="#hub-section-apps">Начать с чек-листа</a><a class="hb-action hb-size-md hb-style-outline" data-hub-jump href="#hub-section-directory">Найти наставника</a></div>      </div>
+    </div>
+   </header>
+
+   <div class="w-full px-6 my-4">
+     <div class="hero-stats-row">
+       <div class="hero-stat"><span class="hero-stat-num">5</span><span class="hero-stat-label">рабочих дней</span></div>
+       <div class="hero-meta-sep"></div>
+       <div class="hero-stat"><span class="hero-stat-num">4</span><span class="hero-stat-label">шага в чек-листе</span></div>
+       <div class="hero-meta-sep"></div>
+       <div class="hero-stat"><span class="hero-stat-num">1</span><span class="hero-stat-label">встреча с наставником</span></div>
+     </div>
+     <div class="w-full hero-divider"></div>
+   </div>
+
+   <main class="w-full pb-8">
+    <section class="w-full px-6 flex flex-col gap-8">
+
+     <div class="hub-sec flex flex-col gap-4" id="hub-section-start">
+      <div class="flex items-center gap-2.5 mb-1">
+       <span class="w-1 h-5 rounded-full bg-[#5B4670]"></span>
+       <h2 class="section-title text-base font-bold text-[#172B4D] tracking-wide">С чего начать</h2>
+      </div>
+      <article class="contact-card rounded-xl border border-slate-200 bg-[#F7F8FA] p-5 shadow-sm">
+       <div class="grid grid-auto-220 gap-3">
+
+        <div class="tile group flex flex-col gap-2 p-4 bg-white rounded-lg border border-[#DFE1E6] cursor-default transition-all duration-200 opacity-90 hover:opacity-100 hub-card-lg" data-href="./demo-source.html" data-badge="article">
+          <div class="hub-tile-main">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-[#0052CC] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z"/></svg>
+            <span class="tile-badge inline-flex items-center gap-1 w-fit text-[10px] font-semibold text-white uppercase tracking-wide bg-[#8492AA] rounded px-1.5 py-0.5"><svg class="w-3 h-3 animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.03 7.03 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.02-.397-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.248a1.125 1.125 0 0 1 1.37-.49l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>В работе</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="tile-title text-sm font-medium text-[#172B4D] leading-snug">Маршрут адаптации</span>
+            <span class="tile-subtitle text-[11px] font-normal text-[#5E6C84] leading-snug">План на первый день, знакомство с проектом и итоги недели.</span>
+          </div>
+          </div>
+<details class="hb-disclosure hb-action-menu"><summary class="hb-action hb-size-md hb-style-outline">Ещё про адаптацию</summary><div class="hb-actions hb-layout-stack"><a class="hb-action hb-size-md hb-style-solid hb-tone-green" href="./demo-source.html" target="_blank" rel="noopener noreferrer">Читать руководство</a><details class="hb-disclosure"><summary class="hb-action hb-size-sm hb-style-text">Краткий план</summary><div class="hb-action-body">В первый день проверьте доступы и назначьте встречу. До пятницы изучите карточку проекта и подготовьте вопрос наставнику.</div></details></div></details>        </div>
+
+        <div class="tile group flex flex-col gap-2 p-4 bg-white rounded-lg border border-[#DFE1E6] cursor-default transition-all duration-200 opacity-90 hover:opacity-100 hub-card-md" data-href="./demo-source.html#access" data-badge="form">
+          <div class="hub-tile-main">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-[#0052CC] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg>
+            <span class="tile-badge inline-flex items-center gap-1 w-fit text-[10px] font-semibold text-white uppercase tracking-wide bg-[#8492AA] rounded px-1.5 py-0.5"><svg class="w-3 h-3 animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.03 7.03 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.02-.397-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.248a1.125 1.125 0 0 1 1.37-.49l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>В работе</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="tile-title text-sm font-medium text-[#172B4D] leading-snug">Запрос доступа</span>
+            <span class="tile-subtitle text-[11px] font-normal text-[#5E6C84] leading-snug">Поля заявки и готовый пример.</span>
+          </div>
+          </div>
+<div class="hb-actions hb-layout-inline"><button type="button" class="hb-action hb-size-sm hb-style-soft" data-hub-copy="Прошу доступ на просмотр к доске «Городские проекты» для знакомства с проектом «Тихий сквер». Согласующий — Роман Лисов." aria-label="Скопировать запрос">Скопировать запрос</button><a class="hb-action hb-size-sm hb-style-outline" href="./demo-source.html#access">Открыть образец</a></div>        </div>
+
+        <div class="tile group flex flex-col gap-2 p-4 bg-white rounded-lg border border-[#DFE1E6] cursor-default transition-all duration-200 opacity-90 hover:opacity-100 hub-card-sm" data-href="./demo-app.html" data-badge="list">
+          <div class="hub-tile-main">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-[#0052CC] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+            <span class="tile-badge inline-flex items-center gap-1 w-fit text-[10px] font-semibold text-white uppercase tracking-wide bg-[#8492AA] rounded px-1.5 py-0.5"><svg class="w-3 h-3 animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.03 7.03 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.02-.397-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.248a1.125 1.125 0 0 1 1.37-.49l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>В работе</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="tile-title text-sm font-medium text-[#172B4D] leading-snug">Мой чек-лист</span>
+            <span class="tile-subtitle text-[11px] font-normal text-[#5E6C84] leading-snug">Четыре шага недели.</span>
+          </div>
+          </div>
+<div class="hb-actions hb-layout-inline"><details class="hb-disclosure"><summary class="hb-action hb-size-sm hb-style-solid">Отметить шаги</summary><iframe class="hb-iframe" title="Отметить шаги" height="360" sandbox="allow-scripts allow-forms allow-popups" loading="lazy" referrerpolicy="no-referrer" data-hb-src="./demo-app.html"></iframe><a href="./demo-app.html" target="_blank" rel="noopener noreferrer">Открыть в новой вкладке</a></details></div>        </div>
+
+       </div>
+      </article>
+     </div>
+
+     <div class="hub-sec flex flex-col gap-4" id="hub-section-apps">
+      <div class="flex items-center gap-2.5 mb-1">
+       <span class="w-1 h-5 rounded-full bg-[#2E6B4F]"></span>
+       <h2 class="section-title text-base font-bold text-[#172B4D] tracking-wide">Инструменты первой недели</h2>
+      </div>
+<div class="hub-resource-grid">
+<article class="hub-resource-card is-embed">
+<h3 class="hub-resource-title">Чек-лист адаптации</h3>
+<p class="hub-resource-desc">Отмечайте выполненные шаги и следите за прогрессом прямо на странице.</p>
+<iframe class="hub-resource-frame" src="./demo-app.html" title="Чек-лист адаптации" sandbox="allow-scripts allow-forms" loading="lazy" referrerpolicy="no-referrer" height="500"></iframe>
+<a class="hb-action hb-size-lg" href="./demo-app.html" target="_blank" rel="noopener noreferrer">Открыть чек-лист</a>
+</article>
+<article class="hub-resource-card">
+<h3 class="hub-resource-title">Подготовка к встрече</h3>
+<p class="hub-resource-desc">Три вопроса для разговора с наставником в конце недели.</p>
+<a class="hb-action hb-size-md" href="./demo-app.html#debrief" target="_blank" rel="noopener noreferrer">Открыть вопросы</a>
+</article>
+</div>
+     </div>
+
+     <div class="hub-sec flex flex-col gap-4" id="hub-section-first-week-steps">
+      <div class="flex items-center gap-2.5 mb-1">
+       <span class="w-1 h-5 rounded-full bg-[#5B4670]"></span>
+       <h2 class="section-title text-base font-bold text-[#172B4D] tracking-wide">План недели</h2>
+      </div>
+      <ol class="hub-content hub-content-steps">
+       <li class="hub-content-block"><h3 class="hub-content-heading">День 1</h3><p class="hub-content-text">Проверьте доступы к папке и доске задач.
+Назначьте встречу с наставником на конец недели.</p></li>
+       <li class="hub-content-block"><h3 class="hub-content-heading">Дни 2–4</h3><p class="hub-content-text">Разберите карточку проекта «Тихий сквер» и запишите один вопрос к следующему решению команды.</p></li>
+       <li class="hub-content-block"><h3 class="hub-content-heading">День 5</h3><p class="hub-content-text">Обсудите результаты с наставником и согласуйте первую самостоятельную задачу.</p></li>
+      </ol>
+     </div>
+
+     <div class="hub-sec flex flex-col gap-4" id="hub-section-access-tip">
+      <div class="flex items-center gap-2.5 mb-1">
+       <span class="w-1 h-5 rounded-full bg-[#2E6B4F]"></span>
+       <h2 class="section-title text-base font-bold text-[#172B4D] tracking-wide">Доступы к проекту</h2>
+      </div>
+      <div class="hub-content hub-content-note">
+       <aside class="hub-content-block"><h3 class="hub-content-heading">Начните с прав на просмотр</h3><p class="hub-content-text">Этого достаточно для первой задачи. Если нужны права на правку, добавьте в заявку конкретную задачу и имя согласующего.</p></aside>
+      </div>
+     </div>
+
+     <div class="hub-sec flex flex-col gap-4" id="hub-section-request-tools">
+      <div class="flex items-center gap-2.5 mb-1">
+       <span class="w-1 h-5 rounded-full bg-[#3D5A73]"></span>
+       <h2 class="section-title text-base font-bold text-[#172B4D] tracking-wide">Материалы для запроса доступа</h2>
+      </div>
+<div class="hb-actions hb-layout-grid"><a class="hb-action hb-size-md hb-style-solid" href="./demo-source.html#access" target="_blank" rel="noopener noreferrer">Посмотреть образец</a><button type="button" class="hb-action hb-size-md hb-style-outline" data-hub-copy="Ресурс —
+Права —
+Зачем нужны —
+Согласующий —" aria-label="Скопировать шаблон">Скопировать шаблон</button><a class="hb-action hb-size-sm hb-style-text" data-hub-jump href="#hub-section-directory">Найти специалиста</a><a class="hb-action hb-size-lg hb-style-outline hb-tone-green" href="./demo-source.html" download>Скачать руководство</a><a class="hb-action hb-size-md hb-style-soft hb-tone-amber" href="mailto:mentor@example.com?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%B0%D0%B4%D0%B0%D0%BF%D1%82%D0%B0%D1%86%D0%B8%D0%B8">Написать наставнику</a></div>     </div>
+
+     <div class="hub-sec flex flex-col gap-4" id="hub-section-directory">
+      <div class="flex items-center gap-2.5 mb-1">
+       <span class="w-1 h-5 rounded-full bg-[#3D5A73]"></span>
+       <h2 class="section-title text-base font-bold text-[#172B4D] tracking-wide">К кому обратиться</h2>
+      </div>
+<div class="hd-root" data-hub-directory>
+<div class="hd-controls" data-directory-controls><label>Поиск сотрудников<input type="search" autocomplete="off" data-directory-search-input placeholder="Имя, должность, команда или стол"></label><label>Группа<select data-directory-group-filter><option value="">Все группы</option><option value="0">Адаптация</option><option value="1">Рабочие процессы</option></select></label><button type="button" data-directory-clear disabled>Очистить</button></div>
+<p class="hd-count" data-directory-count role="status" aria-live="polite"></p>
+<p class="hd-empty" data-directory-empty hidden>Сотрудники не найдены.</p>
+<article class="contact-card rounded-xl border border-slate-200 bg-[#F7F8FA] p-5 shadow-sm" data-directory-group="0">
+<header class="mb-4"><h3 class="group-title text-sm font-semibold text-[#253858] mb-2">Адаптация</h3><p class="contact-description text-xs leading-relaxed">Помогут составить план недели и договориться о первой задаче.</p></header>
+<div class="hd-people">
+        <div class="flex items-center gap-3 px-2 py-2 hd-person" data-directory-search="Нина Ветрова Координатор адаптации @nina.v Адаптация">
+          <div class="contact-photo flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center overflow-hidden bg-[#EDEFF2]" data-photo="">
+            <svg class="contact-photo-fallback w-5 h-5 text-[#8492AA]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"/></svg>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="contact-name text-sm font-semibold text-[#172B4D]">Нина Ветрова</span>
+            <span class="contact-role text-[10px] text-[#44546F] uppercase tracking-wide">Координатор адаптации</span>
+            <div class="flex items-center gap-1.5">
+              <div class="flex-shrink-0 w-3.5 h-3.5 rounded-full overflow-hidden">
+                <img src="https://i.postimg.cc/1tn0HMbX/1200x630wa.png" alt="image" class="w-full h-full object-cover">
+              </div>
+              <span class="contact-handle text-[11px] text-[#0052CC] font-medium">@nina.v</span>
+              <button onclick="copyHandle(this)" class="copy-btn ml-1 p-0.5 hover:bg-blue-50 rounded transition-colors" title="Скопировать логин"><svg class="w-3.5 h-3.5 text-[#0052CC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2M8 5a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2M8 5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2m0 0h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg></button>
+            </div>
+            <a class="hb-action hb-size-md" href="./demo-source.html#coordinator" target="_blank" rel="noopener noreferrer" aria-label="Вопросы об адаптации, Нина Ветрова">Вопросы об адаптации</a>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 px-2 py-2 hd-person" data-directory-search="Роман Лисов Наставник @roman.l Адаптация">
+          <div class="contact-photo flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center overflow-hidden bg-[#EDEFF2]" data-photo="">
+            <svg class="contact-photo-fallback w-5 h-5 text-[#8492AA]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"/></svg>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="contact-name text-sm font-semibold text-[#172B4D]">Роман Лисов</span>
+            <span class="contact-role text-[10px] text-[#44546F] uppercase tracking-wide">Наставник</span>
+            <div class="flex items-center gap-1.5">
+              <div class="flex-shrink-0 w-3.5 h-3.5 rounded-full overflow-hidden">
+                <img src="https://i.postimg.cc/1tn0HMbX/1200x630wa.png" alt="image" class="w-full h-full object-cover">
+              </div>
+              <span class="contact-handle text-[11px] text-[#0052CC] font-medium">@roman.l</span>
+              <button onclick="copyHandle(this)" class="copy-btn ml-1 p-0.5 hover:bg-blue-50 rounded transition-colors" title="Скопировать логин"><svg class="w-3.5 h-3.5 text-[#0052CC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2M8 5a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2M8 5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2m0 0h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg></button>
+            </div>
+            <a class="hb-action hb-size-md" href="./demo-source.html#debrief" target="_blank" rel="noopener noreferrer" aria-label="План встречи, Роман Лисов">План встречи</a>
+          </div>
+        </div>
+</div>
+</article>
+<article class="contact-card rounded-xl border border-slate-200 bg-[#F7F8FA] p-5 shadow-sm" data-directory-group="1">
+<header class="mb-4"><h3 class="group-title text-sm font-semibold text-[#253858] mb-2">Рабочие процессы</h3><p class="contact-description text-xs leading-relaxed">Подскажут, как получить доступ и где искать проектные материалы.</p></header>
+<div class="hd-people">
+        <div class="flex items-center gap-3 px-2 py-2 hd-person" data-directory-search="Мира Синицына Специалист по доступам @mira.s Рабочие процессы">
+          <div class="contact-photo flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center overflow-hidden bg-[#EDEFF2]" data-photo="">
+            <svg class="contact-photo-fallback w-5 h-5 text-[#8492AA]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"/></svg>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="contact-name text-sm font-semibold text-[#172B4D]">Мира Синицына</span>
+            <span class="contact-role text-[10px] text-[#44546F] uppercase tracking-wide">Специалист по доступам</span>
+            <div class="flex items-center gap-1.5">
+              <div class="flex-shrink-0 w-3.5 h-3.5 rounded-full overflow-hidden">
+                <img src="https://i.postimg.cc/1tn0HMbX/1200x630wa.png" alt="image" class="w-full h-full object-cover">
+              </div>
+              <span class="contact-handle text-[11px] text-[#0052CC] font-medium">@mira.s</span>
+              <button onclick="copyHandle(this)" class="copy-btn ml-1 p-0.5 hover:bg-blue-50 rounded transition-colors" title="Скопировать логин"><svg class="w-3.5 h-3.5 text-[#0052CC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2M8 5a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2M8 5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2m0 0h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg></button>
+            </div>
+            <a class="hb-action hb-size-md" href="./demo-source.html#access" target="_blank" rel="noopener noreferrer" aria-label="Образец заявки, Мира Синицына">Образец заявки</a>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 px-2 py-2 hd-person" data-directory-search="Глеб Осин Редактор базы знаний @gleb.o Рабочие процессы">
+          <div class="contact-photo flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center overflow-hidden bg-[#EDEFF2]" data-photo="">
+            <svg class="contact-photo-fallback w-5 h-5 text-[#8492AA]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"/></svg>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="contact-name text-sm font-semibold text-[#172B4D]">Глеб Осин</span>
+            <span class="contact-role text-[10px] text-[#44546F] uppercase tracking-wide">Редактор базы знаний</span>
+            <div class="flex items-center gap-1.5">
+              <div class="flex-shrink-0 w-3.5 h-3.5 rounded-full overflow-hidden">
+                <img src="https://i.postimg.cc/1tn0HMbX/1200x630wa.png" alt="image" class="w-full h-full object-cover">
+              </div>
+              <span class="contact-handle text-[11px] text-[#0052CC] font-medium">@gleb.o</span>
+              <button onclick="copyHandle(this)" class="copy-btn ml-1 p-0.5 hover:bg-blue-50 rounded transition-colors" title="Скопировать логин"><svg class="w-3.5 h-3.5 text-[#0052CC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2M8 5a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2M8 5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2m0 0h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg></button>
+            </div>
+            <a class="hb-action hb-size-md" href="./demo-source.html#documents" target="_blank" rel="noopener noreferrer" aria-label="Рабочие документы, Глеб Осин">Рабочие документы</a>
+          </div>
+        </div>
+</div>
+</article>
+</div>
+     </div>
+
+     <div class="hub-sec flex flex-col gap-4" id="hub-section-related">
+      <div class="flex items-center gap-2.5 mb-1">
+       <span class="w-1 h-5 rounded-full bg-[#7A4A2B]"></span>
+       <h2 class="section-title text-base font-bold text-[#172B4D] tracking-wide">Связанные статьи</h2>
+      </div>
+<div class="hub-resource-grid">
+<article class="hub-resource-card">
+<h3 class="hub-resource-title">Маршрут адаптации</h3>
+<p class="hub-resource-desc">Пройдите маршрут первой недели в Службе городских проектов. Получите доступы, разберите проект и проведите встречу с наставником.</p>
+<details class="hub-resource-detail"><summary>Содержание, ссылки и таблицы</summary>
+<ul><li>Первый день</li><li>Как запросить доступ</li><li>Рабочие документы</li><li>Разбор недели</li></ul>
+<ul><li><a href="./demo-app.html" target="_blank" rel="noopener noreferrer">Открыть чек-лист адаптации</a></li><li><a href="./demo-app.html#debrief" target="_blank" rel="noopener noreferrer">Подготовиться к встрече</a></li></ul>
+<div class="hub-article-table"><table><caption>Первые рабочие доступы</caption><thead><tr><th scope="col">Ресурс</th><th scope="col">Права</th><th scope="col">К кому обратиться</th></tr></thead><tbody><tr><td>Доска проектов</td><td>Просмотр</td><td>Наставник</td></tr><tr><td>Документы команды</td><td>Чтение и комментарии</td><td>Координатор</td></tr></tbody></table></div></details>
+<a class="hb-action hb-size-lg" href="./demo-source.html" target="_blank" rel="noopener noreferrer">Читать руководство</a>
+</article>
+</div>
+     </div>
+
+     <div class="hub-sec flex flex-col gap-4" id="hub-section-workspace-tabs">
+      <div class="hub-switch-bar" role="tablist">
+       <button type="button" class="hub-switch-tab on" data-hub-tab="documents"><span class="hub-switch-stripe" style="background:#3D5A73"></span><span class="section-title hub-switch-label">Рабочие документы</span></button>
+       <button type="button" class="hub-switch-tab" data-hub-tab="channels"><span class="hub-switch-stripe" style="background:#6B2B3A"></span><span class="section-title hub-switch-label">Чаты и каналы</span></button>
+       <button type="button" class="hub-switch-tab" data-hub-tab="next-week"><span class="hub-switch-stripe" style="background:#5B4670"></span><span class="section-title hub-switch-label">Следующая неделя</span></button>
+      </div>
+      <div class="hub-tab-panel on" data-hub-panel="documents">
+     <div class="hub-sec flex flex-col gap-4" id="hub-section-documents">
+      <article class="contact-card rounded-xl border border-slate-200 bg-[#F7F8FA] p-5 shadow-sm tb-block">
+       <div class="tb-tools">
+        <label class="tb-search"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path stroke-linecap="round" d="m20 20-4-4"/></svg><input type="search" placeholder="Найти в таблице" aria-label="Поиск по таблице"></label>
+        <span class="tb-count">3 из 3</span>
+       </div>
+       <div class="tb-wrap"><table class="tb-table">
+        <thead><tr><th>Документ</th><th>Когда пригодится</th><th>Ответственный</th></tr></thead>
+        <tbody>
+         <tr class="tb-r" data-row data-g="" data-href="./demo-source.html#access"><td><div class="tb-doc"><span class="tb-ic tb-k-link"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg></span><div class="tb-doc-tx"><a class="tb-title hub-link" href="./demo-source.html#access" target="_blank" rel="noopener noreferrer">Шаблон запроса доступа<svg class="tb-out" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></svg></a><span class="tb-src">Ссылка</span></div></div></td><td>В первый день, если папка проекта или доска задач закрыты.</td><td><div class="tb-pills"><span class="tb-pill">Мира Синицына</span></div></td></tr>
+         <tr class="tb-r" data-row data-g="" data-href="./demo-source.html#project-card"><td><div class="tb-doc"><span class="tb-ic tb-k-link"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg></span><div class="tb-doc-tx"><a class="tb-title hub-link" href="./demo-source.html#project-card" target="_blank" rel="noopener noreferrer">Карточка учебного проекта<svg class="tb-out" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></svg></a><span class="tb-src">Ссылка</span></div></div></td><td>Перед разбором первого проекта с наставником.</td><td><div class="tb-pills"><span class="tb-pill">Глеб Осин</span><span class="tb-pill">Роман Лисов</span></div></td></tr>
+         <tr class="tb-r" data-row data-g="" data-href="./demo-app.html#debrief"><td><div class="tb-doc"><span class="tb-ic tb-k-link"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg></span><div class="tb-doc-tx"><a class="tb-title hub-link" href="./demo-app.html#debrief" target="_blank" rel="noopener noreferrer">Вопросы для разбора недели<svg class="tb-out" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></svg></a><span class="tb-src">Ссылка</span></div></div></td><td>Перед встречей в конце недели.</td><td><div class="tb-pills"><span class="tb-pill">Роман Лисов</span></div></td></tr>
+        </tbody>
+       </table></div>
+       <div class="tb-empty" hidden>Ничего не нашлось. Попробуйте другое слово или выберите «Все».</div>
+      </article>
+     </div>
+
+      </div>
+      <div class="hub-tab-panel" data-hub-panel="channels">
+     <div class="hub-sec flex flex-col gap-4" id="hub-section-channels">
+      <article class="contact-card rounded-xl border border-slate-200 bg-[#F7F8FA] p-5 shadow-sm">
+       <div class="grid grid-auto-320 gap-3">
+
+        <div class="chat-tile hub-card-md" tabindex="0" role="link" data-type="chat"
+             data-url="./demo-source.html#coordinator">
+          <div class="flex items-center gap-3">
+            <span class="tile-icon">
+              <svg class="w-5 h-5 text-[#8492AA]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10.5h8M8 14h5M21 12a9 9 0 1 1-3.6-7.2"/></svg>
+            </span>
+            <span class="chat-badge" style="background:#00698C">Чат</span>
+          </div>
+          <div class="tile-name">Вопросы новичков</div>
+          <p class="tile-desc">Доступы, встречи и первые задачи. Посмотрите пример сообщения.</p>
+          <div class="tile-cta mt-auto">Перейти
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+
+        <div class="chat-tile hub-card-md" tabindex="0" role="link" data-type="channel"
+             data-url="./demo-source.html#project-card">
+          <div class="flex items-center gap-3">
+            <span class="tile-icon">
+              <svg class="w-5 h-5 text-[#8492AA]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10.5h8M8 14h5M21 12a9 9 0 1 1-3.6-7.2"/></svg>
+            </span>
+            <span class="chat-badge" style="background:#943D73">Канал</span>
+          </div>
+          <div class="tile-name">Новости проектов</div>
+          <p class="tile-desc">Изменения сроков и решения команды. Посмотрите пример записи.</p>
+          <div class="tile-cta mt-auto">Перейти
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+
+       </div>
+      </article>
+     </div>
+
+      </div>
+      <div class="hub-tab-panel" data-hub-panel="next-week">
+     <div class="hub-sec flex flex-col gap-4" id="hub-section-next-week">
+      <div class="hub-content hub-content-plain">
+       <div class="hub-content-block"><h3 class="hub-content-heading">Первая самостоятельная задача</h3><p class="hub-content-text">Выберите задачу, которую реально завершить за два рабочих дня. Проверьте с наставником, где записать результат.</p></div>
+       <div class="hub-content-block"><h3 class="hub-content-heading">Проверка результата</h3><p class="hub-content-text">Назначьте короткий разбор. Обсудите, что удалось, какие решения ещё нужны и кому передать итог.</p></div>
+      </div>
+     </div>
+
+      </div>
+     </div>
+
+     <div class="hub-sec flex flex-col gap-4" id="hub-section-faq">
+      <div class="flex items-center gap-2.5 mb-1">
+       <span class="w-1 h-5 rounded-full bg-[#7A4A2B]"></span>
+       <h2 class="section-title text-base font-bold text-[#172B4D] tracking-wide">Частые вопросы</h2>
+      </div>
+      <div class="hub-content hub-content-faq">
+       <details class="hub-content-block"><summary>Что делать, пока жду доступ?</summary><p class="hub-content-text">Запишитесь на встречу с наставником и попросите прислать краткое описание проекта.</p></details>
+       <details class="hub-content-block"><summary>Кому сообщить, если наставник недоступен?</summary><p class="hub-content-text">Напишите Нине Ветровой. Она поможет перенести встречу или найти коллегу, который ответит на срочный вопрос.</p></details>
+       <details class="hub-content-block"><summary>Каким должен быть итог первой недели?</summary><p class="hub-content-text">Договоритесь о конкретной задаче, сроке и том, кто поможет проверить результат.</p></details>
+      </div>
+     </div>
+
+    </section>
+   </main>
+  </div>
+
+<script>
+
+  (function(){
+    function normalize(value){
+      return String(value || '').toLocaleLowerCase('ru').replace(/ё/g, 'е')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    }
+
+    document.querySelectorAll('[data-hub-directory]').forEach(function(root){
+      var search = root.querySelector('[data-directory-search-input]');
+      var filter = root.querySelector('[data-directory-group-filter]');
+      var reset = root.querySelector('[data-directory-clear]');
+      var status = root.querySelector('[data-directory-count]');
+      var empty = root.querySelector('[data-directory-empty]');
+      var groups = Array.from(root.querySelectorAll('[data-directory-group]'), function(group){
+        return {
+          element:group,
+          id:group.dataset.directoryGroup,
+          people:Array.from(group.querySelectorAll('[data-directory-search]'), function(person){
+            return { element:person, text:normalize(person.dataset.directorySearch) };
+          })
+        };
+      });
+
+      function update(){
+        var query = normalize(search.value);
+        var words = query ? query.split(' ') : [];
+        var total = 0;
+        groups.forEach(function(group){
+          var inGroup = !filter.value || filter.value === group.id;
+          var count = 0;
+          group.people.forEach(function(person){
+            var visible = inGroup && words.every(function(word){ return person.text.includes(word); });
+            person.element.hidden = !visible;
+            if (visible) count++;
+          });
+          group.element.hidden = !inGroup || Boolean(words.length && !count);
+          total += count;
+        });
+        empty.hidden = total > 0 || (!words.length && groups.length > 0);
+        status.textContent = 'Сотрудников: ' + total;
+        reset.disabled = !search.value && !filter.value;
+      }
+
+      function clear(){
+        search.value = '';
+        filter.value = '';
+        update();
+        search.focus();
+      }
+
+      search.addEventListener('input', update);
+      search.addEventListener('keydown', function(event){
+        if (event.key !== 'Escape' || reset.disabled) return;
+        event.preventDefault();
+        clear();
+      });
+      filter.addEventListener('change', update);
+      reset.addEventListener('click', clear);
+      update();
+    });
+  })();
+</script>
+<script>
+
+/* Горизонтальные вкладки блока: переключают секции, не трогая
+   остальную страницу. Схемы внутри скрытой вкладки рисуются
+   только когда её открыли — до этого её ширина равна нулю. */
+(function(){
+  document.addEventListener('click', function(e){
+    var tab = e.target.closest('.hub-switch-tab');
+    if (!tab) return;
+    var bar = tab.closest('.hub-switch-bar');
+    if (!bar) return;
+    var id = tab.getAttribute('data-hub-tab');
+    Array.prototype.forEach.call(bar.querySelectorAll('.hub-switch-tab'), function(b){
+      b.classList.toggle('on', b === tab);
+    });
+    var node = bar.nextElementSibling;
+    while (node && node.classList && node.classList.contains('hub-tab-panel')) {
+      node.classList.toggle('on', node.getAttribute('data-hub-panel') === id);
+      node = node.nextElementSibling;
+    }
+    if (typeof window.hubChartsSync === 'function') window.hubChartsSync();
+    window.dispatchEvent(new Event('resize'));
+  });
+})();
+</script>
+<script>
+
+   (function(){
+    function openTopNewTab(href){
+      if(!href || href === "#") return;
+      try{
+        const w = (window.top || window).open(href, '_blank', 'noopener,noreferrer');
+        if (!w || w.closed) { (window.top || window).location.assign(href); }
+      } catch(_) {
+        (window.top || window).location.assign(href);
+      }
+    }
+
+    function openTopSameTab(href){
+      if(!href || href === "#") return;
+      try{
+        (window.top || window).location.assign(href);
+      } catch(_) {
+        window.location.assign(href);
+      }
+    }
+
+    /* Подсказка для плитки без ссылки. Показываем внутри самой плитки —
+       внизу страницы её легко не заметить. Одна открыта за раз. */
+    const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">' +
+      '<rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+    let openNote = null, noteTimer = 0;
+
+    function hideNote(){
+      if (openNote) {
+        openNote.classList.remove('on');
+        if (openNote.parentNode) openNote.parentNode.classList.remove('note-on');
+      }
+      openNote = null;
+      clearTimeout(noteTimer);
+    }
+
+    function showNote(tile, text){
+      let el = tile.querySelector('.chat-note');
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'chat-note';
+        el.setAttribute('role', 'status');
+        el.innerHTML = LOCK + '<span></span>';
+        tile.appendChild(el);
+      }
+      el.lastChild.textContent = text;
+      if (openNote && openNote !== el) {
+        openNote.classList.remove('on');
+        if (openNote.parentNode) openNote.parentNode.classList.remove('note-on');
+      }
+      clearTimeout(noteTimer);
+      /* перезапуск анимации, если жмут по одной плитке подряд */
+      el.classList.remove('on');
+      void el.offsetWidth;
+      el.classList.add('on');
+      tile.classList.add('note-on');
+      openNote = el;
+      noteTimer = setTimeout(hideNote, 3600);
+    }
+
+    /* Клик мимо и Escape закрывают подсказку сразу */
+    document.addEventListener('click', function(e){
+      if (openNote && !e.target.closest('.chat-tile')) hideNote();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') hideNote();
+    });
+
+    /* Плитка чата — это div с data-url, а не ссылка: открываем сами
+       и обязательно из верхнего окна, иначе Confluence блокирует вкладку.
+       Ссылки нет — объясняем почему, а не молчим. */
+    Array.prototype.forEach.call(document.querySelectorAll('.chat-tile'), function(tile){
+      const url = (tile.getAttribute('data-url') || '').trim();
+      const note = tile.getAttribute('data-note') || '';
+      function activate(){
+        if (url) openTopNewTab(url);
+        else if (note) showNote(tile, note);
+      }
+      tile.addEventListener('click', activate);
+      tile.addEventListener('keydown', function(ev){
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); activate(); }
+      });
+    });
+
+    /* Сворачиваемые секции. Свёрнутое тело помечаем inert —
+       иначе Tab уходит в невидимые ссылки. */
+    Array.prototype.forEach.call(document.querySelectorAll('.sec-toggle'), function(btn){
+      const sec = btn.closest('.hub-sec');
+      const body = sec && sec.querySelector('.sec-body');
+      if (!sec) return;
+      btn.addEventListener('click', function(){
+        const shut = sec.classList.toggle('is-collapsed');
+        btn.setAttribute('aria-expanded', String(!shut));
+        if (body) { if (shut) body.setAttribute('inert', ''); else body.removeAttribute('inert'); }
+      });
+    });
+
+    /* Таблица: поиск по тексту и фильтр по группам */
+    Array.prototype.forEach.call(document.querySelectorAll('.tb-block'), function(block){
+      const input = block.querySelector('.tb-search input');
+      const chips = block.querySelectorAll('.tb-chip');
+      if (!input && !chips.length) return;
+      const rows = block.querySelectorAll('[data-row]');
+      const grps = block.querySelectorAll('[data-grp]');
+      const count = block.querySelector('.tb-count');
+      const empty = block.querySelector('.tb-empty');
+      let grp = null;
+
+      function apply(){
+        const q = input ? input.value.trim().toLowerCase() : '';
+        const seen = {};
+        let shown = 0;
+        Array.prototype.forEach.call(rows, function(r){
+          const g = r.getAttribute('data-g') || '';
+          const ok = (grp === null || g === grp) && (!q || r.textContent.toLowerCase().indexOf(q) >= 0);
+          r.hidden = !ok;
+          if (ok) { shown++; seen['k' + g] = 1; }
+        });
+        Array.prototype.forEach.call(grps, function(g){
+          g.hidden = !seen['k' + (g.getAttribute('data-grp') || '')];
+        });
+        if (count) count.textContent = shown + ' из ' + rows.length;
+        if (empty) empty.hidden = shown > 0;
+      }
+
+      if (input) input.addEventListener('input', apply);
+      Array.prototype.forEach.call(chips, function(chip){
+        chip.addEventListener('click', function(){
+          grp = chip.hasAttribute('data-chip') ? chip.getAttribute('data-chip') : null;
+          Array.prototype.forEach.call(chips, function(c){ c.classList.toggle('on', c === chip); });
+          apply();
+        });
+      });
+    });
+
+    /* Строка таблицы с ссылкой в названии кликается целиком */
+    document.addEventListener('click', function(e){
+      const row = e.target.closest('[data-row][data-href]');
+      if (!row || e.target.closest('a, button, input')) return;
+      if (window.getSelection && String(window.getSelection())) return;   /* выделяют текст */
+      openTopNewTab(row.getAttribute('data-href'));
+    });
+
+    document.addEventListener('click', function(e){
+      const a = e.target.closest('a.group, a.hub-link');
+      if(!a) return;
+
+      const href = a.getAttribute('href');
+      if(!href || href === "#") return;
+
+      if(e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+      e.preventDefault();
+
+      if(e.altKey){ openTopSameTab(href); } else { openTopNewTab(href); }
+    }, {capture:true});
+   })();
+</script>
+
+<!-- Studio · Hubs: исходная модель страницы, нужна для импорта обратно в конструктор -->
+<script type="application/json" id="hub-model">{"v":1,"docTitle":"Первая неделя в команде","pageTitle":"Первая неделя в команде","lang":"ru","sdk":false,"lib":{"colors":[],"badges":{},"icons":{},"chatBadges":{}},"hero":{"kicker":"Служба городских проектов","titleMain":"Первая неделя","titleAccent":"в команде","accentNewLine":true,"lead":"Маршрут для новых сотрудников. Настройте доступы, познакомьтесь с командой и разберите первый проект с наставником.","sub":"Учебный пример с вымышленными данными.","image":"","logo":"","stats":[{"num":"5","label":"рабочих дней"},{"num":"4","label":"шага в чек-листе"},{"num":"1","label":"встреча с наставником"}],"actions":[{"id":"hero-start","label":"Начать с чек-листа","kind":"section","target":"apps","size":"md","variant":"solid"},{"id":"hero-team","label":"Найти наставника","kind":"section","target":"directory","size":"md","variant":"outline"}]},"sections":[{"id":"start","type":"tiles","title":"С чего начать","accent":"#5B4670","grid":"220","tiles":[{"id":"tile-route","title":"Маршрут адаптации","subtitle":"План на первый день, знакомство с проектом и итоги недели.","href":"./demo-source.html","badge":"article","icon":"doc","preview":"","status":"","size":"lg","actions":[{"id":"route-read","label":"Читать руководство","kind":"link","url":"./demo-source.html","size":"md","variant":"solid","tone":"green"},{"id":"route-overview","label":"Краткий план","kind":"details","text":"В первый день проверьте доступы и назначьте встречу. До пятницы изучите карточку проекта и подготовьте вопрос наставнику.","size":"sm","variant":"text"}],"actionLayout":"menu","actionMenuLabel":"Ещё про адаптацию"},{"id":"tile-access","title":"Запрос доступа","subtitle":"Поля заявки и готовый пример.","href":"./demo-source.html#access","badge":"form","icon":"card","preview":"","status":"","size":"md","actions":[{"id":"access-copy","label":"Скопировать запрос","kind":"copy","text":"Прошу доступ на просмотр к доске «Городские проекты» для знакомства с проектом «Тихий сквер». Согласующий — Роман Лисов.","size":"sm","variant":"soft"},{"id":"access-example","label":"Открыть образец","kind":"same","url":"./demo-source.html#access","size":"sm","variant":"outline"}]},{"id":"tile-checklist","title":"Мой чек-лист","subtitle":"Четыре шага недели.","href":"./demo-app.html","badge":"list","icon":"list","preview":"","status":"","size":"sm","actions":[{"id":"checklist-inline","label":"Отметить шаги","kind":"embed","url":"./demo-app.html","size":"sm","variant":"solid"}]}]},{"id":"apps","type":"apps","title":"Инструменты первой недели","accent":"#2E6B4F","items":[{"id":"app-checklist","title":"Чек-лист адаптации","description":"Отмечайте выполненные шаги и следите за прогрессом прямо на странице.","url":"./demo-app.html","label":"Открыть чек-лист","size":"lg","mode":"embed","height":500},{"id":"app-debrief","title":"Подготовка к встрече","description":"Три вопроса для разговора с наставником в конце недели.","url":"./demo-app.html#debrief","label":"Открыть вопросы","size":"md","mode":"link","height":420}]},{"id":"first-week-steps","type":"content","title":"План недели","style":"steps","accent":"#5B4670","blocks":[{"id":"step-first-day","title":"День 1","text":"Проверьте доступы к папке и доске задач.\nНазначьте встречу с наставником на конец недели."},{"id":"step-project","title":"Дни 2–4","text":"Разберите карточку проекта «Тихий сквер» и запишите один вопрос к следующему решению команды."},{"id":"step-review","title":"День 5","text":"Обсудите результаты с наставником и согласуйте первую самостоятельную задачу."}]},{"id":"access-tip","type":"content","title":"Доступы к проекту","style":"note","accent":"#2E6B4F","blocks":[{"id":"access-principle","title":"Начните с прав на просмотр","text":"Этого достаточно для первой задачи. Если нужны права на правку, добавьте в заявку конкретную задачу и имя согласующего."}]},{"id":"request-tools","type":"buttons","title":"Материалы для запроса доступа","accent":"#3D5A73","layout":"grid","actions":[{"id":"request-read","label":"Посмотреть образец","kind":"link","url":"./demo-source.html#access","size":"md","variant":"solid"},{"id":"request-copy","label":"Скопировать шаблон","kind":"copy","text":"Ресурс —\nПрава —\nЗачем нужны —\nСогласующий —","size":"md","variant":"outline"},{"id":"request-help","label":"Найти специалиста","kind":"section","target":"directory","size":"sm","variant":"text"},{"id":"cta-download","kind":"download","label":"Скачать руководство","url":"./demo-source.html","size":"lg","variant":"outline","tone":"green"},{"id":"cta-mail","kind":"mail","label":"Написать наставнику","url":"mentor@example.com","text":"Вопрос по адаптации","size":"md","variant":"soft","tone":"amber"}]},{"id":"directory","type":"contacts","title":"К кому обратиться","accent":"#3D5A73","directory":true,"groups":[{"id":"group-orientation","title":"Адаптация","description":"Помогут составить план недели и договориться о первой задаче.","handleIcon":"reddy","people":[{"id":"person-nina","name":"Нина Ветрова","role":"Координатор адаптации","handle":"@nina.v","photo":"","workUrl":"./demo-source.html#coordinator","workLabel":"Вопросы об адаптации"},{"id":"person-roman","name":"Роман Лисов","role":"Наставник","handle":"@roman.l","photo":"","workUrl":"./demo-source.html#debrief","workLabel":"План встречи"}]},{"id":"group-operations","title":"Рабочие процессы","description":"Подскажут, как получить доступ и где искать проектные материалы.","handleIcon":"reddy","people":[{"id":"person-mira","name":"Мира Синицына","role":"Специалист по доступам","handle":"@mira.s","photo":"","workUrl":"./demo-source.html#access","workLabel":"Образец заявки"},{"id":"person-gleb","name":"Глеб Осин","role":"Редактор базы знаний","handle":"@gleb.o","photo":"","workUrl":"./demo-source.html#documents","workLabel":"Рабочие документы"}]}]},{"id":"related","type":"articles","title":"Связанные статьи","accent":"#7A4A2B","items":[{"id":"article-route","title":"Маршрут адаптации","description":"Пройдите маршрут первой недели в Службе городских проектов. Получите доступы, разберите проект и проведите встречу с наставником.","url":"./demo-source.html","label":"Читать руководство","size":"lg","snapshot":{"title":"Маршрут адаптации","description":"Пройдите маршрут первой недели в Службе городских проектов. Получите доступы, разберите проект и проведите встречу с наставником.","headings":["Первый день","Как запросить доступ","Рабочие документы","Разбор недели"],"links":[{"title":"Открыть чек-лист адаптации","url":"./demo-app.html"},{"title":"Подготовиться к встрече","url":"./demo-app.html#debrief"}],"tables":[{"caption":"Первые рабочие доступы","headers":["Ресурс","Права","К кому обратиться"],"rows":[["Доска проектов","Просмотр","Наставник"],["Документы команды","Чтение и комментарии","Координатор"]]}]}}]},{"id":"workspace-tabs","type":"tabs","sections":[{"id":"documents","type":"table","title":"Рабочие документы","accent":"#3D5A73","view":"table","search":true,"collapsible":false,"cols":[{"id":"document","name":"Документ","kind":"title"},{"id":"use","name":"Когда пригодится","kind":"text"},{"id":"owner","name":"Ответственный","kind":"tags"}],"rows":[{"id":"row-access","c":{"document":{"t":"Шаблон запроса доступа","h":"./demo-source.html#access"},"use":{"t":"В первый день, если папка проекта или доска задач закрыты."},"owner":{"t":"Мира Синицына"}}},{"id":"row-brief","c":{"document":{"t":"Карточка учебного проекта","h":"./demo-source.html#project-card"},"use":{"t":"Перед разбором первого проекта с наставником."},"owner":{"t":"Глеб Осин + Роман Лисов"}}},{"id":"row-debrief","c":{"document":{"t":"Вопросы для разбора недели","h":"./demo-app.html#debrief"},"use":{"t":"Перед встречей в конце недели."},"owner":{"t":"Роман Лисов"}}}]},{"id":"channels","type":"chats","title":"Чаты и каналы","accent":"#6B2B3A","grid":"320","chats":[{"id":"chat-onboarding","name":"Вопросы новичков","desc":"Доступы, встречи и первые задачи. Посмотрите пример сообщения.","url":"./demo-source.html#coordinator","kind":"chat","icon":"","note":"","size":"md"},{"id":"chat-updates","name":"Новости проектов","desc":"Изменения сроков и решения команды. Посмотрите пример записи.","url":"./demo-source.html#project-card","kind":"channel","icon":"","note":"","size":"md"}]},{"id":"next-week","type":"content","title":"Следующая неделя","style":"plain","accent":"#5B4670","blocks":[{"id":"next-week-scope","title":"Первая самостоятельная задача","text":"Выберите задачу, которую реально завершить за два рабочих дня. Проверьте с наставником, где записать результат."},{"id":"next-week-feedback","title":"Проверка результата","text":"Назначьте короткий разбор. Обсудите, что удалось, какие решения ещё нужны и кому передать итог."}]}]},{"id":"faq","type":"content","title":"Частые вопросы","style":"faq","accent":"#7A4A2B","blocks":[{"id":"faq-waiting","title":"Что делать, пока жду доступ?","text":"Запишитесь на встречу с наставником и попросите прислать краткое описание проекта."},{"id":"faq-mentor","title":"Кому сообщить, если наставник недоступен?","text":"Напишите Нине Ветровой. Она поможет перенести встречу или найти коллегу, который ответит на срочный вопрос."},{"id":"faq-first-task","title":"Каким должен быть итог первой недели?","text":"Договоритесь о конкретной задаче, сроке и том, кто поможет проверить результат."}]}]}</script>
+</body>
+</html>

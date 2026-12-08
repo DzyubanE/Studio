@@ -391,6 +391,10 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14.5v6M14.5 17.5h6"/></svg>
           Секция плиток
         </button>
+        <button class="btn" id="add-buttons">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M8 12h8M13 9l3 3-3 3"/></svg>
+          Панель кнопок
+        </button>
         <button class="btn" id="add-chats">
           <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
           Секция чатов
@@ -411,9 +415,25 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
           <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
           Секция контактов
         </button>
+        <button class="btn" id="add-directory">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M6 16c0-1.5 1.4-2.5 3-2.5s3 1 3 2.5M15 10h3m-3 4h3"/></svg>
+          Личный кабинет
+        </button>
         <button class="btn" id="add-charts">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14.5v6M14.5 17.5h6"/></svg>
           Секция схем
+        </button>
+        <button class="btn" id="add-apps">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-11 3-3 2 3 2m4-4 3 2-3 2"/></svg>
+          Веб-приложения
+        </button>
+        <button class="btn" id="add-articles">
+          <svg viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Z"/><path d="M13 3v7h7M8 14h8m-8 3h6"/></svg>
+          Статьи по ссылкам
+        </button>
+        <button class="btn" id="add-content">
+          <svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          Текст и FAQ
         </button>
         <button class="btn" id="add-tabs" title="Разделы, которые переключаются прямо в заголовке">
           <svg viewBox="0 0 24 24"><path d="M4 6h6M14 6h6"/><rect x="3" y="11" width="18" height="9" rx="2"/></svg>
@@ -631,11 +651,12 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     .items-center { align-items: center; } .items-start { align-items: flex-start; }
     .justify-center { justify-content: center; } .justify-between { justify-content: space-between; }
     .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-    .grid-auto-200 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-    .grid-auto-220 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .grid-auto-240 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .grid-auto-280 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-    .grid-auto-320 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .grid-auto-200 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+    .grid-auto-220 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+    .grid-auto-240 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+    .grid-auto-280 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+    .grid-auto-320 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+    .grid-auto-360 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
     @media (min-width: 768px) { .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 1024px) { .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
@@ -773,6 +794,33 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
 
     .mt-auto { margin-top: auto; }
 
+    .hub-content {
+      display: grid; gap: 12px; min-width: 0; padding: 0; margin: 0;
+      color: var(--hub-text); font: 14px/1.6 'Manrope', sans-serif; overflow-wrap: anywhere;
+    }
+    .hub-content-block { min-width: 0; }
+    .hub-content-heading { margin: 0; font-size: 14px; font-weight: 750; line-height: 1.4; }
+    .hub-content-text { margin: 0; white-space: pre-wrap; }
+    .hub-content-heading + .hub-content-text { margin-top: 4px; }
+    .hub-content-plain > .hub-content-block + .hub-content-block {
+      padding-top: 12px; border-top: 1px solid var(--hub-line);
+    }
+    .hub-content-note .hub-content-block {
+      padding: 14px 16px; border: 1px solid var(--hub-line);
+      border-inline-start: 3px solid var(--hub-accent); border-radius: 8px;
+      background: var(--hub-soft-bg);
+    }
+    .hub-content-steps { list-style: decimal; padding-inline-start: 26px; }
+    .hub-content-steps .hub-content-block { padding-inline-start: 4px; }
+    .hub-content-steps .hub-content-block::marker { color: var(--hub-accent); font-weight: 750; }
+    .hub-content-faq .hub-content-block {
+      border: 1px solid var(--hub-line); border-radius: 8px; background: var(--hub-tile);
+    }
+    .hub-content-faq summary { padding: 12px 14px; cursor: pointer; font-weight: 750; }
+    .hub-content-faq summary:focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 2px; border-radius: 6px; }
+    .hub-content-faq .hub-content-text { padding: 0 14px 14px; color: var(--hub-muted); }
+    .hub-content-empty { margin: 0; color: var(--hub-muted); font-size: 13px; }
+
     /* ── Предпросмотр плитки ─────────────────────────────
        Ссылки на доски и макеты по названию неразличимы, а открывать
        каждую, чтобы понять, та ли это, — дорого. Карточка висит над
@@ -796,6 +844,29 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     /* На тач-экранах наведения нет, а тап по плитке должен открывать
        ссылку, а не показывать картинку. */
     @media (hover: none) { .tile-preview { display: none; } }
+    .hub-resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: .75rem; }
+    .hub-resource-card {
+      min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .75rem;
+      padding: 1rem; border: 1px solid var(--hub-line); border-radius: 12px;
+      background: var(--hub-tile); overflow-wrap: anywhere;
+    }
+    .hub-resource-card.is-embed { grid-column: 1 / -1; }
+    .hub-resource-title { color: var(--hub-text, #172B4D); font-size: 1rem; font-weight: 800; }
+    .hub-resource-desc, .hub-resource-empty { color: var(--hub-muted, #44546F); font-size: .875rem; line-height: 1.55; }
+    .hub-resource-card .hb-action { align-self: flex-start; margin-top: auto; }
+    .hub-resource-frame {
+      display: block; width: 100%; border: 1px solid var(--hub-line); border-radius: 8px;
+      background: var(--hub-soft-bg);
+    }
+    .hub-resource-placeholder {
+      width: 100%; min-height: 5rem; display: grid; place-items: center; padding: .75rem; text-align: center;
+      border: 1px dashed var(--hub-line); border-radius: 8px; color: var(--hub-muted, #44546F); font-size: .875rem;
+    }
+    .hub-resource-detail { width: 100%; color: var(--hub-muted, #44546F); font-size: .8125rem; line-height: 1.5; }
+    .hub-resource-detail summary { cursor: pointer; font-weight: 700; }
+    .hub-resource-detail ul { margin: .35rem 0 0; padding-inline-start: 1.25rem; list-style: disc; }
+    .hub-resource-detail a { color: var(--hub-accent, #0052CC); text-decoration: underline; }
+
     @media (prefers-reduced-motion: reduce) {
       .tile-preview { transition: opacity 160ms linear; transform: none; }
       .tile-preview.on { transform: none; }
@@ -876,6 +947,64 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     }
     .tile-cta svg { transition: transform 200ms cubic-bezier(.4,0,.2,1); }
     .chat-tile:hover .tile-cta svg { transform: translateX(3px); }
+
+    .hb-action {
+      --hb-action-color: var(--hub-accent);
+      --hb-contrast: #fff;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-sizing: border-box; width: fit-content; max-width: 100%; border-radius: 8px;
+      border: 1px solid var(--hb-action-color); color: var(--hb-action-color); background: var(--hub-tile);
+      font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .hb-action:hover { box-shadow: inset 0 0 0 1px currentColor; }
+    .hb-action:focus-visible { outline: 2px solid var(--hb-action-color); outline-offset: 3px; }
+    .hb-size-sm { min-height: 32px; padding: 4px 11px; font-size: 12px; }
+    .hb-size-md { min-height: 40px; padding: 7px 14px; font-size: 13px; }
+    .hb-size-lg { min-height: 48px; padding: 10px 18px; font-size: 15px; }
+    .hb-style-solid { background: var(--hb-action-color); color: var(--hb-contrast) !important; }
+    .hb-style-soft { background: color-mix(in srgb, var(--hb-action-color) 12%, var(--hub-tile)); border-color: transparent; }
+    .hb-style-text { background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: .18em; }
+    .hb-tone-green { --hb-action-color: #087653; }
+    .hb-tone-amber { --hb-action-color: #955300; }
+    .hb-tone-neutral { --hb-action-color: #4b5a71; }
+    body[data-theme="dark"] .hb-action { --hb-contrast: #10141c; }
+    body[data-theme="dark"] .hb-tone-green { --hb-action-color: #65d6a5; }
+    body[data-theme="dark"] .hb-tone-amber { --hb-action-color: #f6c673; }
+    body[data-theme="dark"] .hb-tone-neutral { --hb-action-color: #c0cee1; }
+    .hb-action:disabled, .hb-action[aria-disabled="true"] { cursor: default; opacity: .65; }
+    .hb-actions { display: flex; align-items: start; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .hb-layout-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .hb-layout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+    .hb-layout-grid > .hb-action, .hb-layout-grid > details > summary { width: 100%; }
+    .hb-action-menu { margin-top: 10px; }
+    .hb-action-menu .hb-actions { border-left: 2px solid var(--hub-line); padding-left: 12px; }
+    .hb-disclosure { min-width: 0; max-width: 100%; }
+    .hb-disclosure[open] { flex-basis: 100%; }
+    .hb-layout-grid > .hb-disclosure[open] { grid-column: 1 / -1; }
+    .hb-disclosure > summary { list-style: none; cursor: pointer; }
+    .hb-disclosure > summary::-webkit-details-marker { display: none; }
+    .hb-disclosure > summary::after { content: '▾'; font-size: .82em; }
+    .hb-disclosure[open] > summary::after { content: '▴'; }
+    .hb-action-body { margin-top: 8px; padding: 12px; border: 1px solid var(--hub-line); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .hb-iframe { display: block; width: 100%; margin-top: 8px; border: 1px solid var(--hub-line); border-radius: 8px; background: var(--hub-tile); }
+    .hub-article-table { max-width: 100%; overflow-x: auto; margin-top: 10px; }
+    .hub-article-table table { width: 100%; border-collapse: collapse; font-size: 12px; color: var(--hub-text); }
+    .hub-article-table caption { font-weight: 700; text-align: left; margin-bottom: 5px; }
+    .hub-article-table th, .hub-article-table td { border: 1px solid var(--hub-line); padding: 6px 9px; text-align: left; }
+    .hub-article-table th { background: color-mix(in srgb, var(--hub-accent) 12%, var(--hub-tile)); }
+    .hub-tile-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    a.hub-tile-main { text-decoration: none; }
+    a.hub-tile-main:hover .tile-title { color: var(--hub-accent); }
+    .hub-tile-main:focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 3px; border-radius: 4px; }
+    .hub-sec { scroll-margin-top: 16px; }
+
+    .tile.hub-card-sm, .chat-tile.hub-card-sm { padding: 10px 12px; gap: 5px; }
+    .tile.hub-card-lg, .chat-tile.hub-card-lg { padding: 22px; gap: 12px; }
+    .hub-card-sm .tile-title, .hub-card-sm .tile-name { font-size: 12px; }
+    .hub-card-lg .tile-title, .hub-card-lg .tile-name { font-size: 17px; }
+    .chat-tile.hub-card-sm .tile-icon { width: 32px; height: 32px; min-width: 32px; min-height: 32px; }
+    .chat-tile.hub-card-lg .tile-icon { width: 56px; height: 56px; min-width: 56px; min-height: 56px; }
 
     /* Подсказка у плитки без ссылки. Появляется в самой плитке, а не
        внизу страницы: ответ должен быть там, куда человек смотрел.
@@ -1409,6 +1538,28 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     body[data-theme="dark"] .tb-k-mail,
     body[data-theme="dark"] .tb-k-link  { background: rgba(255,255,255,.07); color: #9fadbc; }
 
+    .hd-root { display:grid; gap:14px; }
+    .hd-controls { display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; }
+    .hd-controls label { display:grid; gap:5px; font-size:12px; font-weight:700; color:var(--hub-muted); }
+    .hd-controls label:first-child { flex:1 1 250px; }
+    .hd-controls label:nth-child(2) { flex:0 1 240px; }
+    .hd-controls input, .hd-controls select, .hd-controls button {
+      width:100%; min-height:40px; padding:8px 11px; border:1px solid var(--hub-line);
+      border-radius:8px; background:var(--hub-tile); color:var(--hub-text); font-size:13px;
+    }
+    .hd-controls button { width:auto; cursor:pointer; }
+    .hd-controls input:focus-visible, .hd-controls select:focus-visible, .hd-controls button:focus-visible {
+      outline:2px solid var(--hub-accent); outline-offset:2px;
+    }
+    .hd-controls button:disabled { opacity:.5; cursor:default; }
+    .hd-count, .hd-empty, .hd-group-empty, .hd-team, .hd-unlinked, .hd-desk { color:var(--hub-muted); font-size:12px; }
+    .hd-people { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:10px; }
+    .hd-person { min-width:0; border:1px solid var(--hub-line); border-radius:10px; background:var(--hub-tile); overflow-wrap:anywhere; }
+    .hd-person .contact-photo { width:38px; height:38px; align-self:flex-start; margin-top:2px; }
+    .hd-person .hb-action { align-self:flex-start; margin-top:5px; }
+    .hd-team { margin-bottom:5px; font-weight:700; }
+    .hd-root [hidden] { display:none !important; }
+
     @media (prefers-reduced-motion: reduce) {
       .sec-body, .sec-chev svg, .sec-sum, .tb-card, .tb-out { transition: none; }
       .tb-card[data-href]:hover { transform: none; }
@@ -1436,11 +1587,16 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     window.matchMedia &&
     window.matchMedia("(prefers-color-scheme: dark)").matches;
 
+  const copyFeedback = new WeakMap();
+
   function flashCopied(button) {
-    const originalHTML = button.innerHTML;
+    let feedback = copyFeedback.get(button);
+    if (feedback) clearTimeout(feedback.timer);
+    else feedback = {html:button.innerHTML};
     button.innerHTML =
       '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
-    setTimeout(() => { button.innerHTML = originalHTML; }, 1500);
+    feedback.timer = setTimeout(() => { button.innerHTML = feedback.html; copyFeedback.delete(button); }, 1500);
+    copyFeedback.set(button, feedback);
   }
 
   function fallbackCopy(text, button) {
@@ -1451,8 +1607,7 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
     document.body.appendChild(textarea);
     textarea.select();
     try {
-      document.execCommand("copy");
-      flashCopied(button);
+      if (document.execCommand("copy")) flashCopied(button);
     } catch (err) {}
     document.body.removeChild(textarea);
   }
@@ -1501,17 +1656,21 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
       link.href = href;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.className =
-        "tile group flex flex-col gap-2 p-4 bg-white rounded-lg border border-[#DFE1E6] hover:border-[#0052CC] hover:shadow-sm transition-all duration-200";
+      const area = tile.querySelector(':scope > .hub-tile-main') || tile;
+      link.className = area.className;
+      if (area === tile) {
+        link.classList.remove('cursor-default', 'opacity-90', 'hover:opacity-100');
+        link.classList.add('hover:border-[#0052CC]', 'hover:shadow-sm');
+      }
 
       /* редактор помечает элементы data-eid — переносим на новый узел */
       const eid = tile.getAttribute("data-eid");
-      if (eid) link.setAttribute("data-eid", eid);
+      if (eid && area === tile) link.setAttribute("data-eid", eid);
       const preview = tile.getAttribute("data-preview");
-      if (preview) link.setAttribute("data-preview", preview);
+      if (preview && area === tile) link.setAttribute("data-preview", preview);
 
-      while (tile.firstChild) link.appendChild(tile.firstChild);
-      tile.replaceWith(link);
+      while (area.firstChild) link.appendChild(area.firstChild);
+      area.replaceWith(link);
 
       const type =
         BADGE_TYPES[tile.getAttribute("data-badge") || "article"] || BADGE_TYPES.article;
@@ -1531,6 +1690,42 @@ select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;c
       if (title) title.classList.add("group-hover:text-[#0052CC]", "transition-colors");
     });
   }
+
+  document.addEventListener('click', function(e){
+    const copy = e.target.closest('[data-hub-copy]');
+    if (copy) { copyToClipboard(copy.getAttribute('data-hub-copy'), copy); return; }
+    const anchor = e.target.closest('[data-hub-jump]');
+    if (!anchor || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const target = document.getElementById(anchor.hash.slice(1));
+    if (!target) return;
+    const panel = target.closest('.hub-tab-panel');
+    if (panel && !panel.classList.contains('on')) {
+      const tab = Array.from(panel.parentElement.querySelectorAll('[data-hub-tab]'))
+        .find(button => button.dataset.hubTab === panel.dataset.hubPanel);
+      if (tab) tab.click();
+    }
+    if (target.classList.contains('is-collapsed')) {
+      const toggle = target.querySelector(':scope > .sec-toggle');
+      if (toggle) toggle.click();
+    }
+  });
+
+  document.addEventListener('toggle', function(e){
+    const disclosure = e.target;
+    if (!disclosure.open || !disclosure.classList.contains('hb-disclosure')) return;
+    const frame = disclosure.querySelector(':scope > iframe[data-hb-src]');
+    if (!frame) return;
+    frame.src = frame.dataset.hbSrc;
+    frame.removeAttribute('data-hb-src');
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('[data-hub-jump]').forEach(function(anchor){
+      if (document.getElementById(anchor.hash.slice(1))) return;
+      anchor.removeAttribute('href');
+      anchor.setAttribute('aria-disabled', 'true');
+    });
+  });
 
   /* Фото контакта: заполненный data-photo заменяет серую заглушку */
   function applyPhotos() {
@@ -4331,6 +4526,69 @@ function chartDocsKit(){
 })();
 </script>
 
+<script type="text/plain" id="tpl-directory">
+  (function(){
+    function normalize(value){
+      return String(value || '').toLocaleLowerCase('ru').replace(/ё/g, 'е')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    }
+
+    document.querySelectorAll('[data-hub-directory]').forEach(function(root){
+      var search = root.querySelector('[data-directory-search-input]');
+      var filter = root.querySelector('[data-directory-group-filter]');
+      var reset = root.querySelector('[data-directory-clear]');
+      var status = root.querySelector('[data-directory-count]');
+      var empty = root.querySelector('[data-directory-empty]');
+      var groups = Array.from(root.querySelectorAll('[data-directory-group]'), function(group){
+        return {
+          element:group,
+          id:group.dataset.directoryGroup,
+          people:Array.from(group.querySelectorAll('[data-directory-search]'), function(person){
+            return { element:person, text:normalize(person.dataset.directorySearch) };
+          })
+        };
+      });
+
+      function update(){
+        var query = normalize(search.value);
+        var words = query ? query.split(' ') : [];
+        var total = 0;
+        groups.forEach(function(group){
+          var inGroup = !filter.value || filter.value === group.id;
+          var count = 0;
+          group.people.forEach(function(person){
+            var visible = inGroup && words.every(function(word){ return person.text.includes(word); });
+            person.element.hidden = !visible;
+            if (visible) count++;
+          });
+          group.element.hidden = !inGroup || Boolean(words.length && !count);
+          total += count;
+        });
+        empty.hidden = total > 0 || (!words.length && groups.length > 0);
+        status.textContent = 'Сотрудников: ' + total;
+        reset.disabled = !search.value && !filter.value;
+      }
+
+      function clear(){
+        search.value = '';
+        filter.value = '';
+        update();
+        search.focus();
+      }
+
+      search.addEventListener('input', update);
+      search.addEventListener('keydown', function(event){
+        if (event.key !== 'Escape' || reset.disabled) return;
+        event.preventDefault();
+        clear();
+      });
+      filter.addEventListener('change', update);
+      reset.addEventListener('click', clear);
+      update();
+    });
+  })();
+</script>
+
 <script type="text/plain" id="tpl-preview">
   /* ── Только для превью в конструкторе. В экспорт не попадает. ── */
   (function(){
@@ -4383,6 +4641,7 @@ function chartDocsKit(){
 
     /* Ни одна ссылка внутри превью не должна никуда уводить */
     document.addEventListener('click', function(e){
+      if (e.target.closest('[data-directory-controls]')) return;
       e.preventDefault();
       e.stopPropagation();
       var t = e.target.closest('[data-eid]');
@@ -4694,10 +4953,20 @@ function uid(p){ uidN++; return (p||'x') + Date.now().toString(36).slice(-4) + u
 
 function newTile(t){
   return { id:uid('t'), title:t||'Новая плитка', subtitle:'', href:'', badge:'article',
-           icon:'doc', preview:'', status:'Статья в работе, следите за обновлениями' };
+           icon:'doc', preview:'', size:'md', actions:[], status:'Статья в работе, следите за обновлениями' };
 }
-function newPerson(){
-  return { id:uid('p'), name:'Имя Фамилия', role:'Должность', handle:'', photo:'' };
+
+function newHubAction(){
+  return { id:uid('a'), label:'Новая кнопка', kind:'link', size:'md', variant:'outline', tone:'',
+           url:'', text:'', target:'', height:360 };
+}
+
+function newButtonsSection(){
+  return { id:uid('s'), type:'buttons', title:'Полезные действия', accent:ACCENTS[0],
+           layout:'inline', actions:[newHubAction()] };
+}
+function newPerson(directory){
+  return { id:uid('p'), name:'Имя Фамилия', role:directory ? '' : 'Должность', handle:'', photo:'' };
 }
 function newGroup(t){
   return { id:uid('g'), title:t||'Новая группа', description:'Короткое описание роли группы.',
@@ -4705,7 +4974,7 @@ function newGroup(t){
 }
 function newChat(n){
   return { id:uid('c'), name:n||'Новый чат', desc:'Коротко: о чём этот чат и кому он нужен.',
-           url:'', kind:'chat', icon:'',
+           url:'', kind:'chat', icon:'', size:'md',
            note:'Чат доступен для ограниченного круга сотрудников' };
 }
 function newChatsSection(){
@@ -4763,8 +5032,36 @@ function newTableSection(){
                   newCol('Кто заполняет','tags'), newCol('Для кого','tags') ],
            rows:[] };
 }
-function newContactsSection(){
-  return { id:uid('s'), type:'contacts', title:'Контакты', accent:'#3D5A73', groups:[newGroup()] };
+var CONTENT_STYLES = [
+  ['plain','Текст'], ['note','Заметка'], ['steps','Шаги'], ['faq','Вопросы и ответы']
+];
+function contentStyle(value){
+  return CONTENT_STYLES.some(function(option){ return option[0] === value; }) ? value : 'plain';
+}
+function newContentBlock(){
+  return { id:uid('b'), title:'', text:'' };
+}
+function newContentSection(){
+  return { id:uid('s'), type:'content', title:'Текст и FAQ', accent:ACCENTS[0],
+           style:'plain', blocks:[newContentBlock()] };
+}
+function newContactsSection(directory){
+  var s = { id:uid('s'), type:'contacts', title:'Контакты', accent:'#3D5A73', groups:[] };
+  if (directory === true) {
+    s.directory = true;
+    s.title = 'Личный кабинет';
+    s.actionSize = 'md';
+    s.groups.push(newDirectoryGroup('Сотрудники'));
+  } else {
+    s.groups.push(newGroup());
+  }
+  return s;
+}
+function newDirectoryGroup(title){
+  var group = newGroup(title);
+  group.description = '';
+  group.people = [];
+  return group;
 }
 /* Схема — снимок nodes/conns на момент добавления: страница остаётся
    самодостаточной, а обновление из Studio Charts делается вручную. */
@@ -4776,6 +5073,29 @@ function newChartsSection(){
   return { id:uid('s'), type:'charts', title:'Организационные схемы',
            accent:ACCENTS[Math.floor(Math.random()*ACCENTS.length)],
            charts:[] };
+}
+function isResourceSection(s){
+  return s.type === 'apps' || s.type === 'articles';
+}
+function newResource(type){
+  var item = { id:uid('res'), title:'', description:'', url:'', label:'', size:'md' };
+  if (type === 'apps') {
+    item.mode = 'link';
+    item.height = 480;
+  } else {
+    item.snapshot = null;
+  }
+  return item;
+}
+function newResourceSection(type){
+  return { id:uid('s'), type:type, title:type === 'apps' ? 'Веб-приложения' : 'Статьи по ссылкам',
+           accent:ACCENTS[0], items:[newResource(type)] };
+}
+function resourceTitle(item, isApp){
+  return String(item.title || (!isApp && item.snapshot && item.snapshot.title) || (isApp ? 'Веб-приложение' : 'Статья'));
+}
+function resourceFrameHeight(value){
+  return Math.max(240, Math.min(1200, Math.round(Number(value) || 480)));
 }
 /* Переключатель: несколько секций, между которыми переключаются
    прямо в заголовке. Своего названия у него нет — вкладки
@@ -4926,12 +5246,108 @@ function wipBadge(){
     iconSvg('cog','w-3 h-3 animate-spin-slow',2) + 'В работе</span>';
 }
 
+var HUB_BUTTON_SIZES = [['sm','Маленький'], ['md','Средний'], ['lg','Большой']];
+var HUB_ACTION_KINDS = [
+  ['link','Открыть в новой вкладке'], ['same','Открыть в этой вкладке'], ['section','Перейти к разделу'],
+  ['copy','Скопировать текст'], ['details','Раскрыть пояснение'], ['embed','Раскрыть веб-приложение'],
+  ['download','Скачать файл'], ['mail','Написать письмо']
+];
+var HUB_ACTION_VARIANTS = [['solid','Заливка'], ['outline','Контур'], ['soft','Мягкий фон'], ['text','Текст']];
+var HUB_ACTION_TONES = [['','Основной'], ['green','Зелёный'], ['amber','Янтарный'], ['neutral','Нейтральный']];
+var HUB_ACTION_LAYOUTS = [['inline','В ряд'], ['stack','Столбик'], ['grid','Сетка'], ['menu','Меню']];
+
+function hubActionOption(value, options, fallback){
+  return options.some(function(option){ return option[0] === value; }) ? value : fallback;
+}
+
+function hubButtonSize(value){
+  return value === 'sm' || value === 'lg' ? value : 'md';
+}
+
+function hubGridSize(value, fallback){
+  var size = String(value);
+  return /^(200|220|240|280|320|360)$/.test(size) ? size : fallback;
+}
+
+function hubHttpUrl(value){
+  var url = String(value || '').trim();
+  if (!url || /[\x00-\x1F\x7F\\]/.test(url)) return '';
+  if (/^(?:\/(?!\/)|\.{1,2}\/)/.test(url)) return url;
+  if (!/^https?:\/\//i.test(url)) return '';
+  try {
+    var parsed = new URL(url);
+    return parsed.username || parsed.password ? '' : parsed.href;
+  } catch (error) { return ''; }
+}
+
+function hubSectionAnchor(id){
+  return 'hub-section-' + String(id || '').replace(/[^\w-]/g, '-');
+}
+
+function hubActionUrl(action){
+  if (action.kind !== 'mail') return hubHttpUrl(action.url);
+  var address = String(action.url || '').trim().replace(/^mailto:/i, '');
+  if (!/^[\w.+-]+@[a-z\d-]+(?:\.[a-z\d-]+)+$/i.test(address)) return '';
+  var subject = String(action.text || '').replace(/[\r\n]/g, ' ').trim();
+  var query = new URLSearchParams({subject:subject}).toString().replace(/\+/g, '%20');
+  return 'mailto:' + address + (subject ? '?' + query : '');
+}
+
+function hubActionHtml(action, editing){
+  var kind = hubActionOption(action.kind, HUB_ACTION_KINDS, 'link');
+  var variation = hubActionOption(action.variant, HUB_ACTION_VARIANTS, 'outline');
+  var tone = hubActionOption(action.tone, HUB_ACTION_TONES, '');
+  var label = esc(action.label || 'Кнопка');
+  var css = 'hb-action hb-size-' + hubButtonSize(action.size) + ' hb-style-' + variation + (tone ? ' hb-tone-' + tone : '');
+  var selection = editing ? ' data-eid="ac:' + att(action.id) + '"' : '';
+  var url = hubActionUrl(action);
+  if (kind === 'details' || (kind === 'embed' && url)) {
+    var body = '<div class="hb-action-body">' + esc(action.text || '') + '</div>';
+    if (kind === 'embed') {
+      var height = Math.max(180, Math.min(1000, Number(action.height) || 360));
+      body = editing
+        ? '<div class="hb-action-body">Встроенное приложение: ' + esc(url) + '</div>'
+        : '<iframe class="hb-iframe" title="' + att(action.label || 'Веб-приложение') + '" height="' + height + '"' +
+          ' sandbox="allow-scripts allow-forms allow-popups" loading="lazy" referrerpolicy="no-referrer" data-hb-src="' + att(url) + '"></iframe>' +
+          '<a href="' + att(url) + '" target="_blank" rel="noopener noreferrer">Открыть в новой вкладке</a>';
+    }
+    return '<details class="hb-disclosure"' + (editing ? ' open' : '') + selection + '><summary class="' + css + '">' + label + '</summary>' + body + '</details>';
+  }
+  if (kind === 'section' && action.target) {
+    return '<a class="' + css + '" data-hub-jump href="#' + hubSectionAnchor(action.target) + '"' + selection + '>' + label + '</a>';
+  }
+  if (/^(link|same|download|mail)$/.test(kind) && url) {
+    return '<a class="' + css + '" href="' + att(url) + '"' +
+      (kind === 'link' ? ' target="_blank" rel="noopener noreferrer"' : '') +
+      (kind === 'download' ? ' download' : '') + selection + '>' + label + '</a>';
+  }
+  var behavior = kind === 'copy' && action.text
+    ? ' data-hub-copy="' + att(action.text) + '" aria-label="' + att(action.label || 'Копировать') + '"'
+    : (editing ? ' aria-disabled="true"' : ' disabled');
+  return '<button type="button" class="' + css + '"' + behavior + selection + '>' + label + '</button>';
+}
+
+function hubActionsHtml(actions, editing, layout, menuLabel){
+  if (!actions || !actions.length) return '';
+  var style = hubActionOption(layout, HUB_ACTION_LAYOUTS, 'inline');
+  var block = '<div class="hb-actions hb-layout-' + (style === 'menu' ? 'stack' : style) + '">' + actions.map(function(action){
+    return hubActionHtml(action, editing);
+  }).join('') + '</div>';
+  if (style === 'menu') {
+    return '<details class="hb-disclosure hb-action-menu"' + (editing ? ' open' : '') + '><summary class="hb-action hb-size-md hb-style-outline">' +
+      esc(menuLabel || 'Ещё действия') + '</summary>' + block + '</details>';
+  }
+  return block;
+}
+
 function tileHtml(t, editing){
   var eid = editing ? ' data-eid="t:' + t.id + '"' : '';
+  var hasActions = Array.isArray(t.actions) && t.actions.length > 0;
   var h = '';
-  h += '        <div class="tile group flex flex-col gap-2 p-4 bg-white rounded-lg border border-[#DFE1E6] cursor-default transition-all duration-200 opacity-90 hover:opacity-100"' +
+  h += '        <div class="tile group flex flex-col gap-2 p-4 bg-white rounded-lg border border-[#DFE1E6] cursor-default transition-all duration-200 opacity-90 hover:opacity-100 hub-card-' + hubButtonSize(t.size) + '"' +
        ' data-href="' + att(t.href) + '" data-badge="' + att(t.badge || 'article') + '"' +
        (t.preview ? ' data-preview="' + att(t.preview) + '"' : '') + eid + '>\n';
+  if (hasActions) h += '          <div class="hub-tile-main">\n';
   h += '          <div class="flex items-center gap-2">\n';
   h += '            ' + iconSvg(t.icon || 'doc', 'w-5 h-5 text-[#0052CC] flex-shrink-0', 1.5) + '\n';
   h += '            ' + wipBadge() + '\n';
@@ -4945,6 +5361,7 @@ function tileHtml(t, editing){
     h += '            <span class="tile-status text-[11px] text-[#6B778C] italic">' + esc(t.status) + '</span>\n';
   }
   h += '          </div>\n';
+  if (hasActions) h += '          </div>\n' + hubActionsHtml(t.actions, editing, t.actionLayout, t.actionMenuLabel);
   h += '        </div>\n';
   return h;
 }
@@ -4953,7 +5370,7 @@ function chatTileHtml(c, editing){
   var eid = editing ? ' data-eid="ct:' + c.id + '"' : '';
   var b = allChatBadges()[c.kind] || allChatBadges().chat;
   var h = '';
-  h += '        <div class="chat-tile" tabindex="0" role="link" data-type="' + att(c.kind || 'chat') + '"\n';
+  h += '        <div class="chat-tile hub-card-' + hubButtonSize(c.size) + '" tabindex="0" role="link" data-type="' + att(c.kind || 'chat') + '"\n';
   h += '             data-url="' + att(c.url) + '"';
   if (!c.url && c.note) h += ' data-note="' + att(c.note) + '"';
   h += eid + '>\n';
@@ -5099,10 +5516,11 @@ function searchHtml(s, editing){
   return h;
 }
 
-function personHtml(p, hi, editing){
-  var eid = editing ? ' data-eid="p:' + p.id + '"' : '';
+function personHtml(p, hi, editing, directory){
+  var eid = editing ? ' data-eid="p:' + att(p.id) + '"' : '';
   var h = '';
-  h += '        <div class="flex items-center gap-3 px-2 py-2"' + eid + '>\n';
+  var search = directory ? ' data-directory-search="' + att(directory.search) + '"' : '';
+  h += '        <div class="flex items-center gap-3 px-2 py-2' + (directory ? ' hd-person' : '') + '"' + search + eid + '>\n';
   h += '          <div class="contact-photo flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center overflow-hidden bg-[#EDEFF2]" data-photo="' + att(p.photo) + '">\n';
   h += '            <svg class="contact-photo-fallback w-5 h-5 text-[#8492AA]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0"/></svg>\n';
   h += '          </div>\n';
@@ -5127,9 +5545,54 @@ function personHtml(p, hi, editing){
     h += '              <button onclick="copyHandle(this)" class="copy-btn ml-1 p-0.5 hover:bg-blue-50 rounded transition-colors" title="' + att(cfg.title) + '"><svg class="w-3.5 h-3.5 text-[#0052CC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2M8 5a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2M8 5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2m0 0h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg></button>\n';
     h += '            </div>\n';
   }
+  if (directory) {
+    if (p.desk) h += '            <span class="hd-desk">' + esc(p.desk) + '</span>\n';
+    var workUrl = hubHttpUrl(p.workUrl);
+    if (workUrl) {
+      var label = String(p.workLabel || '').trim() || 'Открыть рабочую ссылку';
+      h += '            <a class="hb-action hb-size-' + directory.size + '" href="' + att(workUrl) +
+           '" target="_blank" rel="noopener noreferrer" aria-label="' +
+           att(label + ', ' + p.name) + '">' + esc(label) + '</a>\n';
+    } else {
+      h += '            <span class="hd-unlinked">Без рабочей ссылки</span>\n';
+    }
+  }
   h += '          </div>\n';
   h += '        </div>\n';
   return h;
+}
+
+function directoryHtml(s, editing){
+  var size = hubButtonSize(s.actionSize);
+  var h = '<div class="hd-root" data-hub-directory>\n';
+  h += '<div class="hd-controls" data-directory-controls>' +
+       '<label>Поиск сотрудников<input type="search" autocomplete="off" data-directory-search-input ' +
+       'placeholder="Имя, должность, команда или стол"></label>' +
+       '<label>Группа<select data-directory-group-filter><option value="">Все группы</option>';
+  s.groups.forEach(function(group, index){
+    var label = [group.team, group.title].filter(Boolean).join(' · ');
+    h += '<option value="' + index + '">' + esc(label || 'Без названия') + '</option>';
+  });
+  h += '</select></label><button type="button" data-directory-clear disabled>Очистить</button></div>\n';
+  h += '<p class="hd-count" data-directory-count role="status" aria-live="polite"></p>\n';
+  h += '<p class="hd-empty" data-directory-empty hidden>Сотрудники не найдены.</p>\n';
+  s.groups.forEach(function(group, index){
+    var eid = editing ? ' data-eid="g:' + att(group.id) + '"' : '';
+    h += '<article class="contact-card rounded-xl border border-slate-200 bg-[#F7F8FA] p-5 shadow-sm" ' +
+         'data-directory-group="' + index + '"' + eid + '>\n<header class="mb-4">';
+    if (group.team) h += '<p class="hd-team">' + esc(group.team) + '</p>';
+    h += '<h3 class="group-title text-sm font-semibold text-[#253858] mb-2">' + esc(group.title) + '</h3>';
+    if (group.description) h += '<p class="contact-description text-xs leading-relaxed">' + esc(group.description) + '</p>';
+    h += '</header>\n';
+    if (!group.people.length) h += '<p class="hd-group-empty">В этой группе пока нет сотрудников.</p>\n';
+    h += '<div class="hd-people">\n';
+    group.people.forEach(function(person){
+      var search = [person.name, person.role, person.handle, person.desk, group.title, group.team].filter(Boolean).join(' ');
+      h += personHtml(person, group.handleIcon, editing, { size:size, search:search });
+    });
+    h += '</div>\n</article>\n';
+  });
+  return h + '</div>\n';
 }
 
 /* ── Таблица ───────────────────────────────────────── */
@@ -5320,14 +5783,100 @@ function tableHtml(s, editing){
   return h;
 }
 
+function contentHtml(s, editing){
+  var style = contentStyle(s.style);
+  var tag = style === 'steps' ? 'ol' : 'div';
+  var h = '      <' + tag + ' class="hub-content hub-content-' + style + '">\n';
+  var blocks = (s.blocks || []).filter(function(block){ return editing || block.title || block.text; });
+  if (!blocks.length) return editing ? '<p class="hub-content-empty">Добавьте блок в свойствах секции.</p>\n' : '';
+  blocks.forEach(function(block){
+    var id = editing ? ' data-eid="b:' + att(block.id) + '"' : '';
+    var title = esc(block.title);
+    var body = block.text ? '<p class="hub-content-text">' + esc(block.text) + '</p>' : '';
+    if (style === 'faq') {
+      h += '       <details class="hub-content-block"' + id + (editing ? ' open' : '') + '>' +
+           '<summary>' + (title || 'Вопрос') + '</summary>' + body + '</details>\n';
+      return;
+    }
+    var blockTag = style === 'steps' ? 'li' : style === 'note' ? 'aside' : 'div';
+    h += '       <' + blockTag + ' class="hub-content-block"' + id + '>';
+    if (title) h += '<h3 class="hub-content-heading">' + title + '</h3>';
+    if (body) h += body;
+    else if (editing && !title) h += '<p class="hub-content-empty">Добавьте текст в свойствах блока.</p>';
+    h += '</' + blockTag + '>\n';
+  });
+  return h + '      </' + tag + '>\n';
+}
+
 /** «4 записи»: число и слово в нужной форме. */
 function countWord(n, one, few, many){ return n + ' ' + plural(n, one, few, many); }
+
+function resourceSectionHtml(s, editing){
+  var isApp = s.type === 'apps';
+  if (!s.items.length) return '<p class="hub-resource-empty">' + (isApp ? 'Веб-приложений пока нет.' : 'Статей пока нет.') + '</p>';
+  var h = '<div class="hub-resource-grid">\n';
+  s.items.forEach(function(item){
+    var title = resourceTitle(item, isApp);
+    var href = hubHttpUrl(item.url);
+    var embedded = isApp && item.mode === 'embed';
+    var description = item.description || (!isApp && item.snapshot && item.snapshot.description);
+    var eid = editing ? ' data-eid="res:' + att(item.id) + '"' : '';
+    h += '<article class="hub-resource-card' + (embedded ? ' is-embed' : '') + '"' + eid + '>\n';
+    h += '<h3 class="hub-resource-title">' + esc(title) + '</h3>\n';
+    if (description) h += '<p class="hub-resource-desc">' + esc(description) + '</p>\n';
+    if (embedded && href) {
+      h += editing
+        ? '<div class="hub-resource-placeholder">Встроенное приложение загрузится на опубликованной странице</div>\n'
+        : '<iframe class="hub-resource-frame" src="' + att(href) + '" title="' + att(title) +
+          '" sandbox="allow-scripts allow-forms" loading="lazy" referrerpolicy="no-referrer" height="' + resourceFrameHeight(item.height) + '"></iframe>\n';
+    }
+    var snapshot = item.snapshot;
+    if (!isApp && snapshot) {
+      var headings = snapshot.headings || [];
+      var links = (snapshot.links || []).filter(function(link){ return hubHttpUrl(link.url); });
+      var tables = snapshot.tables || [];
+      if (headings.length || links.length || tables.length) {
+        h += '<details class="hub-resource-detail"' + (editing ? ' open' : '') + '><summary>' +
+             (tables.length ? 'Содержание, ссылки и таблицы' : 'Содержание и ссылки') + '</summary>\n';
+        if (headings.length) h += '<ul>' + headings.map(function(heading){ return '<li>' + esc(heading) + '</li>'; }).join('') + '</ul>\n';
+        if (links.length) h += '<ul>' + links.map(function(link){
+          return '<li><a href="' + att(hubHttpUrl(link.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(link.title || link.url) + '</a></li>';
+        }).join('') + '</ul>\n';
+        tables.forEach(function(table){
+          h += '<div class="hub-article-table"><table>';
+          if (table.caption) h += '<caption>' + esc(table.caption) + '</caption>';
+          if (table.headers && table.headers.length) h += '<thead><tr>' + table.headers.map(function(cell){
+            return '<th scope="col">' + esc(cell) + '</th>';
+          }).join('') + '</tr></thead>';
+          h += '<tbody>' + (table.rows || []).map(function(row){
+            return '<tr>' + row.map(function(cell){ return '<td>' + esc(cell) + '</td>'; }).join('') + '</tr>';
+          }).join('') + '</tbody></table></div>';
+        });
+        h += '</details>\n';
+      }
+    }
+    if (href) {
+      var label = item.label || (isApp ? 'Открыть приложение' : 'Открыть статью');
+      h += '<a class="hb-action hb-size-' + hubButtonSize(item.size) + '" href="' + att(href) +
+           '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>\n';
+    } else if (editing) {
+      h += '<p class="hub-resource-empty">Укажите ссылку в свойствах элемента.</p>\n';
+    }
+    h += '</article>\n';
+  });
+  return h + '</div>\n';
+}
 
 /** Что внутри свёрнутой секции — видно в её заголовке. */
 function sectionSummary(s){
   var parts = [];
   if (s.type === 'tiles') parts.push(countWord((s.tiles || []).length, 'плитка', 'плитки', 'плиток'));
+  else if (s.type === 'buttons') parts.push(countWord((s.actions || []).length, 'кнопка', 'кнопки', 'кнопок'));
   else if (s.type === 'chats') parts.push(countWord((s.chats || []).length, 'чат', 'чата', 'чатов'));
+  else if (isResourceSection(s)) {
+    parts.push(s.type === 'apps' ? countWord(s.items.length, 'приложение', 'приложения', 'приложений')
+                                : countWord(s.items.length, 'статья', 'статьи', 'статей'));
+  } else if (s.type === 'content') parts.push(countWord((s.blocks || []).length, 'блок', 'блока', 'блоков'));
   else if (s.type === 'table') {
     parts.push(countWord((s.rows || []).length, 'запись', 'записи', 'записей'));
     var L = tableLayout(s);
@@ -5338,24 +5887,32 @@ function sectionSummary(s){
   } else {
     var n = 0;
     (s.groups || []).forEach(function(g){ n += (g.people || []).length; });
-    parts.push(countWord(n, 'контакт', 'контакта', 'контактов'));
+    parts.push(s.directory ? countWord(n, 'сотрудник', 'сотрудника', 'сотрудников')
+                           : countWord(n, 'контакт', 'контакта', 'контактов'));
   }
   return parts.map(function(p){ return '<span>' + esc(p) + '</span>'; }).join('<i></i>');
 }
 
 function sectionBodyHtml(s, editing, activeTab){
   var h = '';
-  if (s.type === 'tiles') {
+  if (s.type === 'content') {
+    h += contentHtml(s, editing);
+  } else if (s.type === 'tiles') {
     h += '      <article class="contact-card rounded-xl border border-slate-200 bg-[#F7F8FA] p-5 shadow-sm">\n';
-    h += '       <div class="grid grid-auto-' + (s.grid || '220') + ' gap-3">\n\n';
+    h += '       <div class="grid grid-auto-' + hubGridSize(s.grid, '220') + ' gap-3">\n\n';
     (s.tiles || []).forEach(function(t){ h += tileHtml(t, editing) + '\n'; });
     h += '       </div>\n';
     h += '      </article>\n';
+  } else if (s.type === 'buttons') {
+    if (s.description) h += '<p style="white-space:pre-wrap">' + esc(s.description) + '</p>';
+    h += hubActionsHtml(s.actions, editing, s.layout, s.actionMenuLabel);
   } else if (s.type === 'search') {
     h += searchHtml(s, editing);
+  } else if (isResourceSection(s)) {
+    h += resourceSectionHtml(s, editing);
   } else if (s.type === 'chats') {
     h += '      <article class="contact-card rounded-xl border border-slate-200 bg-[#F7F8FA] p-5 shadow-sm">\n';
-    h += '       <div class="grid grid-auto-' + (s.grid || '320') + ' gap-3">\n\n';
+    h += '       <div class="grid grid-auto-' + hubGridSize(s.grid, '320') + ' gap-3">\n\n';
     (s.chats || []).forEach(function(c){ h += chatTileHtml(c, editing) + '\n'; });
     h += '       </div>\n';
     h += '      </article>\n';
@@ -5365,6 +5922,8 @@ function sectionBodyHtml(s, editing, activeTab){
     h += switchSectionHtml(s, editing, activeTab);
   } else if (s.type === 'table') {
     h += tableHtml(s, editing);
+  } else if (s.directory) {
+    h += directoryHtml(s, editing);
   } else {
     (s.groups || []).forEach(function(g){
       var geid = editing ? ' data-eid="g:' + g.id + '"' : '';
@@ -5385,7 +5944,7 @@ function sectionBodyHtml(s, editing, activeTab){
 }
 
 function sectionHtml(s, editing, activeTab, noHeading){
-  var eid = editing ? ' data-eid="s:' + s.id + '"' : '';
+  var eid = ' id="' + hubSectionAnchor(s.id) + '"' + (editing ? ' data-eid="s:' + att(s.id) + '"' : '');
   /* У поиска нет ни заголовка, ни полоски: модуль — это строка,
      и всё, что нарисовано вокруг неё, только мешает её узнать.
      У раздела внутри переключателя заголовок — сама вкладка. */
@@ -5393,7 +5952,6 @@ function sectionHtml(s, editing, activeTab, noHeading){
   var bar = '<span class="w-1 h-5 rounded-full bg-[' + (s.accent || ACCENTS[0]) + ']"></span>';
   var title = '<h2 class="section-title text-base font-bold text-[#172B4D] tracking-wide">' + esc(s.title) + '</h2>';
   var h = '';
-  h += '<!-- СЕКЦИЯ: ' + String(s.title || '').toUpperCase() + ' -->\n';
 
   /* свернуть можно только секцию со своим заголовком — за него и берутся */
   if (!s.collapsible || !heading) {
@@ -5468,6 +6026,7 @@ function heroHtml(m, editing){
     if (hero.sub)  h += '          <p class="hero-sub">' + esc(hero.sub) + '</p>\n';
     h += '        </div>\n';
   }
+  h += hubActionsHtml(hero.actions, editing, hero.actionLayout, hero.actionMenuLabel);
   h += '      </div>\n';
   if (hasImg) {
     var alignMap = { start:'flex-start', center:'center', end:'flex-end' };
@@ -5539,6 +6098,7 @@ function buildHub(m, opts){
   h += '<html lang="' + att(m.lang || 'ru') + '" class="h-full">\n';
   h += ' <head>\n';
   h += '  <meta charset="UTF-8">\n';
+  h += '  <meta name="viewport" content="width=device-width, initial-scale=1">\n';
   h += '  <title>' + esc(m.pageTitle || m.docTitle) + '</title>\n';
   h += '  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">\n';
   h += '  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">\n';
@@ -5576,6 +6136,9 @@ function buildHub(m, opts){
   var hasCharts = all.some(function(s){ return s.type === 'charts' && (s.charts || []).length; });
   if (hasCharts) {
     h += '<script>\n' + tpl('tpl-chart') + '<\/script>\n';
+  }
+  if (all.some(function(s){ return s.type === 'contacts' && s.directory; })) {
+    h += '<script>\n' + tpl('tpl-directory') + '<\/script>\n';
   }
   var hasTabs = all.some(function(s){ return s.type === 'tabs' && (s.sections || []).length; });
   if (hasTabs) {
@@ -5618,12 +6181,23 @@ function sectionSlots(){
 }
 
 /** Разрешает data-eid в объект модели + его контейнер. */
+function resolveHubAction(owner, id, section){
+  var actions = owner.actions || [];
+  var idx = actions.findIndex(function(action){ return action.id === id; });
+  if (idx === -1) return null;
+  return { kind:'hubAction', obj:actions[idx], arr:actions, idx:idx, section:section };
+}
+
 function resolve(eid){
   if (!eid) return null;
   if (eid === 'hero') return { kind:'hero', obj:model.hero };
 
   var kind = eid.slice(0, eid.indexOf(':'));
   var id = eid.slice(eid.indexOf(':') + 1);
+  if (kind === 'ac') {
+    var heroAction = resolveHubAction(model.hero, id, null);
+    if (heroAction) return heroAction;
+  }
 
   var slots = sectionSlots();
   for (var i = 0; i < slots.length; i++) {
@@ -5635,6 +6209,21 @@ function resolve(eid){
     if (kind === 't' && s.type === 'tiles') {
       for (var j = 0; j < s.tiles.length; j++) {
         if (s.tiles[j].id === id) return { kind:'tile', obj:s.tiles[j], arr:s.tiles, idx:j, section:s };
+      }
+    }
+    if (kind === 'ac' && s.type === 'buttons') {
+      var sectionAction = resolveHubAction(s, id, s);
+      if (sectionAction) return sectionAction;
+    }
+    if (kind === 'ac' && s.type === 'tiles') {
+      for (var ai = 0; ai < s.tiles.length; ai++) {
+        var tileAction = resolveHubAction(s.tiles[ai], id, s);
+        if (tileAction) return tileAction;
+      }
+    }
+    if (kind === 'b' && s.type === 'content') {
+      for (var bi = 0; bi < s.blocks.length; bi++) {
+        if (s.blocks[bi].id === id) return { kind:'contentBlock', obj:s.blocks[bi], arr:s.blocks, idx:bi, section:s };
       }
     }
     if (kind === 'r' && s.type === 'table') {
@@ -5650,6 +6239,11 @@ function resolve(eid){
     if (kind === 'ch' && s.type === 'charts') {
       for (var ci = 0; ci < s.charts.length; ci++) {
         if (s.charts[ci].id === id) return { kind:'chartItem', obj:s.charts[ci], arr:s.charts, idx:ci, section:s };
+      }
+    }
+    if (kind === 'res' && isResourceSection(s)) {
+      for (var a = 0; a < s.items.length; a++) {
+        if (s.items[a].id === id) return { kind:'resource', obj:s.items[a], arr:s.items, idx:a, section:s };
       }
     }
     if (s.type === 'contacts') {
@@ -5742,15 +6336,15 @@ function post(msg){
 
 window.addEventListener('message', function(e){
   var d = e.data;
-  if (!d || d.src !== 'hb') return;
+  if (e.source !== frame.contentWindow || !d || d.src !== 'hb') return;
   if (d.t === 'ready') {
     frameReady = true;
     post({ t:'scroll', y:scrollY });
     post({ t:'sel', id:selId });
   }
-  if (d.t === 'scroll') scrollY = d.y;
-  if (d.t === 'sel') {
-    selId = d.id || selId;
+  if (d.t === 'scroll' && Number.isFinite(d.y)) scrollY = d.y;
+  if (d.t === 'sel' && typeof d.id === 'string' && resolve(d.id)) {
+    selId = d.id;
     renderOutline();
     renderInspector();
   }
@@ -5810,13 +6404,22 @@ function rowLabel(s, r){
 }
 
 function sectionSub(s){
+  if (isResourceSection(s)) return s.items.length + (s.type === 'apps' ? ' прил.' : ' ст.');
   return s.type === 'tiles'  ? (s.tiles.length + ' пл.')
+       : s.type === 'buttons' ? (s.actions.length + ' кн.')
        : s.type === 'chats'  ? (s.chats.length + ' чат.')
        : s.type === 'search' ? (s.groups.length + ' разд.')
        : s.type === 'charts' ? (s.charts.length + ' сх.')
        : s.type === 'tabs'   ? (s.sections.length + ' разд.')
        : s.type === 'table'  ? (s.rows.length + ' стр.')
+       : s.type === 'content' ? (s.blocks.length + ' бл.')
        : (s.groups.length + ' гр.');
+}
+
+function hubActionRows(owner, depth){
+  return (owner.actions || []).map(function(action){
+    return rowHtml('ac:' + action.id, action.label || 'Кнопка', { child:true, depth:depth });
+  }).join('');
 }
 
 /** Содержимое секции в дереве. depth сдвигает строки внутри вкладок. */
@@ -5825,7 +6428,10 @@ function sectionRows(s, depth){
   if (s.type === 'tiles') {
     s.tiles.forEach(function(t){
       h += rowHtml('t:' + t.id, t.title, { child:true, depth:depth, sub: t.href ? '' : '⏳' });
+      h += hubActionRows(t, (depth || 0) + 1);
     });
+  } else if (s.type === 'buttons') {
+    h += hubActionRows(s, depth);
   } else if (s.type === 'chats') {
     s.chats.forEach(function(c){
       h += rowHtml('ct:' + c.id, c.name, { child:true, depth:depth, sub: c.url ? '' : '⏳' });
@@ -5834,8 +6440,17 @@ function sectionRows(s, depth){
     s.charts.forEach(function(c){
       h += rowHtml('ch:' + c.id, c.title, { child:true, depth:depth, sub: c.sourceId ? '' : '⏳' });
     });
+  } else if (isResourceSection(s)) {
+    s.items.forEach(function(item){
+      h += rowHtml('res:' + item.id, resourceTitle(item, s.type === 'apps'), { child:true, depth:depth });
+    });
   } else if (s.type === 'table') {
     s.rows.forEach(function(rw){ h += rowHtml('r:' + rw.id, rowLabel(s, rw), { child:true, depth:depth }); });
+  } else if (s.type === 'content') {
+    s.blocks.forEach(function(block){
+      var label = block.title || block.text.split('\n')[0] || 'Текстовый блок';
+      h += rowHtml('b:' + block.id, label, { child:true, depth:depth });
+    });
   } else if (s.type === 'search') {
     /* Разделы поисковика правятся в своём окне, а не по одному
        в дереве: у них нет ни порядка на странице, ни выделения. */
@@ -5861,6 +6476,9 @@ function sectionRows(s, depth){
   } else {
     s.groups.forEach(function(g){
       h += rowHtml('g:' + g.id, g.title, { child:true, depth:depth, sub: g.people.length + '' });
+      if (s.directory) {
+        g.people.forEach(function(p){ h += rowHtml('p:' + p.id, p.name, { child:true, depth:depth + 1 }); });
+      }
     });
   }
   return h;
@@ -5868,7 +6486,7 @@ function sectionRows(s, depth){
 
 function renderOutline(){
   var h = '';
-  h += '<div class="ol-group">' + rowHtml('hero', 'Шапка (hero)', { acts:false, dot:'#0052CC' }) + '</div>';
+  h += '<div class="ol-group">' + rowHtml('hero', 'Шапка (hero)', { acts:false, dot:'#0052CC' }) + hubActionRows(model.hero, 0) + '</div>';
 
   model.sections.forEach(function(s){
     h += '<div class="ol-group">';
@@ -5922,21 +6540,36 @@ function doAct(eid, act){
 
 /** Выдаёт новые id всему поддереву — иначе дубль ломает выбор. */
 function reid(o){
-  if (!o || typeof o !== 'object') return;
-  if (o.id) o.id = uid(o.id[0]);
-  /* ячейки строк привязаны к id колонок — переносим вместе с ними */
-  if (Array.isArray(o.cols)) {
-    var map = {};
-    o.cols.forEach(function(c){ var n = uid('k'); map[c.id] = n; c.id = n; });
-    (o.rows || []).forEach(function(r){
-      var c = {};
-      Object.keys(r.c || {}).forEach(function(k){ c[map[k] || k] = r.c[k]; });
-      r.c = c;
+  reidAll([o]);
+}
+
+function reidAll(objects){
+  var ids = new Map();
+  var sectionLinks = [];
+  function visit(o){
+    if (!o || typeof o !== 'object') return;
+    if (o.id) {
+      var oldId = o.id;
+      o.id = uid(oldId[0]);
+      ids.set(oldId, o.id);
+    }
+    if (o.kind === 'section' && o.target) sectionLinks.push(o);
+    /* Ячейки строк привязаны к id колонок. */
+    if (Array.isArray(o.cols)) {
+      var map = new Map();
+      o.cols.forEach(function(c){ var n = uid('k'); map.set(c.id, n); c.id = n; });
+      (o.rows || []).forEach(function(r){
+        var c = {};
+        Object.keys(r.c || {}).forEach(function(k){ c[map.get(k) || k] = r.c[k]; });
+        r.c = c;
+      });
+    }
+    ['tiles','chats','charts','groups','subs','people','stats','tabs','sections','rows','actions','items','blocks'].forEach(function(k){
+      if (Array.isArray(o[k])) o[k].forEach(visit);
     });
   }
-  ['tiles','chats','charts','groups','subs','people','stats','tabs','sections','rows'].forEach(function(k){
-    if (Array.isArray(o[k])) o[k].forEach(reid);
-  });
+  objects.forEach(visit);
+  sectionLinks.forEach(function(action){ if (ids.has(action.target)) action.target = ids.get(action.target); });
 }
 
 
@@ -5998,6 +6631,21 @@ function fSeg(k, cur, opts){
   }).join('') + '</div>';
 }
 
+function hubActionsInspector(owner, layoutKey){
+  var actions = owner.actions || [];
+  var fields = '';
+  if (actions.length) {
+    fields += fLabel('Расположение кнопок') + fSeg(layoutKey, hubActionOption(owner[layoutKey], HUB_ACTION_LAYOUTS, 'inline'), HUB_ACTION_LAYOUTS);
+    if (owner[layoutKey] === 'menu') {
+      fields += fLabel('Подпись меню') + fText('actionMenuLabel', owner.actionMenuLabel, 'Ещё действия');
+    }
+    fields += '<div class="tab-add-grid">' + actions.map(function(action){
+      return '<button type="button" class="btn" data-edit-action="' + att(action.id) + '">' + esc(action.label || 'Кнопка') + '</button>';
+    }).join('') + '</div>';
+  }
+  return fields + '<button type="button" class="btn" data-add="hub-action" style="width:100%;justify-content:center;margin-top:10px">+ Кнопка</button>';
+}
+
 function fAccents(cur){
   var list = allAccents();
   if (cur && list.indexOf(cur) < 0) list = list.concat([cur]);
@@ -6016,14 +6664,51 @@ function fIcons(cur){
   '<button class="ic-btn" data-open-lib="icons" title="Добавить свою иконку" style="font-size:15px;color:var(--t2)">+</button></div>';
 }
 
+var articleRequests = new WeakMap();
+
+function resourceInspectorHtml(r){
+  var item = r.obj;
+  var isApp = r.section.type === 'apps';
+  var h = fLabel('Название') + fText('title', item.title, isApp ? 'Название приложения' : 'Заголовок статьи');
+  h += fLabel('Описание', isApp ? 'необязательно' : 'можно заменить аннотацию источника') + fArea('description', item.description, 'Короткое описание');
+  h += fLabel('Ссылка') + fText('url', item.url, 'https://…');
+  h += fLabel('Подпись кнопки') + fText('label', item.label, isApp ? 'Открыть приложение' : 'Открыть статью');
+  h += fLabel('Размер кнопки') + fSel('size', hubButtonSize(item.size), [['sm','Маленькая'], ['md','Средняя'], ['lg','Большая']]);
+  if (isApp) {
+    h += fLabel('Открытие приложения') + fSeg('mode', item.mode, [['link','По ссылке'], ['embed','Встроить']]);
+    if (item.mode === 'embed') {
+      h += fLabel('Высота встраивания, px') + '<input type="number" min="240" max="1200" data-k="height" value="' + resourceFrameHeight(item.height) + '">';
+      h += '<div class="hintbox">Хаб также покажет кнопку открытия в новой вкладке. Она работает, если сайт запрещает встраивание.</div>';
+    }
+    return h;
+  }
+
+  var pending = articleRequests.has(item);
+  h += '<button class="btn primary" type="button" data-article-action="fetch" style="width:100%;justify-content:center;margin-top:12px"' +
+       (pending ? ' disabled' : '') + '>' + (pending ? 'Загружаю…' : 'Разобрать ссылку') + '</button>';
+  if (item.snapshot) {
+    h += '<div class="insp-sum"><div><b>' + esc(item.snapshot.title || 'Снимок статьи сохранён') + '</b></div>' +
+         '<div>Подзаголовков: ' + item.snapshot.headings.length + ' · ссылок: ' + item.snapshot.links.length +
+         (item.snapshot.tables ? ' · таблиц: ' + item.snapshot.tables.length : '') + '</div></div>';
+  }
+  h += fLabel('HTML или текст статьи', 'если браузер не может загрузить ссылку');
+  h += '<textarea data-article-paste rows="4" placeholder="Вставьте текст или HTML"></textarea>';
+  h += '<button class="btn" type="button" data-article-action="paste" style="width:100%;justify-content:center;margin-top:6px">Разобрать вставленный текст</button>';
+  return h;
+}
+
 function renderInspector(){
   var r = sel();
   var box = $('inspector');
   if (!r) { box.innerHTML = '<div class="insp-empty">Ничего не выбрано.</div>'; return; }
 
   var o = r.obj, h = '';
-  var titles = { hero:'Шапка страницы', section:'Секция', tile:'Плитка', chat:'Чат', chartItem:'Схема', group:'Группа контактов', person:'Контакт', row:'Строка таблицы' };
-  h += '<div class="insp-head"><span class="kind">' + titles[r.kind] + '</span>';
+  var titles = { hero:'Шапка страницы', section:'Секция', tile:'Плитка', chat:'Чат', chartItem:'Схема', group:'Группа контактов', person:'Контакт', row:'Строка таблицы', hubAction:'Кнопка', contentBlock:'Текстовый блок' };
+  var isDirectory = r.section && r.section.directory;
+  var title = isDirectory && r.kind === 'person' ? 'Сотрудник'
+            : isDirectory && r.kind === 'group' ? 'Группа сотрудников'
+            : r.kind === 'section' && o.directory ? 'Личный кабинет' : titles[r.kind];
+  h += '<div class="insp-head"><span class="kind">' + title + '</span>';
   if (r.arr) {
     h += '<button class="mini" data-act="up" title="Выше">' + SVG_UP + '</button>' +
          '<button class="mini" data-act="down" title="Ниже">' + SVG_DOWN + '</button>' +
@@ -6063,6 +6748,7 @@ function renderInspector(){
         '</div>';
     });
     h += '<button class="btn" data-add="stat" style="width:100%;justify-content:center;margin-top:4px">+ Счётчик</button>';
+    h += hubActionsInspector(o, 'actionLayout');
 
     h += '<div class="hintbox">Дизайн-система: заголовок по левому краю, картинка — только если она осмысленная. Лого рядом с текстом рендерится высотой ~1em, отдельным блоком его не ставим.</div>';
 
@@ -6076,10 +6762,15 @@ function renderInspector(){
       }
       h += '<div class="tab-add-grid">' +
         '<button class="btn" data-add-sec="tiles">+ Плитки</button>' +
+        '<button class="btn" data-add-sec="buttons">+ Панель кнопок</button>' +
         '<button class="btn" data-add-sec="chats">+ Чаты</button>' +
         '<button class="btn" data-add-sec="charts">+ Схемы</button>' +
+        '<button class="btn" data-add-sec="content">+ Текст и FAQ</button>' +
         '<button class="btn" data-add-sec="table">+ Таблица</button>' +
         '<button class="btn" data-add-sec="contacts">+ Контакты</button>' +
+        '<button class="btn" data-add-sec="directory">+ Личный кабинет</button>' +
+        '<button class="btn" data-add-sec="apps">+ Веб-приложения</button>' +
+        '<button class="btn" data-add-sec="articles">+ Статьи по ссылкам</button>' +
         '</div>';
       box.innerHTML = h;
       paintThumbs();
@@ -6099,7 +6790,10 @@ function renderInspector(){
         h += '<div class="hintbox" style="margin-top:6px">На странице блок открывается свёрнутым, в заголовке видно, что внутри. В превью он развёрнут, чтобы его можно было править.</div>';
       }
     }
-    if (o.type === 'search') {
+    if (o.type === 'buttons') {
+      h += fLabel('Описание панели') + fArea('description', o.description, 'Необязательно');
+      h += hubActionsInspector(o, 'layout');
+    } else if (o.type === 'search') {
       var pageN = (o.groups || []).reduce(function(a, g){ return a + searchGroupPages(g).length; }, 0);
       var subN = (o.groups || []).reduce(function(a, g){ return a + (g.subs || []).length; }, 0);
       h += fLabel('Вид', 'что видно по клику в строку');
@@ -6118,6 +6812,12 @@ function renderInspector(){
       h += '<button class="btn" data-copy-search="' + att(o.id) + '" style="width:100%;justify-content:center;margin-top:6px" title="Разделы, ссылки, синонимы и настройки — чтобы вставить в другой хаб">' +
            SVG_DUP + ' Скопировать поисковик</button>';
       h += '<div class="hintbox">На странице модуль — это одна строка: ни заголовка секции, ни полоски, ни подписи вокруг неё не рисуется. Разделы, ссылки, синонимы и настройки правятся в окне на весь экран.</div>';
+    } else if (isResourceSection(o)) {
+      h += '<button class="btn" data-add="resource" style="width:100%;justify-content:center;margin-top:14px">' +
+           (o.type === 'apps' ? '+ Веб-приложение' : '+ Статья') + '</button>';
+    } else if (o.type === 'content') {
+      h += fLabel('Формат секции') + fSel('style', contentStyle(o.style), CONTENT_STYLES);
+      h += '<button class="btn" data-add="content-block" style="width:100%;justify-content:center;margin-top:14px">+ Блок</button>';
     } else if (o.type === 'table') {
       h += fLabel('Вид') + fSeg('view', o.view || 'cards', [['cards','Карточки'], ['table','Таблица']]);
       h += '<div style="margin-top:6px">' + fChk('search', o.search, 'Поиск и фильтр по группам') + '</div>';
@@ -6170,6 +6870,11 @@ function renderInspector(){
     } else if (o.type === 'tabs') {
       h += '<button class="btn" data-add="tab" style="width:100%;justify-content:center;margin-top:14px">+ Вкладка</button>';
       h += '<div class="hintbox">Вкладки переключают секции горизонтально: на странице видна одна за раз. Секции внутрь вкладки добавляются в её свойствах — выберите вкладку в дереве слева.</div>';
+    } else if (o.directory) {
+      h += fLabel('Размер рабочих кнопок') + fSeg('actionSize', hubButtonSize(o.actionSize),
+        [['sm','Малый'], ['md','Средний'], ['lg','Большой']]);
+      h += '<button class="btn" data-add="group" style="width:100%;justify-content:center;margin-top:14px">+ Группа сотрудников</button>';
+      h += '<div class="hintbox">Выберите группу в структуре, чтобы добавить сотрудника и его рабочую ссылку.</div>';
     } else {
       h += '<button class="btn" data-add="group" style="width:100%;justify-content:center;margin-top:14px">+ Группа контактов</button>';
       h += '<div class="hintbox">Каждая группа (руководители, специалисты, дежурные, Telegram) — отдельная карточка со своим заголовком и описанием.</div>';
@@ -6179,6 +6884,7 @@ function renderInspector(){
     h += fLabel('Название') + fText('title', o.title, 'Название плитки');
     h += fLabel('Подпись', 'расшифровка, необязательно') + fText('subtitle', o.subtitle, 'расшифровка');
     h += fLabel('Ссылка') + fText('href', o.href, 'https://example.com/article');
+    h += fLabel('Размер плитки') + fSeg('size', hubButtonSize(o.size), HUB_BUTTON_SIZES);
     var badges = allBadges();
     h += fLabel('Тип контента') + fSel('badge', o.badge, Object.keys(badges).map(function(k){
       return [k, badges[k].label + (badges[k].std ? '' : ' ·')];
@@ -6198,12 +6904,37 @@ function renderInspector(){
     if (!o.href) {
       h += '<div class="hintbox">Ссылка пуста — плитка останется серой заглушкой с бейджем «В работе». Как только вставите URL, она станет кликабельной и получит бейдж «' + esc(b.label) + '».</div>';
     }
+    h += fLabel('Дополнительные действия') + hubActionsInspector(o, 'actionLayout');
+
+  } else if (r.kind === 'hubAction') {
+    var actionKind = hubActionOption(o.kind, HUB_ACTION_KINDS, 'link');
+    h += fLabel('Текст кнопки') + fText('label', o.label, 'Открыть');
+    h += fLabel('Действие') + fSel('kind', actionKind, HUB_ACTION_KINDS);
+    if (actionKind === 'section') {
+      var targets = sectionSlots().filter(function(slot){ return slot.s.type !== 'tabs'; })
+        .map(function(slot){ return [slot.s.id, slot.s.title || 'Без названия']; });
+      h += fLabel('Раздел') + fSel('target', o.target, [['','Выберите раздел']].concat(targets));
+    } else if (actionKind === 'copy' || actionKind === 'details') {
+      h += fLabel(actionKind === 'copy' ? 'Что копировать' : 'Текст пояснения') + fArea('text', o.text, 'Введите текст');
+    } else if (actionKind === 'mail') {
+      h += fLabel('Адрес почты') + fText('url', o.url, 'team@example.com');
+      h += fLabel('Тема письма') + fText('text', o.text, 'Необязательно');
+    } else {
+      h += fLabel('Адрес') + fText('url', o.url, 'https://example.com или ./page.html');
+      if (actionKind === 'embed') {
+        h += fLabel('Высота окна, px') + fText('height', o.height, '360');
+      }
+    }
+    h += fLabel('Размер кнопки') + fSeg('size', hubButtonSize(o.size), HUB_BUTTON_SIZES);
+    h += fLabel('Оформление') + fSel('variant', hubActionOption(o.variant, HUB_ACTION_VARIANTS, 'outline'), HUB_ACTION_VARIANTS);
+    h += fLabel('Цвет') + fSel('tone', hubActionOption(o.tone, HUB_ACTION_TONES, ''), HUB_ACTION_TONES);
 
   } else if (r.kind === 'chat') {
     var cb = allChatBadges();
     h += fLabel('Название') + fText('name', o.name, 'T&A Hub');
     h += fLabel('Описание') + fArea('desc', o.desc, 'Коротко: о чём этот чат и кому он нужен.');
     h += fLabel('Ссылка-приглашение') + fText('url', o.url, 'https://example.com/invite/...');
+    h += fLabel('Размер плитки') + fSeg('size', hubButtonSize(o.size), HUB_BUTTON_SIZES);
     h += fLabel('Тип') + fSel('kind', o.kind, Object.keys(cb).map(function(k){
       return [k, cb[k].label + (cb[k].std ? '' : ' ·')];
     }));
@@ -6217,6 +6948,8 @@ function renderInspector(){
       h += '<div class="hintbox">Ссылка пуста — по клику на «Перейти» покажется это уведомление. Пустой текст оставит плитку молчаливой.</div>';
     }
 
+  } else if (r.kind === 'resource') {
+    h += resourceInspectorHtml(r);
   } else if (r.kind === 'chartItem') {
     h += fLabel('Название', 'видно как подпись над схемой') + fText('title', o.title, 'Схема');
     var nCount = Object.keys(o.nodes || {}).length;
@@ -6234,11 +6967,13 @@ function renderInspector(){
 
   } else if (r.kind === 'group') {
     h += fLabel('Заголовок группы') + fText('title', o.title, 'Название группы');
+    if (isDirectory) h += fLabel('Команда или направление', 'необязательно') + fText('team', o.team, 'Команда поддержки');
     h += fLabel('Описание') + fArea('description', o.description, 'Короткое описание роли группы.');
     h += fLabel('Иконка перед ID') + fSel('handleIcon', o.handleIcon, Object.keys(HANDLE_ICONS).map(function(k){
       return [k, HANDLE_ICONS[k].label];
     }));
-    h += '<button class="btn" data-add="person" style="width:100%;justify-content:center;margin-top:14px">+ Контакт</button>';
+    h += '<button class="btn" data-add="person" style="width:100%;justify-content:center;margin-top:14px">' +
+         (isDirectory ? '+ Сотрудник' : '+ Контакт') + '</button>';
 
   } else if (r.kind === 'row') {
     var sec = r.section;
@@ -6267,10 +7002,19 @@ function renderInspector(){
     h += '<button class="btn" data-add="row-after" style="width:100%;justify-content:center;margin-top:14px">+ Строка ниже</button>';
     h += '<div class="hintbox">Колонки и их типы настраиваются в самой секции. Метки разделяйте знаком «+».</div>';
 
+  } else if (r.kind === 'contentBlock') {
+    var faq = r.section.style === 'faq';
+    h += fLabel(faq ? 'Вопрос' : 'Заголовок', faq ? '' : 'необязательно') + fText('title', o.title);
+    h += fLabel(faq ? 'Ответ' : 'Текст') + fArea('text', o.text);
   } else if (r.kind === 'person') {
     h += fLabel('Имя') + fText('name', o.name, 'Имя Фамилия');
     h += fLabel('Должность') + fText('role', o.role, 'Специалист отдела');
     h += fLabel('ID / логин', 'с кнопкой копирования') + fText('handle', o.handle, 'ivan_petrov');
+    if (isDirectory) {
+      h += fLabel('Стол', 'необязательно') + fText('desk', o.desk, 'Стол 14');
+      h += fLabel('Рабочая ссылка') + fText('workUrl', o.workUrl, 'https://example.com/sheet');
+      h += fLabel('Подпись рабочей кнопки', 'необязательно') + fText('workLabel', o.workLabel, 'Открыть рабочую ссылку');
+    }
     h += fLabel('Фото', 'ссылка или файл') + fImage('photo', o.photo, 'https://...', 240);
     h += '<div class="hintbox">Без фото рисуется нейтральная серая заглушка-силуэт — цветной кружок с инициалами дизайн-система запрещает.</div>';
   }
@@ -6299,6 +7043,14 @@ insp.addEventListener('input', function(e){
     return;
   }
   if (t.dataset.k) {
+    if (t.dataset.k === 'url' && r.kind === 'resource') {
+      var articleRequest = articleRequests.get(r.obj);
+      if (articleRequest) {
+        articleRequests.delete(r.obj);
+        articleRequest.abort();
+        setArticleFetchButton(false);
+      }
+    }
     r.obj[t.dataset.k] = t.value;
     commit(false);
     return;
@@ -6465,6 +7217,9 @@ insp.addEventListener('click', function(e){
   var refreshChart = e.target.closest('[data-refresh-chart]');
   if (refreshChart) { refreshChartItem(refreshChart.dataset.refreshChart); return; }
 
+  var articleAction = e.target.closest('[data-article-action]');
+  if (articleAction) { editArticleSnapshot(articleAction.dataset.articleAction); return; }
+
   var openLib = e.target.closest('[data-open-lib]');
   if (openLib) {
     libTab = openLib.dataset.openLib;
@@ -6478,6 +7233,13 @@ insp.addEventListener('click', function(e){
 
   var r = sel();
   if (!r) return;
+
+  var editAction = e.target.closest('[data-edit-action]');
+  if (editAction && resolve('ac:' + editAction.dataset.editAction)) {
+    selId = 'ac:' + editAction.dataset.editAction;
+    renderAll();
+    return;
+  }
 
   var swatch = e.target.closest('[data-accent]');
   if (swatch) { r.obj.accent = swatch.dataset.accent; commit(true); return; }
@@ -6510,10 +7272,13 @@ insp.addEventListener('click', function(e){
     if (r.kind !== 'section' || r.obj.type !== 'tabs') return;
     var kindSec = addSec.dataset.addSec;
     var ns = kindSec === 'tiles' ? newTilesSection()
+           : kindSec === 'buttons' ? newButtonsSection()
            : kindSec === 'chats' ? newChatsSection()
            : kindSec === 'charts' ? newChartsSection()
+           : kindSec === 'content' ? newContentSection()
            : kindSec === 'table' ? newTableSection()
-           : newContactsSection();
+           : kindSec === 'apps' || kindSec === 'articles' ? newResourceSection(kindSec)
+           : newContactsSection(kindSec === 'directory');
     ns.accent = ACCENTS[(r.obj.sections || []).length % ACCENTS.length];
     r.obj.sections.push(ns);
     selId = 's:' + ns.id;
@@ -6527,6 +7292,11 @@ insp.addEventListener('click', function(e){
   if (add.dataset.add === 'stat') {
     model.hero.stats = model.hero.stats || [];
     model.hero.stats.push({ num:'0', label:'Материалов' });
+  } else if (add.dataset.add === 'hub-action') {
+    var action = newHubAction();
+    r.obj.actions = r.obj.actions || [];
+    r.obj.actions.push(action);
+    selId = 'ac:' + action.id;
   } else if (add.dataset.add === 'tile') {
     var t = newTile();
     r.obj.tiles.push(t);
@@ -6535,11 +7305,19 @@ insp.addEventListener('click', function(e){
     var ch = newChat();
     r.obj.chats.push(ch);
     selId = 'ct:' + ch.id;
+  } else if (add.dataset.add === 'content-block') {
+    var block = newContentBlock();
+    r.obj.blocks.push(block);
+    selId = 'b:' + block.id;
   } else if (add.dataset.add === 'chart') {
     openChartsPicker();
     return;
+  } else if (add.dataset.add === 'resource' && r.kind === 'section' && isResourceSection(r.obj)) {
+    var item = newResource(r.obj.type);
+    r.obj.items.push(item);
+    selId = 'res:' + item.id;
   } else if (add.dataset.add === 'group') {
-    var g = newGroup('Новая группа');
+    var g = r.obj.directory ? newDirectoryGroup('Новая группа') : newGroup('Новая группа');
     r.obj.groups.push(g);
     selId = 'g:' + g.id;
   } else if (add.dataset.add === 'col') {
@@ -6556,12 +7334,199 @@ insp.addEventListener('click', function(e){
     r.arr.splice(r.idx + 1, 0, na);
     selId = 'r:' + na.id;
   } else if (add.dataset.add === 'person') {
-    var p = newPerson();
+    var p = newPerson(r.section.directory);
     r.obj.people.push(p);
     selId = 'p:' + p.id;
   }
   commit(true);
 });
+
+/* Снимок хранит только текст и ссылки; HTML источника в хаб не попадает. */
+var ARTICLE_MAX_SOURCE = 1024 * 1024;
+
+function articleText(value, limit){
+  return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, limit) : '';
+}
+
+function normalizeArticleSnapshot(snapshot){
+  if (!snapshot || typeof snapshot !== 'object') return null;
+  var headings = (Array.isArray(snapshot.headings) ? snapshot.headings : []).slice(0, 12).map(function(heading){
+    return articleText(heading, 160);
+  }).filter(Boolean);
+  var links = (Array.isArray(snapshot.links) ? snapshot.links : []).slice(0, 12).map(function(link){
+    if (!link) return null;
+    var url = hubHttpUrl(link.url || '');
+    return url ? { title:articleText(link.title, 160) || url, url:url } : null;
+  }).filter(Boolean);
+  var title = articleText(snapshot.title, 180);
+  var description = articleText(snapshot.description, 640);
+  var tables = (Array.isArray(snapshot.tables) ? snapshot.tables : []).slice(0, 3).filter(Boolean).map(function(table){
+    function cells(row){
+      return Array.isArray(row) ? row.slice(0, 8).map(function(cell){ return articleText(cell, 160); }) : [];
+    }
+    return { caption:articleText(table.caption, 160), headers:cells(table.headers),
+      rows:(Array.isArray(table.rows) ? table.rows : []).slice(0, 12).map(cells).filter(function(row){ return row.length; }) };
+  }).filter(function(table){ return table.headers.length || table.rows.length; });
+  if (!title && !description && !headings.length && !links.length && !tables.length) return null;
+  var out = { title:title, description:description, headings:headings, links:links };
+  if (tables.length) out.tables = tables;
+  return out;
+}
+
+function absoluteArticleUrl(value, base){
+  if (!value) return '';
+  try {
+    var url = base ? new URL(value, base) : new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? hubHttpUrl(url.href) : '';
+  } catch (err) {
+    return '';
+  }
+}
+
+function parseArticleSnapshot(input, sourceUrl, plainText){
+  var source = String(input || '').slice(0, ARTICLE_MAX_SOURCE).trim();
+  if (!source) return null;
+  if (plainText || !/<(?:!doctype\s|[a-z][\w-]*(?=[\s/>]))/i.test(source)) {
+    var lines = source.split(/\r?\n/).map(function(line){ return line.trim(); }).filter(Boolean);
+    var title = lines.length > 1 && lines[0].length <= 180 ? lines.shift() : '';
+    return normalizeArticleSnapshot({ title:title, description:lines.join(' ') });
+  }
+
+  /* Разбираем в содержимом шаблона: его элементы остаются инертными. */
+  var doc = new DOMParser().parseFromString('', 'text/html');
+  var template = doc.createElement('template');
+  template.innerHTML = source;
+  var tree = template.content;
+  tree.querySelectorAll('script,style,template,noscript,iframe,object,embed,svg,nav,footer,form,[hidden],[aria-hidden="true"]').forEach(function(node){ node.remove(); });
+  var article = tree.querySelector('article, [role="article"]') ||
+                tree.querySelector('.wiki-content, #main-content, main, [role="main"]') || tree;
+  var titleMeta = tree.querySelector('meta[property="og:title"], meta[name="twitter:title"]');
+  var descriptionMeta = tree.querySelector('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]');
+  var articleHeading = article.querySelector('h1') || tree.querySelector('title');
+  var description = (descriptionMeta && descriptionMeta.getAttribute('content')) || '';
+  if (!description) {
+    var paragraphs = Array.prototype.slice.call(article.querySelectorAll('p'), 0, 8).map(function(p){ return p.textContent; });
+    description = paragraphs.join(' ').trim() || article.textContent;
+  }
+  var headingList = Array.prototype.slice.call(article.querySelectorAll('h2,h3,h4,h5,h6'), 0, 12).map(function(heading){ return heading.textContent; });
+  var links = [];
+  var seen = new Set();
+  Array.prototype.some.call(article.querySelectorAll('a[href]'), function(anchor){
+    var value = anchor.getAttribute('href');
+    var href = absoluteArticleUrl(value, sourceUrl);
+    if (!href || seen.has(href)) return false;
+    seen.add(href);
+    links.push({ title:anchor.textContent, url:href });
+    return links.length === 12;
+  });
+  var tables = Array.prototype.slice.call(article.querySelectorAll('table'), 0, 3).map(function(table){
+    var rows = Array.prototype.slice.call(table.rows, 0, 13);
+    var first = rows[0];
+    var hasHeader = first && Array.prototype.some.call(first.cells, function(cell){ return cell.tagName === 'TH'; });
+    function readRow(row){
+      return Array.prototype.slice.call(row.cells, 0, 8).map(function(cell){ return cell.textContent; });
+    }
+    return { caption:table.caption && table.caption.textContent, headers:hasHeader ? readRow(rows.shift()) : [], rows:rows.map(readRow) };
+  });
+  return normalizeArticleSnapshot({
+    title:(titleMeta && titleMeta.getAttribute('content')) || (articleHeading && articleHeading.textContent) || '',
+    description:description, headings:headingList, links:links, tables:tables
+  });
+}
+
+async function loadArticleSnapshot(url, controller){
+  var timedOut = false;
+  var timer = setTimeout(function(){ timedOut = true; controller.abort(); }, 8000);
+  try {
+    var response = await fetch(url, { credentials:'same-origin', signal:controller.signal,
+      headers:{ 'Accept':'text/html, application/xhtml+xml, text/plain' } });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    var type = response.headers.get('Content-Type') || '';
+    if (type && !/^(text\/(html|plain)|application\/xhtml\+xml)(?:\s*;|$)/i.test(type)) {
+      throw new Error('Источник должен отдавать HTML или текст');
+    }
+    var source = '';
+    if (response.body && response.body.getReader) {
+      var reader = response.body.getReader();
+      var charset = type.match(/charset\s*=\s*["']?([^;"'\s]+)/i);
+      var decoder;
+      try { decoder = new TextDecoder(charset ? charset[1] : 'utf-8'); }
+      catch (err) { decoder = new TextDecoder(); }
+      var remaining = ARTICLE_MAX_SOURCE;
+      while (remaining > 0) {
+        var chunk = await reader.read();
+        if (chunk.done) break;
+        source += decoder.decode(chunk.value.subarray(0, remaining), { stream:true });
+        remaining -= chunk.value.length;
+      }
+      if (remaining <= 0) reader.cancel().catch(function(){});
+      source += decoder.decode();
+    } else {
+      source = (await response.text()).slice(0, ARTICLE_MAX_SOURCE);
+    }
+    var snapshot = parseArticleSnapshot(source, response.url || url, /^text\/plain/i.test(type));
+    if (!snapshot) throw new Error('Текст статьи не найден');
+    return snapshot;
+  } catch (err) {
+    if (timedOut) throw new Error('Источник долго отвечает');
+    if (err instanceof TypeError) throw new Error('Браузер не смог прочитать страницу');
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function setArticleFetchButton(pending){
+  var button = insp.querySelector('[data-article-action="fetch"]');
+  if (button) {
+    button.disabled = pending;
+    button.textContent = pending ? 'Загружаю…' : 'Разобрать ссылку';
+  }
+}
+
+async function editArticleSnapshot(action){
+  var r = sel();
+  if (!r || r.kind !== 'resource' || r.section.type !== 'articles') return;
+  var item = r.obj;
+  var eid = selId;
+  var url = absoluteArticleUrl(hubHttpUrl(item.url || ''), location.href);
+  var snapshot;
+  if (action === 'paste') {
+    var active = articleRequests.get(item);
+    if (active) {
+      articleRequests.delete(item);
+      active.abort();
+      setArticleFetchButton(false);
+    }
+    snapshot = parseArticleSnapshot(insp.querySelector('[data-article-paste]').value, url);
+    if (!snapshot) { toast('Вставьте HTML или текст статьи'); return; }
+  } else if (action === 'fetch') {
+    if (!url) { toast('Укажите адрес статьи с http:// или https://'); return; }
+    if (articleRequests.has(item)) return;
+    var controller = new AbortController();
+    articleRequests.set(item, controller);
+    setArticleFetchButton(true);
+    try {
+      snapshot = await loadArticleSnapshot(url, controller);
+    } catch (err) {
+      if (articleRequests.get(item) === controller)
+        toast(err.message + '. Вставьте HTML или текст статьи вручную.');
+      return;
+    } finally {
+      if (articleRequests.get(item) === controller) {
+        articleRequests.delete(item);
+        if (selId === eid) setArticleFetchButton(false);
+      }
+    }
+    var current = resolve(eid);
+    if (!current || current.obj !== item || controller.signal.aborted) return;
+  } else return;
+
+  item.snapshot = snapshot;
+  commit(false);
+  if (selId === eid) renderInspector();
+  toast('Снимок статьи обновлён');
+}
 
 /* ── Схемы: выбор из Studio Charts ─────────────────── */
 
@@ -6943,6 +7908,7 @@ function adopt(m){
 function normalize(m){
   m.hero = m.hero || {};
   m.hero.stats = m.hero.stats || [];
+  normalizeHubActions(m.hero);
   m.sections = m.sections || [];
   m.docTitle = m.docTitle || 'Без названия';
   m.pageTitle = m.pageTitle || m.docTitle;
@@ -6955,17 +7921,37 @@ function normalize(m){
   normalizeSections(m.sections);
 }
 
+function normalizeHubActions(owner){
+  owner.actions = Array.isArray(owner.actions) ? owner.actions.filter(function(action){
+    return action && typeof action === 'object';
+  }) : [];
+  owner.actions.forEach(function(action){
+    if (!action.id) action.id = uid('a');
+    action.size = hubButtonSize(action.size);
+  });
+}
+
 /** Достраивает список секций — свой и вложенные во вкладки. */
-function normalizeSections(list){
+function normalizeSections(list, resourceIds){
+  resourceIds = resourceIds || new Set();
   list.forEach(function(s){
     if (!s.id) s.id = uid('s');
     if (s.type === 'tiles') {
       s.tiles = s.tiles || [];
-      s.tiles.forEach(function(t){ if (!t.id) t.id = uid('t'); });
+      s.grid = hubGridSize(s.grid, '220');
+      s.tiles.forEach(function(t){
+        if (!t.id) t.id = uid('t');
+        t.size = hubButtonSize(t.size);
+        normalizeHubActions(t);
+      });
+    } else if (s.type === 'buttons') {
+      normalizeHubActions(s);
     } else if (s.type === 'chats') {
       s.chats = s.chats || [];
+      s.grid = hubGridSize(s.grid, '320');
       s.chats.forEach(function(c){
         if (!c.id) c.id = uid('c');
+        c.size = hubButtonSize(c.size);
         if (c.note === undefined) c.note = 'Чат доступен для ограниченного круга сотрудников';
       });
     } else if (s.type === 'search') {
@@ -6998,6 +7984,21 @@ function normalizeSections(list){
         if (!c.title) c.title = 'Схема';
       });
       delete s.layout;                       /* вкладки переехали на уровень блоков */
+    } else if (isResourceSection(s)) {
+      s.items = Array.isArray(s.items) ? s.items.filter(function(item){ return item && typeof item === 'object' && !Array.isArray(item); }) : [];
+      s.items.forEach(function(item){
+        if (typeof item.id !== 'string' || !/^[\w-]+$/.test(item.id) || resourceIds.has(item.id)) {
+          do { item.id = uid('res'); } while (resourceIds.has(item.id));
+        }
+        resourceIds.add(item.id);
+        item.size = hubButtonSize(item.size);
+        if (s.type === 'apps') {
+          item.mode = item.mode === 'embed' ? 'embed' : 'link';
+          item.height = resourceFrameHeight(item.height);
+        } else {
+          item.snapshot = normalizeArticleSnapshot(item.snapshot);
+        }
+      });
     } else if (s.type === 'tabs') {
       /* Старая форма (вкладка со своим названием и списком секций)
          разворачивается в плоский список разделов. */
@@ -7015,8 +8016,18 @@ function normalizeSections(list){
       delete s.title;
       delete s.accent;
       s.sections = Array.isArray(s.sections) ? s.sections : [];
-      normalizeSections(s.sections);           /* переключатели не вкладываются друг в друга */
+      normalizeSections(s.sections, resourceIds); /* переключатели не вкладываются друг в друга */
       s.sections = s.sections.filter(function(sub){ return sub.type !== 'tabs'; });
+    } else if (s.type === 'content') {
+      s.style = contentStyle(s.style);
+      s.blocks = Array.isArray(s.blocks) ? s.blocks.filter(function(block){
+        return block && typeof block === 'object' && !Array.isArray(block);
+      }) : [];
+      s.blocks.forEach(function(block){
+        if (typeof block.id !== 'string' || !block.id) block.id = uid('b');
+        if (typeof block.title !== 'string') block.title = '';
+        if (typeof block.text !== 'string') block.text = '';
+      });
     } else if (s.type === 'table') {
       s.cols = s.cols || [];
       s.rows = s.rows || [];
@@ -7101,6 +8112,7 @@ function buildMarkdown(m){
   out.push('# ' + [hero.titleMain, hero.titleAccent].filter(Boolean).join(' '), '');
   if (hero.lead) out.push(hero.lead, '');
   if (hero.sub) out.push(hero.sub, '');
+  hubActionsMarkdown(hero.actions, out, '');
   (hero.stats || []).forEach(function(st){
     if (st.num || st.label) out.push('- **' + st.num + '** — ' + st.label);
   });
@@ -7108,6 +8120,40 @@ function buildMarkdown(m){
 
   (m.sections || []).forEach(function(sec){ sectionMarkdown(sec, out, 2); });
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
+
+function hubActionsMarkdown(actions, out, indent){
+  (actions || []).forEach(function(action){
+    var label = String(action.label || 'Кнопка').replace(/[\[\]]/g, '\\$&');
+    var url = /^(link|same|embed|download|mail)$/.test(action.kind) ? hubActionUrl(action) : '';
+    out.push(indent + '- ' + (url ? '[' + label + '](<' + url.replace(/>/g, '%3E') + '>)' : label));
+    if ((action.kind === 'details' || action.kind === 'copy') && action.text) {
+      String(action.text).split(/\r?\n/).forEach(function(line){ out.push(indent + '  ' + line); });
+    }
+  });
+}
+
+function contentMarkdown(s, out, hd){
+  var style = contentStyle(s.style);
+  function literal(value){ return esc(value).replace(/([\\\x60*_[\]#])/g, '\\$1'); }
+  var index = 0;
+  (s.blocks || []).forEach(function(block){
+    if (!block.title && !block.text) return;
+    var title = literal(block.title).replace(/\s+/g, ' ').trim();
+    var body = literal(block.text).replace(/\r?\n/g, '  \n');
+    if (style === 'steps') {
+      var lead = ++index + '. ';
+      var indent = new Array(lead.length + 1).join(' ');
+      var text = title ? '**' + title + '**' + (body ? '  \n' + body : '') : body;
+      out.push(lead + text.replace(/\n/g, '\n' + indent));
+    } else if (style === 'note') {
+      var note = [title ? '**' + title + '**' : '', body].filter(Boolean).join('  \n');
+      out.push('> ' + note.replace(/\n/g, '\n> '), '');
+    } else {
+      if (title || style === 'faq') out.push(hd + '# ' + (title || 'Вопрос'), '');
+      if (body) out.push(body, '');
+    }
+  });
 }
 
 /** Одна секция в текстовом виде. level — уровень её заголовка. */
@@ -7119,7 +8165,12 @@ function sectionMarkdown(sec, out, level){
     return;
   }
   out.push(hd + ' ' + (sec.title || ''), '');
-  if (sec.type === 'search') {
+  if (sec.type === 'buttons') {
+    if (sec.description) out.push(sec.description, '');
+    hubActionsMarkdown(sec.actions, out, '');
+  } else if (sec.type === 'content') {
+    contentMarkdown(sec, out, hd);
+  } else if (sec.type === 'search') {
     (sec.groups || []).forEach(function(g){
       out.push(hd + '# ' + (g.name || ''), '');
       (g.pages || []).forEach(function(u){ out.push('- ' + u); });
@@ -7163,19 +8214,40 @@ function sectionMarkdown(sec, out, level){
       var tail = [b ? b.label : null, t.subtitle || null, t.href ? null : 'в работе']
                    .filter(Boolean).join(' · ');
       out.push('- ' + name + (tail ? ' — ' + tail : ''));
+      hubActionsMarkdown(t.actions, out, '  ');
     });
   } else if (sec.type === 'charts') {
     (sec.charts || []).forEach(function(c){
       var cn = Object.keys(c.nodes || {}).length;
       out.push('- ' + c.title + ' — ' + cn + ' ' + plural(cn, 'карточка', 'карточки', 'карточек'));
     });
+  } else if (isResourceSection(sec)) {
+    sec.items.forEach(function(item){
+      var title = resourceTitle(item, sec.type === 'apps').replace(/[\[\]\\]/g, '\\$&').replace(/\s+/g, ' ');
+      var href = hubHttpUrl(item.url);
+      var snapshot = sec.type === 'articles' ? item.snapshot : null;
+      if (href) href = href.replace(/\(/g, '%28').replace(/\)/g, '%29');
+      out.push('- ' + (href ? '[' + title + '](' + href + ')' : title));
+      var description = item.description || (snapshot && snapshot.description);
+      if (description) out.push('  ' + String(description).replace(/\s+/g, ' '));
+      if (snapshot) (snapshot.headings || []).forEach(function(heading){ out.push('  - ' + heading); });
+    });
   } else {
     (sec.groups || []).forEach(function(g){
-      out.push(hd + '# ' + (g.title || ''), '');
+      var groupTitle = sec.directory ? [g.team, g.title].filter(Boolean).join(' · ') : g.title;
+      out.push(hd + '# ' + (groupTitle || ''), '');
       if (g.description) out.push(g.description, '');
       (g.people || []).forEach(function(p){
-        out.push('- ' + [p.name, p.role, p.handle ? '`' + p.handle + '`' : null]
-                          .filter(Boolean).join(' — '));
+        var fields = [p.name, p.role, p.handle ? '`' + p.handle + '`' : null];
+        if (sec.directory) {
+          if (p.desk) fields.push(p.desk);
+          var url = hubHttpUrl(p.workUrl);
+          if (url) {
+            var label = (String(p.workLabel || '').trim() || 'Открыть рабочую ссылку').replace(/([\[\]])/g, '\\$1');
+            fields.push('[' + label + '](' + url.replace(/\(/g, '%28').replace(/\)/g, '%29') + ')');
+          }
+        }
+        out.push('- ' + fields.filter(Boolean).join(' — '));
       });
       out.push('');
     });
@@ -7420,6 +8492,46 @@ function badgesFromScript(html, target){
   }
 }
 
+function readLegacyDirectory(root){
+  var sec = newContactsSection(true);
+  sec.groups = [];
+  var teams = new Map();
+  root.querySelectorAll('.team-btn[data-team]').forEach(function(button){
+    teams.set('team-' + button.dataset.team, txt(button));
+  });
+  root.querySelectorAll('.team-section').forEach(function(team){
+    var teamName = teams.get(team.id);
+    if (!teamName) return;
+    var labels = new Map();
+    team.querySelectorAll('.top-btn[data-group]').forEach(function(button){
+      labels.set('grp-' + button.dataset.group, txt(button));
+    });
+    team.querySelectorAll('.grp-section[id^="grp-"]').forEach(function(section){
+      var title = labels.get(section.id);
+      if (!title && !section.classList.contains('standalone-group')) return;
+      var group = newDirectoryGroup(title || 'Сотрудники');
+      group.team = teamName;
+      section.querySelectorAll('.desk-block').forEach(function(desk){
+        if (desk.hidden || desk.style.display === 'none') return;
+        var deskName = txt(desk.querySelector('.desk-title'));
+        desk.querySelectorAll('.sheet-link, .sheet-link-disabled').forEach(function(link){
+          var name = txt(link);
+          if (!name) return;
+          var person = newPerson(true);
+          person.name = name;
+          person.desk = deskName;
+          var raw = link.getAttribute('href') || '';
+          person.workUrl = /^https?:\/\//i.test(raw.trim()) ? hubHttpUrl(raw) : '';
+          if (person.workUrl) person.workLabel = 'Открыть таблицу';
+          group.people.push(person);
+        });
+      });
+      if (group.people.length) sec.groups.push(group);
+    });
+  });
+  return sec.groups.length ? sec : null;
+}
+
 function parseHubHtml(html){
   var doc = new DOMParser().parseFromString(html, 'text/html');
 
@@ -7433,7 +8545,9 @@ function parseHubHtml(html){
   }
 
   /* 2. Разбор по структуре дизайн-системы. */
-  if (!doc.querySelector('.hero-h1') && !doc.querySelector('.section-title') && !doc.querySelector('.kb-root')) {
+  var directoryRoot = doc.querySelector('.nav-root[id="navRoot"]');
+  var legacyDirectory = directoryRoot ? readLegacyDirectory(directoryRoot) : null;
+  if (!legacyDirectory && !doc.querySelector('.hero-h1') && !doc.querySelector('.section-title') && !doc.querySelector('.kb-root')) {
     throw new Error('не похоже на хаб-страницу: нет ни .hero-h1, ни .section-title');
   }
 
@@ -7551,6 +8665,15 @@ function parseHubHtml(html){
     var accent = hexIn(stripe && stripe.className) || ACCENTS[0];
     if (ACCENTS.indexOf(accent) < 0 && out.lib.colors.indexOf(accent) < 0) out.lib.colors.push(accent);
 
+    var secRoot = titleEl.closest('.hub-sec');
+    if (legacyDirectory && secRoot && secRoot === directoryRoot.closest('.hub-sec') &&
+        wrap.contains(directoryRoot) && !out.sections.includes(legacyDirectory)) {
+      legacyDirectory.title = txt(titleEl) || legacyDirectory.title;
+      legacyDirectory.accent = accent;
+      out.sections.push(legacyDirectory);
+      return;
+    }
+
     var chatTiles = wrap.querySelectorAll('.chat-tile');
     if (chatTiles.length) {
       var cgrid = wrap.querySelector('[class*="grid-auto-"]');
@@ -7565,6 +8688,7 @@ function parseHubHtml(html){
           name: txt(ct.querySelector('.tile-name')),
           desc: txt(ct.querySelector('.tile-desc')),
           url: (ct.getAttribute('data-url') || '').trim(),
+          size: ct.classList.contains('hub-card-sm') ? 'sm' : (ct.classList.contains('hub-card-lg') ? 'lg' : 'md'),
           note: ct.getAttribute('data-note') || 'Чат доступен для ограниченного круга сотрудников',
           kind: chatKindFor(ct, badge, out.lib, seen),
           icon: (img && img.getAttribute('src')) || ''
@@ -7590,6 +8714,7 @@ function parseHubHtml(html){
           title: texts.title,
           subtitle: texts.subtitle,
           href: (tl.getAttribute('data-href') || tl.getAttribute('href') || '').trim(),
+          size: tl.classList.contains('hub-card-sm') ? 'sm' : (tl.classList.contains('hub-card-lg') ? 'lg' : 'md'),
           badge: badgeKeyFor(tl, out.lib, seen),
           icon: tileIconKey(tl, out.lib, seen),
           preview: (tl.getAttribute('data-preview') || '').trim(),
@@ -7641,6 +8766,7 @@ function parseHubHtml(html){
     }
   });
 
+  if (legacyDirectory && !out.sections.includes(legacyDirectory)) out.sections.push(legacyDirectory);
   if (!out.sections.length) throw new Error('не нашёл ни одной секции');
 
   /* сворачиваемость — по классу обёртки секции */
@@ -7669,8 +8795,9 @@ function parseHubHtml(html){
 
 var importModel = null;
 
-var SEC_KIND = { tiles:'Плитки', chats:'Чаты', search:'Поиск', charts:'Схемы',
-                 tabs:'Переключатель', table:'Таблица', contacts:'Контакты' };
+var SEC_KIND = { tiles:'Плитки', buttons:'Панель кнопок', chats:'Чаты', search:'Поиск', charts:'Схемы',
+                 apps:'Веб-приложения', articles:'Статьи',
+                 tabs:'Переключатель', table:'Таблица', contacts:'Контакты', content:'Текст и FAQ' };
 
 function importStep(n){
   $('import-step1').hidden = n !== 1;
@@ -7712,10 +8839,12 @@ function renderImportPick(){
   var heroName = [hero.titleMain, hero.titleAccent].filter(Boolean).join(' ') || hero.kicker || 'Шапка';
   h += ipRow('hero', heroName, 'Шапка · заменит текущую', '', { hero:true });
   (m.sections || []).forEach(function(sec, i){
-    h += ipRow(String(i), sec.title, (SEC_KIND[sec.type] || sec.type) + ' · ' + sectionSub(sec), sec.accent, { on:true });
+    var kind = sec.directory ? 'Личный кабинет' : SEC_KIND[sec.type] || sec.type;
+    h += ipRow(String(i), sec.title, kind + ' · ' + sectionSub(sec), sec.accent, { on:true });
     if (sec.type === 'tabs') {
       (sec.sections || []).forEach(function(sub, j){
-        h += ipRow(i + '.' + j, sub.title, (SEC_KIND[sub.type] || sub.type) + ' · ' + sectionSub(sub), sub.accent, { child:true, on:true });
+        var kind = sub.directory ? 'Личный кабинет' : SEC_KIND[sub.type] || sub.type;
+        h += ipRow(i + '.' + j, sub.title, kind + ' · ' + sectionSub(sub), sub.accent, { child:true, on:true });
       });
     }
   });
@@ -7857,7 +8986,7 @@ function addImported(pick){
   var hero = pick.hero ? JSON.parse(JSON.stringify(importModel.hero)) : null;
   if (!sections.length && !hero) return;
   /* новые id: блоки могли прийти из этого же хаба */
-  sections.forEach(reid);
+  reidAll(hero ? sections.concat(hero) : sections);
   normalizeSections(sections);
   var added = mergeImportLib(importModel.lib, sections, hero);
   if (hero) model.hero = hero;
@@ -8697,6 +9826,14 @@ $('btn-import').addEventListener('click', function(){
 });
 $('import-go').addEventListener('click', runImport);
 
+$('add-buttons').addEventListener('click', function(){
+  var section = newButtonsSection();
+  section.accent = ACCENTS[model.sections.length % ACCENTS.length];
+  model.sections.push(section);
+  selId = 's:' + section.id;
+  commit(true);
+});
+
 $('add-tiles').addEventListener('click', function(){
   var s = newTilesSection();
   s.accent = ACCENTS[model.sections.length % ACCENTS.length];
@@ -8720,6 +9857,13 @@ $('add-search').addEventListener('click', function(){
   /* Пустой поисковик бесполезен, поэтому сразу открываем редактор:
      без разделов и ссылок ему нечего индексировать. */
   openSearchEditor(s.id);
+});
+$('add-content').addEventListener('click', function(){
+  var s = newContentSection();
+  s.accent = ACCENTS[model.sections.length % ACCENTS.length];
+  model.sections.push(s);
+  selId = 's:' + s.id;
+  commit(true);
 });
 $('add-table').addEventListener('click', function(){
   var s = newTableSection();
@@ -8745,8 +9889,25 @@ document.addEventListener('paste', function(e){
   pasteTable(sec, e.clipboardData);
 });
 
+['apps','articles'].forEach(function(type){
+  $('add-' + type).addEventListener('click', function(){
+    var s = newResourceSection(type);
+    s.accent = ACCENTS[model.sections.length % ACCENTS.length];
+    model.sections.push(s);
+    selId = 's:' + s.id;
+    commit(true);
+  });
+});
+
 $('add-contacts').addEventListener('click', function(){
   var s = newContactsSection();
+  model.sections.push(s);
+  selId = 's:' + s.id;
+  commit(true);
+});
+
+$('add-directory').addEventListener('click', function(){
+  var s = newContactsSection(true);
   model.sections.push(s);
   selId = 's:' + s.id;
   commit(true);
