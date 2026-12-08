@@ -27,10 +27,16 @@ static hosting or open them locally.
 
 Languages
 ---------
-The interface is available in English and Russian. Studio picks the
-browser's language; the switch on the landing page and the dashboard
-changes it, and the choice is remembered in this browser. A link can
-also set it: ?lang=en or ?lang=ru.
+The interface is available in English, Russian, Spanish, French and
+Arabic. Studio picks the browser's language; the switch on the landing
+page and the dashboard changes it, and the choice is remembered in this
+browser. A link can also set it: ?lang=en, ?lang=ru, ?lang=es,
+?lang=fr or ?lang=ar.
+
+Arabic pages are laid out right to left. Arabic letters are set in
+Readex Pro (next to Geist and Manrope) and Alexandria (next to
+Unbounded); these fonts load only on Arabic pages and touch only
+Arabic characters, so Latin text looks the same as in other languages.
 
 An exported chart keeps the language it was exported in. A hub has its
 own page language, set in the header (hero) properties: it decides the

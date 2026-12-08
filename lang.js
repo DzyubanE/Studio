@@ -56,9 +56,30 @@
     document.write('<script src="' + packUrl(lang) + '"><\/script>');
   }
 
+  /* Arabic letters get their own typefaces under the pages' own family
+     names, limited to the Arabic range: Latin and Cyrillic keep Geist,
+     Manrope and Unbounded, no font-family in the pages changes.
+     Readex Pro sits next to Geist and Manrope (same height, same plain
+     geometry); Alexandria, wide and dense, next to Unbounded headings. */
+  var AR_RANGE = 'U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200D,U+FB50-FDFF,U+FE70-FEFC';
+  var AR_FACES = [
+    ['Geist', 'readexpro/v27/SLXYc1bJ7HE5YDoGPuzj_dh8uc7wUy8ZQQyX2Iw1ZEzMhQ.woff2'],
+    ['Geist Mono', 'readexpro/v27/SLXYc1bJ7HE5YDoGPuzj_dh8uc7wUy8ZQQyX2Iw1ZEzMhQ.woff2'],
+    ['Manrope', 'readexpro/v27/SLXYc1bJ7HE5YDoGPuzj_dh8uc7wUy8ZQQyX2Iw1ZEzMhQ.woff2'],
+    ['Unbounded', 'alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA4M5.woff2']
+  ];
+  function fontCss(l) {
+    if (l !== 'ar') return '';
+    return AR_FACES.map(function (f) {
+      return "@font-face{font-family:'" + f[0] + "';font-style:normal;font-weight:100 900;font-display:swap;" +
+        "src:url(https://fonts.gstatic.com/s/" + f[1] + ") format('woff2');unicode-range:" + AR_RANGE + "}";
+    }).join('');
+  }
+
   window.STUDIO_LANG = lang;
   document.documentElement.lang = lang;
   document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
+  if (fontCss(lang)) document.write('<style>' + fontCss(lang) + '</style>');
 
   function fromEn(en, l) {
     var p = packs[l];
@@ -214,13 +235,15 @@
     return 'var STUDIO_LANG=' + JSON.stringify(l) + ';' +
       'var STUDIO_PACK=' + JSON.stringify(sub).replace(/</g, '\\u003c') + ';' +
       'function L(ru,en){if(STUDIO_LANG==="ru")return ru;if(STUDIO_LANG==="en")return en;' +
-      'var v=STUDIO_PACK[en];return v==null?en:v;}';
+      'var v=STUDIO_PACK[en];return v==null?en:v;}' +
+      (fontCss(l) ? '(function(){var s=document.createElement("style");s.textContent=' +
+        JSON.stringify(fontCss(l)) + ';document.head.appendChild(s);})();' : '');
   }
 
   window.STUDIO_I18N = {
     lang: lang, langs: LANGS, names: NAMES, rtl: function (l) { return !!RTL[l || cur]; },
     apply: apply, set: set, need: need, as: as, plural: plural,
     current: function () { return cur; },
-    switcher: switcher, inline: inline
+    switcher: switcher, inline: inline, fontCss: fontCss
   };
 })();

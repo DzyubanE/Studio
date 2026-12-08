@@ -72,6 +72,9 @@ html,body{height:100%;font-family:'Geist',system-ui,sans-serif;background:var(--
 .reddy-ic{width:16px;height:16px;border-radius:50%;object-fit:cover;flex-shrink:0}
 .dp-none{font-size:11.5px;color:var(--t3);font-style:italic;padding:6px 0}
 .zoom-ctrl{position:fixed;top:68px;right:16px;z-index:100;display:flex;flex-direction:column;gap:4px}
+html[dir=rtl] .zoom-ctrl{right:auto;left:16px}
+html[dir=rtl] #body{direction:ltr}
+html[dir=rtl] #body .onode{direction:rtl}
 .zoom-ctrl button{width:32px;height:32px;border-radius:8px;font-size:16px;font-weight:600;background:var(--bg);border:1px solid var(--b2);color:var(--t1);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .zoom-ctrl button:hover{background:var(--bg2)}
 .cd-bead,.cd-pop,.cd-layer,.cd-list{--cd-bg:var(--bg);--cd-bg2:var(--bg2);--cd-b1:var(--b1);--cd-b2:var(--b2);--cd-t1:var(--t1);--cd-t2:var(--t2);--cd-t3:var(--t3)}
@@ -85,6 +88,7 @@ html,body{height:100%;font-family:'Geist',system-ui,sans-serif;background:var(--
   .hdr-title{font-size:12px}
   .hdr-right{display:none}
   .zoom-ctrl{top:60px;right:10px}
+  html[dir=rtl] .zoom-ctrl{right:auto;left:10px}
   .zoom-ctrl button{width:30px;height:30px;font-size:14px}
   .dp{width:calc(100vw - 16px);left:8px !important;right:8px}
 }

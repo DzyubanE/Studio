@@ -102,6 +102,8 @@ html,body{font-family:'Geist',system-ui,sans-serif;background:var(--bg);color:va
 /* у хаб-страницы нет холста в точку — это документ, а не канвас */
 .preview-svg.plain{background:none}
 .preview-svg[hidden]{display:none}
+html[dir=rtl] .preview-svg{direction:ltr}
+html[dir=rtl] .cta svg,html[dir=rtl] .btn.primary svg{transform:scaleX(-1)}
 
 .preview-tabs{margin-left:auto;display:flex;gap:3px;background:var(--bg);border:1px solid var(--b1);border-radius:8px;padding:2px}
 .preview-tabs button{
