@@ -1,0 +1,215 @@
+Studio
+
+Русская версия: README
+
+Two visual editors for internal documentation:
+
+  Charts (editor.html)  — org charts with two kinds of blocks: a position
+                          with duties and people, and a group with a
+                          description. Blocks are joined by links, and
+                          documents can sit on links, blocks and groups.
+  Hubs   (hub.html)     — hub pages: tile sections, content type
+                          badges, chat blocks, a search module, contact
+                          blocks, sections with charts from Charts, a
+                          section switcher, tables (paste from Google
+                          Sheets / Excel / Confluence) and collapsible
+                          sections. Exports a finished HTML page that
+                          follows the design system, and imports an
+                          existing page back into the builder.
+
+  dashboard.html        — a shared list of documents of both kinds.
+  view.html             — views an exported chart from a file, read-only.
+
+Installation
+------------
+A static site. No build, no server, no database: put the files on any
+static hosting or open them locally.
+
+Languages
+---------
+The interface is available in English and Russian. Studio picks the
+browser's language; the switch on the landing page and the dashboard
+changes it, and the choice is remembered in this browser. A link can
+also set it: ?lang=en or ?lang=ru.
+
+An exported chart keeps the language it was exported in. A hub has its
+own page language, set in the header (hero) properties: it decides the
+language of the finished page's buttons, badges and search labels, and
+may differ from the editor's language. Your own text — titles, tiles,
+contacts — stays as you wrote it.
+
+The search module understands Russian word forms, transliteration and
+the wrong keyboard layout; in other languages it matches words as they
+are written.
+
+All interface strings live in the pages themselves as L('русский',
+'English') pairs. Other languages are packs in i18n/ keyed by the
+English string; a missing entry falls back to English. lang.js does the
+rest.
+
+Tiles
+-----
+A tile's badge shows the content type (article, list, table, hub,
+course) or the platform — Figma, Miro, Canva, YouTrack — in its brand
+colors. A tile can have an optional preview: an image that pops up on
+hover, so you don't have to open a board just to check it's the right
+one.
+
+Documents on charts
+-------------------
+Documents can be attached to a link, a block or a group — policies,
+agreements, SLAs, processes. A document has a type, a short name (shown
+on the chart), a description and an optional link.
+
+On a link, documents sit as bubbles right on the line. There are four
+views:
+
+  Collapsed        up to three bubbles on the line, the rest in "+N"
+  Beads            all documents one after another on the line
+  Separate lines   each bubble on its own line, as a bundle or a fan
+  Counter          one bubble with a number, the list on click
+
+The default view is set for the whole chart (with nothing selected, it
+is in the side panel), and a single link can override it. In the
+editor, you select a line by clicking it, like a block; clicking a
+bubble selects the link and opens that document.
+
+A block or group card shows a badge with the number of documents; the
+documents themselves are in the card on click, after duties and people.
+A group with documents expands even without a description.
+
+A link opens the same way as hub tiles: from the top window, so a page
+embedded in Confluence doesn't run into blocked tabs. The bubbles, the
+document card and the layout are drawn by one function, chartDocsKit:
+identical copies of it live in editor.html (and from there in the
+export), view.html and hub.html.
+
+Charts in a hub
+---------------
+A charts section shows org charts from Charts: each one full-width,
+one under another, with its own title. Cards are drawn exactly as in
+an exported chart — including groups, duties and people on click.
+
+The hub gets a snapshot of the chart at the moment it is added: the page
+stays self-contained and doesn't depend on what happens to the original
+later. To pull in edits, use "Update from Studio Charts" in the chart's
+properties; it doesn't track the original by itself.
+
+Section switcher
+----------------
+A block with a row of tabs instead of a title: the titles of the nested
+sections. The page shows one section at a time and switches on click.
+The switcher has no name of its own — each tab is labeled with its
+section's title and colored in its color.
+
+In the builder's preview, clicks select elements, so the preview shows
+the tab that holds what is selected in the tree on the left.
+
+Search module
+-------------
+A search section looks like a single line; results open in a panel over
+the page. The index is built in the reader's browser from the listed
+Confluence pages, with the reader's permissions — no server needed, and
+pages the reader can't open don't show up in results. It understands
+word forms, typos, transliteration and queries typed in the wrong
+keyboard layout; synonyms come from a dictionary. Sections, links and
+the dictionary are edited in a separate full-screen window: "Open the
+search editor" in the section properties.
+
+A section can have both links and subsections. Subsections are a second
+row of filters under the selected section and subheadings in the
+catalog.
+
+The module's look is set in the section properties:
+
+  Search bar  on click, an empty panel; articles only on a query
+  Catalog     on click, all indexed articles as cards by section and
+              subsection; a query replaces them with results
+
+A finished search module moves to another hub whole: "Copy the search
+module" in the section properties or in the search editor, then in the
+other hub "Paste search module" under the section buttons, or Ctrl+V.
+"Add sections from the copy" in the editor appends sections and synonyms
+to an existing module.
+
+The index is cached in the reader's browser for a few hours, but it is
+tied to the module's contents: editing the list of links resets the
+cache by itself. The refresh icon in the panel rebuilds the index by
+hand — for when the Confluence page itself has changed.
+
+Buttons, apps and related articles
+----------------------------------
+A button bar can be added as a separate section, and extra buttons can
+go in the header or on a tile. Each button has three sizes, four styles
+and its own color. Buttons can be laid out in a row, a column, a grid
+or a menu. Actions: a link, a jump to a section, copying, opening a note
+or an app, a download and email.
+
+A web app opens by link or in a frame. If the site forbids embedding,
+a link to a separate tab remains.
+
+In "Linked articles", paste an address and click "Parse the link". The
+editor saves the title, a summary, subheadings, links and simple
+tables. If the browser can't read the page at the address, you can
+paste its HTML or text into the parse field. The snapshot is updated by
+hand.
+
+"Personal account" is a directory with search by name, position and
+group. An employee's work link, its label and the rest of the data can
+be edited. "Text and FAQ" lays out blocks as text, notes, numbered steps
+or expandable answers.
+
+The "Your first week on the team" demo is in demo-en.html (in Russian:
+demo.html). You can view it right away or import it with "Import HTML"
+in Hubs. The files demo-source-en.html and demo-app-en.html sit next to
+it and open from the demo. To load an article by link, put the project
+and the demo on the same static hosting.
+
+Height of the exported page
+---------------------------
+The finished page measures its content and fits the macro frame to it,
+so the height set in Confluence doesn't matter: the hub isn't cut off
+and leaves no empty space below.
+
+Where the data lives
+--------------------
+In the browser's localStorage. Nothing leaves it — no accounts, no sync,
+no telemetry.
+
+The main consequence: clearing browser data erases documents for good.
+To back up, use "Backup" on the dashboard; it downloads all documents
+as one .json. To restore, use "Import"; it accepts both a full backup
+and a single document.
+
+People share work as files:
+
+  JSON      a full copy, opens in the editor through "Import"
+  HTML      a finished standalone page (chart or hub) for Confluence
+  Markdown  a text summary of a hub for a wiki; can't be read back
+
+Importing HTML into a hub
+-------------------------
+A pasted page is parsed first, then the window shows what it found:
+the header and sections with checkboxes, and each tab of a section
+switcher separately. Then there are three ways:
+
+  Replace the whole hub  the page opens instead of the current hub
+  Add all                all sections are appended to the hub
+  Add selected           only what is ticked; a switcher tab can be
+                         taken as a separate section
+
+The header isn't added by itself — a hub has only one, and it is
+replaced only if you tick it. Adding can be undone with Ctrl+Z. Colors,
+badges and icons of incoming blocks go into the hub library; if a key is
+already taken by another badge or icon, yours stays and the incoming
+one gets a new key.
+
+The localStorage limit is about 5 MB per domain. The space in use is
+shown in the dashboard header; if it overflows, saving will say so.
+
+License
+-------
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published
+by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
