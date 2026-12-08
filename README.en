@@ -53,6 +53,10 @@ All interface strings live in the pages themselves as L('русский',
 English string; a missing entry falls back to English. lang.js does the
 rest.
 
+The pages load lang.js?v=…: after changing lang.js or i18n/, bump the
+version in every page, or browsers keep the old files from their cache
+for up to 10 minutes.
+
 Tiles
 -----
 A tile's badge shows the content type (article, list, table, hub,

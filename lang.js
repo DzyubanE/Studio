@@ -49,7 +49,10 @@
   /* lang.js sits next to the pages; packs sit in i18n/ beside it */
   var me = document.currentScript && document.currentScript.src;
   var base = me ? me.replace(/[^\/]*$/, '') : '';
-  function packUrl(l) { return base + 'i18n/' + l + '.js'; }
+  /* the pages load lang.js?v=…; packs get the same version, so a release
+     is never mixed with copies the browser still holds in its cache */
+  var ver = me ? (me.match(/\?v=[^#&]*/) || [''])[0] : '';
+  function packUrl(l) { return base + 'i18n/' + l + '.js' + ver; }
 
   if (lang !== 'ru' && lang !== 'en' && !packs[lang]) {
     /* synchronous on purpose: the page's code must see the pack */
