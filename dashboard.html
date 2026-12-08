@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="lang.js"></script>
 <title>Studio — мои документы</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzM3MzBhMyIvPjxnIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii42Ij48cGF0aCBkPSJNMTMuNSA4LjVIMTdNOS41IDExLjVWMTMuNU0yMi41IDE4LjVWMjAuNU0xNSAyMy41SDE4LjUiLz48L2c+PHJlY3QgeD0iMTciIHk9IjYiIHdpZHRoPSI5IiBoZWlnaHQ9IjUiIHJ4PSIxLjYiIGZpbGw9IndoaXRlIi8+PHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjcuNSIgaGVpZ2h0PSI1IiByeD0iMS42IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjkyIi8+PHJlY3QgeD0iNiIgeT0iMTMuNSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjUiIHJ4PSIxLjYiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuODUiLz48cmVjdCB4PSIxOC41IiB5PSIyMSIgd2lkdGg9IjcuNSIgaGVpZ2h0PSI1IiByeD0iMS42IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjkyIi8+PHJlY3QgeD0iNiIgeT0iMjEiIHdpZHRoPSI5IiBoZWlnaHQ9IjUiIHJ4PSIxLjYiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuNzgiLz48L3N2Zz4=">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -202,6 +203,30 @@ a{text-decoration:none;color:inherit}
 <div class="toast" id="toast"></div>
 
 <script>
+
+/* English for the static markup above (see lang.js) */
+STUDIO_I18N.apply({
+  "Studio — мои документы": "Studio — my documents",
+  "Импорт": "Import",
+  "Резервная копия": "Backup",
+  "Схемы": "Charts",
+  "Хабы": "Hubs",
+  "Мои схемы": "My charts",
+  "Загрузка...": "Loading...",
+  "Новая схема": "New chart",
+  "Схем пока нет": "No charts yet",
+  "Нажмите «Новая схема» чтобы создать первую org-chart": "Click “New chart” to create your first org chart",
+  "Создать": "Create",
+  "Переименовать": "Rename",
+  "Введите новое название схемы": "Enter a new name",
+  "Отмена": "Cancel",
+  "Сохранить": "Save",
+  "Данные не покидают этот браузер": "Data never leaves this browser",
+  "Открыть .json со схемой, хабом или резервной копией": "Open a .json with a chart, hub or backup",
+  "Скачать все документы одним файлом": "Download all documents as one file",
+  "Название схемы": "Name"
+});
+(function(){ var nr = document.querySelector('.nav-right'); nr.insertBefore(STUDIO_I18N.switcher(), nr.firstChild); })();
 /* ═══ Локальное хранилище ══════════════════════════════════
    Документы лежат в localStorage этого браузера: индекс
    отдельно от тел, чтобы список открывался без разбора всего.
@@ -223,7 +248,7 @@ function newId() { return 'd' + Date.now().toString(36) + Math.random().toString
 
 function putDoc(id, docKind, title, body) {
   if (!lsWrite(LS_DOC + id, body)) {
-    toast('Не хватает места в браузере — выгрузите резервную копию и удалите лишнее');
+    toast(L('Не хватает места в браузере — выгрузите резервную копию и удалите лишнее', 'Not enough browser storage — download a backup and delete what you don\'t need'));
     return false;
   }
   const ix = docIndex(), now = Date.now();
@@ -248,12 +273,12 @@ function switchKind(k) {
     b.classList.toggle('on', b.getAttribute('data-kind') === k);
   });
   const chart = k === 'charts';
-  document.getElementById('page-title').textContent = chart ? 'Мои схемы' : 'Мои хабы';
-  document.getElementById('new-btn').lastChild.textContent = chart ? ' Новая схема' : ' Новый хаб';
-  document.getElementById('empty-title').textContent = chart ? 'Схем пока нет' : 'Хабов пока нет';
+  document.getElementById('page-title').textContent = chart ? L('Мои схемы', 'My charts') : L('Мои хабы', 'My hubs');
+  document.getElementById('new-btn').lastChild.textContent = chart ? L(' Новая схема', ' New chart') : L(' Новый хаб', ' New hub');
+  document.getElementById('empty-title').textContent = chart ? L('Схем пока нет', 'No charts yet') : L('Хабов пока нет', 'No hubs yet');
   document.getElementById('empty-sub').textContent = chart
-    ? 'Нажмите «Новая схема» чтобы создать первую org-chart'
-    : 'Хаб — это страница-агрегатор со ссылками, плитками и контактами';
+    ? L('Нажмите «Новая схема» чтобы создать первую org-chart', 'Click “New chart” to create your first org chart')
+    : L('Хаб — это страница-агрегатор со ссылками, плитками и контактами', 'A hub is a landing page with links, tiles and contacts');
   try { localStorage.setItem('studio:kind', k); } catch (e) {}
   render();
 }
@@ -295,17 +320,17 @@ function showStoreNote() {
     }
   } catch (e) { return; }
   const el = document.getElementById('store-note');
-  if (el) el.textContent = 'В браузере · ' + (bytes > 1048576
-    ? (bytes / 1048576).toFixed(1) + ' МБ' : Math.max(1, Math.round(bytes / 1024)) + ' КБ');
+  if (el) el.textContent = L('В браузере · ', 'In browser · ') + (bytes > 1048576
+    ? (bytes / 1048576).toFixed(1) + L(' МБ', ' MB') : Math.max(1, Math.round(bytes / 1024)) + L(' КБ', ' KB'));
 }
 
 function render() {
   if (kind === 'hubs') renderHubs(); else renderDiagrams();
 }
 
-const ACT_EXPORT = '<div class="card-act-btn" data-act="export" title="Выгрузить в файл"><svg viewBox="0 0 13 13"><path d="M2 9v2h9V9M6.5 1.5v6M4 5.5l2.5 2.5L9 5.5"/></svg></div>';
-const ACT_RENAME = '<div class="card-act-btn" data-act="rename" title="Переименовать"><svg viewBox="0 0 13 13"><path d="M2 10l1.5-1.5 5-5L10 5l-5 5L3.5 11.5 2 10z"/></svg></div>';
-const ACT_DELETE = '<div class="card-act-btn del" data-act="delete" title="Удалить"><svg viewBox="0 0 13 13"><path d="M2 3.5h9M5 3.5V2h3v1.5M4 3.5l.6 7.5h3.8l.6-7.5"/></svg></div>';
+const ACT_EXPORT = L('<div class="card-act-btn" data-act="export" title="Выгрузить в файл"><svg viewBox="0 0 13 13"><path d="M2 9v2h9V9M6.5 1.5v6M4 5.5l2.5 2.5L9 5.5"/></svg></div>', '<div class="card-act-btn" data-act="export" title="Export to file"><svg viewBox="0 0 13 13"><path d="M2 9v2h9V9M6.5 1.5v6M4 5.5l2.5 2.5L9 5.5"/></svg></div>');
+const ACT_RENAME = L('<div class="card-act-btn" data-act="rename" title="Переименовать"><svg viewBox="0 0 13 13"><path d="M2 10l1.5-1.5 5-5L10 5l-5 5L3.5 11.5 2 10z"/></svg></div>', '<div class="card-act-btn" data-act="rename" title="Rename"><svg viewBox="0 0 13 13"><path d="M2 10l1.5-1.5 5-5L10 5l-5 5L3.5 11.5 2 10z"/></svg></div>');
+const ACT_DELETE = L('<div class="card-act-btn del" data-act="delete" title="Удалить"><svg viewBox="0 0 13 13"><path d="M2 3.5h9M5 3.5V2h3v1.5M4 3.5l.6 7.5h3.8l.6-7.5"/></svg></div>', '<div class="card-act-btn del" data-act="delete" title="Delete"><svg viewBox="0 0 13 13"><path d="M2 3.5h9M5 3.5V2h3v1.5M4 3.5l.6 7.5h3.8l.6-7.5"/></svg></div>');
 
 function newCard(label, fn) {
   const nc = document.createElement('div');
@@ -320,7 +345,7 @@ function renderDiagrams() {
   const empty = document.getElementById('empty');
   document.getElementById('loading').style.display = 'none';
   document.getElementById('page-sub').textContent =
-    diagrams.length + ' ' + plural(diagrams.length, 'схема','схемы','схем');
+    diagrams.length + ' ' + plural(diagrams.length, L('схема', 'chart'),L('схемы', 'charts'),L('схем', 'charts'));
   if (!diagrams.length) {
     empty.style.display = 'flex';
     grid.style.display = 'none';
@@ -329,7 +354,7 @@ function renderDiagrams() {
   empty.style.display = 'none';
   grid.style.display = 'grid';
   grid.innerHTML = '';
-  grid.appendChild(newCard('Новая схема', createDiagram));
+  grid.appendChild(newCard(L('Новая схема', 'New chart'), createDiagram));
 
   diagrams.forEach(function(d) {
     const card = document.createElement('div');
@@ -343,7 +368,7 @@ function renderDiagrams() {
       '</div>' +
       '<div class="card-body">' +
         '<div class="card-title">' + esc(d.title) + '</div>' +
-        '<div class="card-meta">' + nodesArr.length + ' ' + plural(nodesArr.length, 'блок','блока','блоков') + ' · ' + date + '</div>' +
+        '<div class="card-meta">' + nodesArr.length + ' ' + plural(nodesArr.length, L('блок', 'block'),L('блока', 'blocks'),L('блоков', 'blocks')) + ' · ' + date + '</div>' +
       '</div>';
     card.onclick = function(e) {
       const act = e.target.closest('[data-act]');
@@ -367,7 +392,7 @@ function renderHubs() {
   document.getElementById('loading').style.display = 'none';
 
   document.getElementById('page-sub').textContent =
-    hubs.length + ' ' + plural(hubs.length, 'хаб','хаба','хабов');
+    hubs.length + ' ' + plural(hubs.length, L('хаб', 'hub'),L('хаба', 'hubs'),L('хабов', 'hubs'));
   if (!hubs.length) {
     empty.style.display = 'flex';
     grid.style.display = 'none';
@@ -376,7 +401,7 @@ function renderHubs() {
   empty.style.display = 'none';
   grid.style.display = 'grid';
   grid.innerHTML = '';
-  grid.appendChild(newCard('Новый хаб', createHub));
+  grid.appendChild(newCard(L('Новый хаб', 'New hub'), createHub));
 
   hubs.forEach(function(h) {
     const card = document.createElement('div');
@@ -391,8 +416,8 @@ function renderHubs() {
       '<div class="card-actions">' + ACT_EXPORT + ACT_RENAME + ACT_DELETE + '</div>' +
       '<div class="card-body">' +
         '<div class="card-title">' + esc(h.title) + '</div>' +
-        '<div class="card-meta">' + secs.length + ' ' + plural(secs.length, 'секция','секции','секций') +
-          ' · ' + tiles + ' ' + plural(tiles, 'плитка','плитки','плиток') + ' · ' + date +
+        '<div class="card-meta">' + secs.length + ' ' + plural(secs.length, L('секция', 'section'),L('секции', 'sections'),L('секций', 'sections')) +
+          ' · ' + tiles + ' ' + plural(tiles, L('плитка', 'tile'),L('плитки', 'tiles'),L('плиток', 'tiles')) + ' · ' + date +
         '</div>' +
       '</div>';
     card.onclick = function(e) {
@@ -427,7 +452,7 @@ function hubPreview(secs) {
 
 function buildPreview(nodes, conns) {
   if (!nodes.length) {
-    return '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--t3);font-size:12px">Пустая схема</div>';
+    return L('<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--t3);font-size:12px">Пустая схема</div>', '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--t3);font-size:12px">Empty chart</div>');
   }
   const pad = 16;
   const minX = Math.min.apply(null, nodes.map(function(n){return n.x;}));
@@ -479,6 +504,7 @@ function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 function plural(n, a, b, c) {
+  if (STUDIO_LANG === 'en') return n === 1 ? a : c;
   const v = Math.abs(n) % 100;
   const v1 = v % 10;
   if (v > 10 && v < 20) return c;
@@ -489,13 +515,13 @@ function plural(n, a, b, c) {
 
 function createDiagram() {
   const id = newId();
-  if (!putDoc(id, 'chart', 'Без названия', {nodes: {}, conns: []})) return;
+  if (!putDoc(id, 'chart', L('Без названия', 'Untitled'), {nodes: {}, conns: []})) return;
   window.location.href = 'editor.html?id=' + id;
 }
 
 function createHub() {
   const id = newId();
-  if (!putDoc(id, 'hub', 'Новый хаб', {})) return;
+  if (!putDoc(id, 'hub', L('Новый хаб', 'New hub'), {})) return;
   window.location.href = 'hub.html?id=' + id;
 }
 
@@ -517,17 +543,17 @@ function confirmRename() {
   if (row && body) putDoc(renameId, row.kind, title, body);
   closeRename();
   loadAll();
-  toast('Переименовано');
+  toast(L('Переименовано', 'Renamed'));
 }
 
 function removeDoc(k, id) {
   const isHub = k === 'hubs';
   if (!confirm(isHub
-    ? 'Удалить хаб? Он есть только в этом браузере — восстановить можно будет лишь из файла.'
-    : 'Удалить схему? Она есть только в этом браузере — восстановить можно будет лишь из файла.')) return;
+    ? L('Удалить хаб? Он есть только в этом браузере — восстановить можно будет лишь из файла.', 'Delete this hub? It exists only in this browser — you could only restore it from a file.')
+    : L('Удалить схему? Она есть только в этом браузере — восстановить можно будет лишь из файла.', 'Delete this chart? It exists only in this browser — you could only restore it from a file.'))) return;
   dropDoc(id);
   loadAll();
-  toast(isHub ? 'Хаб удалён' : 'Схема удалена');
+  toast(isHub ? L('Хаб удалён', 'Hub deleted') : L('Схема удалена', 'Chart deleted'));
 }
 
 /* ═══ Файлы ══════════════════════════════════════════════ */
@@ -555,10 +581,10 @@ function download(name, text) {
 function exportOne(id) {
   const row = docIndex().filter(function(d){ return d.id === id; })[0];
   const body = docBody(id);
-  if (!row || !body) { toast('Документ не найден'); return; }
+  if (!row || !body) { toast(L('Документ не найден', 'Document not found')); return; }
   download(slug(row.title) + '.json', JSON.stringify(
     {studio: 1, kind: row.kind, id: row.id, title: row.title, updated: row.updated, doc: body}, null, 2));
-  toast('Файл сохранён');
+  toast(L('Файл сохранён', 'File saved'));
 }
 
 /* Все документы разом — это и есть резервная копия. */
@@ -567,10 +593,10 @@ function exportAll() {
     const body = docBody(row.id);
     return body ? {kind: row.kind, id: row.id, title: row.title, updated: row.updated, doc: body} : null;
   }).filter(Boolean);
-  if (!docs.length) { toast('Пока нечего сохранять'); return; }
+  if (!docs.length) { toast(L('Пока нечего сохранять', 'Nothing to save yet')); return; }
   const stamp = new Date().toISOString().slice(0, 10);
   download('studio-backup-' + stamp + '.json', JSON.stringify({studio: 1, docs: docs}, null, 2));
-  toast('Сохранено документов: ' + docs.length);
+  toast(L('Сохранено документов: ', 'Documents saved: ') + docs.length);
 }
 
 /* Принимает и одиночный документ, и полную резервную копию. */
@@ -579,10 +605,10 @@ function importFile(file) {
   rd.onload = function() {
     let data;
     try { data = JSON.parse(rd.result); }
-    catch (e) { toast('Файл не читается как JSON'); return; }
+    catch (e) { toast(L('Файл не читается как JSON', 'The file can\'t be read as JSON')); return; }
     const items = data && Array.isArray(data.docs) ? data.docs
                 : (data && data.doc ? [data] : null);
-    if (!items) { toast('Это не файл Studio'); return; }
+    if (!items) { toast(L('Это не файл Studio', 'This is not a Studio file')); return; }
 
     /* Тот же документ обновляем, только если файл новее — тогда
        повторный импорт одной и той же копии ничего не портит
@@ -594,7 +620,7 @@ function importFile(file) {
     items.forEach(function(it) {
       if (!it || !it.doc) return;
       const k = it.kind === 'hub' ? 'hub' : 'chart';
-      const title = it.title || 'Без названия';
+      const title = it.title || L('Без названия', 'Untitled');
       const prev = it.id ? known[it.id] : null;
 
       if (!prev) {
@@ -608,10 +634,10 @@ function importFile(file) {
 
     loadAll();
     const parts = [];
-    if (added) parts.push('добавлено ' + added);
-    if (updated) parts.push('обновлено ' + updated);
-    if (skipped) parts.push('без изменений ' + skipped);
-    toast(parts.length ? parts.join(', ') : 'Ничего не изменилось');
+    if (added) parts.push(L('добавлено ', 'added ') + added);
+    if (updated) parts.push(L('обновлено ', 'updated ') + updated);
+    if (skipped) parts.push(L('без изменений ', 'unchanged ') + skipped);
+    toast(parts.length ? parts.join(', ') : L('Ничего не изменилось', 'Nothing changed'));
   };
   rd.readAsText(file);
 }

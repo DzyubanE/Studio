@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="lang.js"></script>
 <title>Studio — схемы и хаб-страницы для внутренней документации</title>
 <meta name="description" content="Studio — два визуальных редактора для внутренней документации: организационные схемы (Charts) и хаб-страницы (Hubs). Данные хранятся в браузере, обмен — файлами, экспорт в HTML.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzM3MzBhMyIvPjxnIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii42Ij48cGF0aCBkPSJNMTMuNSA4LjVIMTdNOS41IDExLjVWMTMuNU0yMi41IDE4LjVWMjAuNU0xNSAyMy41SDE4LjUiLz48L2c+PHJlY3QgeD0iMTciIHk9IjYiIHdpZHRoPSI5IiBoZWlnaHQ9IjUiIHJ4PSIxLjYiIGZpbGw9IndoaXRlIi8+PHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjcuNSIgaGVpZ2h0PSI1IiByeD0iMS42IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjkyIi8+PHJlY3QgeD0iNiIgeT0iMTMuNSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjUiIHJ4PSIxLjYiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuODUiLz48cmVjdCB4PSIxOC41IiB5PSIyMSIgd2lkdGg9IjcuNSIgaGVpZ2h0PSI1IiByeD0iMS42IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iLjkyIi8+PHJlY3QgeD0iNiIgeT0iMjEiIHdpZHRoPSI5IiBoZWlnaHQ9IjUiIHJ4PSIxLjYiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuNzgiLz48L3N2Zz4=">
@@ -238,6 +239,7 @@ html,body{font-family:'Geist',system-ui,sans-serif;background:var(--bg);color:va
     </a>
     <div class="nav-links">
       <a class="nav-link" href="https://github.com/DzyubanE/studio" target="_blank">GitHub</a>
+      <span id="lang-slot"></span>
       <a class="cta" href="dashboard.html">
         Открыть
         <svg viewBox="0 0 13 13"><path d="M3 6.5h7M7 3l3.5 3.5L7 10"/></svg>
@@ -542,6 +544,71 @@ document.getElementById("preview-tabs").addEventListener("click",function(e){
   document.getElementById("pv-charts").toggleAttribute("hidden", which!=="charts");
   document.getElementById("pv-hubs").toggleAttribute("hidden", which!=="hubs");
 });
+</script>
+<script>
+/* ── English version of the landing (see lang.js) ── */
+STUDIO_I18N.apply({
+  'Studio — схемы и хаб-страницы для внутренней документации': 'Studio — org charts and hub pages for internal docs',
+  'Studio — два визуальных редактора для внутренней документации: организационные схемы (Charts) и хаб-страницы (Hubs). Данные хранятся в браузере, обмен — файлами, экспорт в HTML.':
+    'Studio — two visual editors for internal documentation: org charts (Charts) and hub pages (Hubs). Data stays in the browser, sharing goes through files, export to HTML.',
+  'Открыть': 'Open',
+  'Бесплатно · открытый исходный код': 'Free · open source',
+  'Внутренние страницы': 'Internal pages',
+  'которые приятно показать': 'worth showing off',
+  'Studio — два визуальных редактора для внутренней документации: организационные схемы и хаб-страницы. Данные остаются в вашем браузере, обмен — файлами, выгрузка — готовым HTML в Confluence.':
+    'Studio is two visual editors for internal documentation: org charts and hub pages. Your data stays in your browser, you share it as files, and you publish it to Confluence as ready-made HTML.',
+  'Открыть Studio': 'Open Studio',
+  'Управление': 'Management',
+  'Технологии': 'Technology',
+  'Маркетинг': 'Marketing',
+  'Команда': 'Team',
+  'НАЗВАНИЕ РАЗДЕЛА': 'DEPARTMENT NAME',
+  'Хаб': 'Department',
+  'раздела': 'hub',
+  'Материалы': 'Materials',
+  'СТАТЬЯ': 'ARTICLE',
+  'СПИСОК': 'LIST',
+  'ТАБЛИЦА': 'TABLE',
+  'Контакты': 'Contacts',
+  'Организационные схемы': 'Org charts',
+  'Бесконечный холст, перетаскивание блоков и связи между ними. К каждому блоку — обязанности, фото сотрудников и их ID в мессенджерах.':
+    'An infinite canvas, drag-and-drop blocks and links between them. Every block holds responsibilities, staff photos and their messenger IDs.',
+  'Drag-and-drop редактор': 'Drag-and-drop editor',
+  'Обмен файлами без сервера': 'File sharing, no server',
+  'Экспорт автономного HTML': 'Standalone HTML export',
+  'Создать схему': 'Create a chart',
+  'Хаб-страницы': 'Hub pages',
+  'Страницы-агрегаторы разделов: секции с плитками, бейджи типов контента, блоки чатов, поиск по разделу и блоки контактов. Собираются мышью, выгружаются готовой страницей по дизайн-системе.':
+    'Landing pages for a team or department: tile sections, content-type badges, chat blocks, section search and contact blocks. Built with the mouse, exported as a finished page that follows the design system.',
+  'Живое превью и светлая/тёмная тема': 'Live preview, light and dark theme',
+  'Свои цвета, бейджи и иконки': 'Your own colors, badges and icons',
+  'Импорт существующей страницы из HTML': 'Import an existing page from HTML',
+  'Собрать хаб': 'Build a hub',
+  'Возможности': 'Features',
+  'Всё что нужно команде': 'Everything a team needs',
+  'От визуальных редакторов до выгрузки в файлы и готовый HTML': 'From visual editors to file export and ready-made HTML',
+  'Перетаскивайте блоки, рисуйте связи между ними, выравнивайте группы — всё прямо в браузере на бесконечном холсте.':
+    'Drag blocks, draw links between them, align groups — all right in the browser on an infinite canvas.',
+  'Данные только у вас': 'Your data stays yours',
+  'Ни аккаунтов, ни сервера: документы лежат в вашем браузере и никуда не отправляются. Автосохранение — через секунду после правки.':
+    'No accounts, no server: documents live in your browser and are never sent anywhere. Autosave kicks in a second after each edit.',
+  'Обмен файлами': 'Share as files',
+  'Выгрузите схему или хаб в JSON и передайте коллеге любым способом. Резервная копия всех документов — одним файлом.':
+    'Export a chart or hub to JSON and hand it to a colleague any way you like. A backup of all documents is a single file.',
+  'Карточки сотрудников': 'Employee cards',
+  'К каждому блоку — описание обязанностей, фото сотрудников и их ID в корпоративных мессенджерах.':
+    'Every block gets a list of responsibilities, staff photos and their IDs in corporate messengers.',
+  'Экспорт в HTML': 'Export to HTML',
+  'Скачайте автономный HTML-файл и вставьте схему или хаб в Confluence, Notion или любую внутреннюю вики компании.':
+    'Download a standalone HTML file and embed the chart or hub in Confluence, Notion or any internal company wiki.',
+  'Своя библиотека': 'Your own library',
+  'В хабах — собственные цвета секций, бейджи типов контента и иконки. Библиотека живёт внутри страницы и уезжает вместе с экспортом.':
+    'Hubs have their own section colors, content-type badges and icons. The library lives inside the page and travels with the export.',
+  'Готовы начать?': 'Ready to start?',
+  'Ничего не нужно настраивать — откройте и соберите первую схему или хаб за минуту':
+    'Nothing to set up — open it and build your first chart or hub in a minute'
+});
+document.getElementById('lang-slot').replaceWith(STUDIO_I18N.switcher());
 </script>
 </body>
 </html>
