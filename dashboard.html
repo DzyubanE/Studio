@@ -504,7 +504,7 @@ function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 function plural(n, a, b, c) {
-  if (STUDIO_LANG === 'en') return n === 1 ? a : c;
+  if (STUDIO_LANG !== 'ru') return STUDIO_I18N.plural(n, [a, b, c]);
   const v = Math.abs(n) % 100;
   const v1 = v % 10;
   if (v > 10 && v < 20) return c;

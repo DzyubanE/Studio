@@ -1,42 +1,86 @@
 /* Studio · Copyright (C) 2026 · AGPL v3.0 · https://github.com/DzyubanE/studio/blob/main/LICENSE */
-/* ═══ Interface language: English / Russian ═══════════════════════
+/* ═══ Interface language ══════════════════════════════════════════
    Loaded in <head> of every Studio page, before the page's own code.
 
-   Choice order: ?lang=en|ru in the address (remembered, so a link
-   can open Studio in the right language) → the language picked
-   earlier → the browser's language (Russian for ru-*, otherwise
-   English).
+   Languages: English, Russian, Spanish, French, Arabic (right to left).
+
+   Choice order: ?lang=xx in the address (remembered, so a link can
+   open Studio in the right language) → the language picked earlier
+   → the browser's language → English.
 
    In code a string is written as a pair: L('Сохранено', 'Saved').
-   Static markup stays in Russian and is translated once on load by
-   STUDIO_I18N.apply(dictionary) — only the page's own markup, never
-   user content, which is rendered later.
+   Russian and English live right in the code; other languages are
+   packs in i18n/xx.js keyed by the English string. A string missing
+   from a pack falls back to English.
 
-   Exported pages (hub, chart) carry the same tiny L() inline, with
-   the language baked in at the moment of export: STUDIO_I18N.inline(). */
+   Static markup stays in Russian and is translated once on load by
+   STUDIO_I18N.apply(dictionary ru → en) — only the page's own markup,
+   never user content, which is rendered later.
+
+   Exported pages (hub, chart) carry a tiny L() inline with only the
+   strings their scripts need: STUDIO_I18N.inline(lang, code). */
 (function () {
   var KEY = 'studio-lang';
+  var LANGS = ['en', 'ru', 'es', 'fr', 'ar'];
+  var NAMES = { en: 'English', ru: 'Русский', es: 'Español', fr: 'Français', ar: 'العربية' };
+  var RTL = { ar: 1 };
+  var packs = window.STUDIO_PACKS = window.STUDIO_PACKS || {};
+
+  function known(l) { return LANGS.indexOf(l) >= 0; }
 
   function pick() {
     try {
-      var q = (location.search.match(/[?&]lang=(en|ru)\b/) || [])[1];
-      if (q) { localStorage.setItem(KEY, q); return q; }
+      var q = (location.search.match(/[?&]lang=([a-z]{2})\b/) || [])[1];
+      if (known(q)) { localStorage.setItem(KEY, q); return q; }
       var s = localStorage.getItem(KEY);
-      if (s === 'en' || s === 'ru') return s;
+      if (known(s)) return s;
     } catch (e) {}
-    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-    return /^ru\b/i.test(nav) ? 'ru' : 'en';
+    var list = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) {
+      var p = String(list[i] || '').slice(0, 2).toLowerCase();
+      if (known(p)) return p;
+    }
+    return 'en';
   }
 
-  var lang = pick();
+  var lang = pick();     /* the interface language */
+  var cur = lang;        /* the language L() answers in right now */
+
+  /* lang.js sits next to the pages; packs sit in i18n/ beside it */
+  var me = document.currentScript && document.currentScript.src;
+  var base = me ? me.replace(/[^\/]*$/, '') : '';
+  function packUrl(l) { return base + 'i18n/' + l + '.js'; }
+
+  if (lang !== 'ru' && lang !== 'en' && !packs[lang]) {
+    /* synchronous on purpose: the page's code must see the pack */
+    document.write('<script src="' + packUrl(lang) + '"><\/script>');
+  }
+
   window.STUDIO_LANG = lang;
   document.documentElement.lang = lang;
+  document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
+
+  function fromEn(en, l) {
+    var p = packs[l];
+    var v = p && Object.prototype.hasOwnProperty.call(p, en) ? p[en] : null;
+    return v == null ? en : v;
+  }
 
   /* L('по-русски', 'in English') */
-  window.L = function (ru, en) { return lang === 'en' ? en : ru; };
+  window.L = function (ru, en) {
+    return cur === 'ru' ? ru : cur === 'en' ? en : fromEn(en, cur);
+  };
+
+  /* One/other plural for every language but Russian, which keeps its
+     three forms. f = [one, few, many] in the current language. */
+  function plural(n, f) {
+    if (cur !== 'ru') return (cur === 'fr' ? n < 2 : n === 1) ? f[0] : f[2];
+    var a = n % 10, b = n % 100;
+    return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2];
+  }
 
   var ATTRS = ['title', 'placeholder', 'aria-label', 'data-tip', 'alt'];
-  var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, TEMPLATE: 1 };
+  var SKIP = { TEXTAREA: 1, TEMPLATE: 1 };
   var CYR = /[А-Яа-яЁё]/;
 
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
@@ -44,16 +88,16 @@
   /* Translates the static markup under root by a { russian: english }
      dictionary. Text is matched whole, whitespace-insensitive; the
      surrounding spaces of a text node are kept. An element with
-     data-en gets its innerHTML from that attribute instead — for
-     paragraphs with inline markup inside. */
+     data-en gets its innerHTML from that attribute instead (through
+     the pack for other languages) — for paragraphs with inline markup. */
   function apply(dict, root) {
-    if (lang !== 'en') return;
+    if (cur === 'ru') return;
     root = root || document.body;
     var miss = [];
     function tr(s) {
       var k = norm(s);
       if (!k || !CYR.test(k)) return null;
-      if (Object.prototype.hasOwnProperty.call(dict, k)) return dict[k];
+      if (Object.prototype.hasOwnProperty.call(dict, k)) return cur === 'en' ? dict[k] : fromEn(dict[k], cur);
       miss.push(k);
       return null;
     }
@@ -67,7 +111,12 @@
         return;
       }
       if (el.nodeType !== 1 || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
-      if (el.hasAttribute('data-en')) { el.innerHTML = el.getAttribute('data-en'); el.removeAttribute('data-en'); return; }
+      if (el.hasAttribute('data-en')) {
+        var en = el.getAttribute('data-en');
+        el.innerHTML = cur === 'en' ? en : fromEn(en, cur);
+        el.removeAttribute('data-en');
+        return;
+      }
       for (var i = 0; i < ATTRS.length; i++) {
         var a = el.getAttribute(ATTRS[i]);
         if (a) { var t = tr(a); if (t != null) el.setAttribute(ATTRS[i], t); }
@@ -87,13 +136,32 @@
   }
 
   function set(next) {
+    if (!known(next)) return;
     try { localStorage.setItem(KEY, next); } catch (e) {}
     /* drop ?lang= from the address, or it would win over the new choice */
-    var u = location.href.replace(/([?&])lang=(en|ru)(&|(?=#)|$)/, '$1').replace(/[?&](?=#|$)/, '');
+    var u = location.href.replace(/([?&])lang=[a-z]{2}(&|(?=#)|$)/, '$1').replace(/[?&](?=#|$)/, '');
     if (u !== location.href) location.replace(u); else location.reload();
   }
 
-  /* EN | RU toggle. Switching reloads the page: every string is
+  /* Loads a pack when it isn't here yet (a hub page in a language
+     other than the interface's). cb runs once it's ready. */
+  function need(l, cb) {
+    if (l === 'ru' || l === 'en' || packs[l] || !known(l)) { cb(); return; }
+    var s = document.createElement('script');
+    s.src = packUrl(l);
+    s.onload = s.onerror = function () { cb(); };
+    document.head.appendChild(s);
+  }
+
+  /* Runs fn with L() answering in language l (strings the pack
+     doesn't have, or a pack that isn't loaded, fall back to English). */
+  function as(l, fn) {
+    var was = cur;
+    cur = known(l) ? l : was;
+    try { return fn(); } finally { cur = was; }
+  }
+
+  /* Language picker. Switching reloads the page: every string is
      computed at render time, so a fresh load is the honest way. */
   var cssDone = false;
   function switcher() {
@@ -101,36 +169,58 @@
       cssDone = true;
       var st = document.createElement('style');
       st.textContent =
-        '.lang-switch{display:inline-flex;gap:2px;padding:2px;border-radius:8px;border:1px solid var(--b1,rgba(0,0,0,.08));background:var(--bg,transparent);flex-shrink:0}' +
-        '.lang-switch button{font:600 11px/1 inherit;font-family:inherit;letter-spacing:.04em;padding:5px 8px;border:0;border-radius:6px;background:transparent;color:var(--t2,#666);cursor:pointer}' +
-        '.lang-switch button:hover{color:var(--t1,#111)}' +
-        '.lang-switch button.on{background:var(--accent,#3730a3);color:#fff;cursor:default}';
+        '.lang-switch{position:relative;display:inline-flex;flex-shrink:0}' +
+        '.lang-switch select{appearance:none;-webkit-appearance:none;font:600 12px/1 inherit;font-family:inherit;' +
+        'padding:7px 26px 7px 10px;border-radius:8px;border:1px solid var(--b2,rgba(0,0,0,.13));' +
+        'background:var(--surface,#fff);color:var(--t1,#111);cursor:pointer}' +
+        '[dir=rtl] .lang-switch select{padding:7px 10px 7px 26px}' +
+        '.lang-switch svg{position:absolute;inset-inline-end:9px;top:50%;width:9px;height:9px;margin-top:-4.5px;pointer-events:none;' +
+        'fill:none;stroke:var(--t2,#666);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}';
       document.head.appendChild(st);
     }
-    var box = document.createElement('div');
+    var box = document.createElement('label');
     box.className = 'lang-switch';
-    box.setAttribute('role', 'group');
-    box.setAttribute('aria-label', lang === 'en' ? 'Interface language' : 'Язык интерфейса');
-    [['en', 'EN', 'English'], ['ru', 'RU', 'Русский']].forEach(function (o) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = o[1];
-      b.title = o[2];
-      b.setAttribute('lang', o[0]);
-      if (o[0] === lang) { b.className = 'on'; b.setAttribute('aria-pressed', 'true'); }
-      else b.setAttribute('aria-pressed', 'false');
-      b.onclick = function () { if (o[0] !== lang) set(o[0]); };
-      box.appendChild(b);
+    var sel = document.createElement('select');
+    sel.setAttribute('aria-label', window.L('Язык интерфейса', 'Interface language'));
+    LANGS.forEach(function (l) {
+      var o = document.createElement('option');
+      o.value = l;
+      o.textContent = NAMES[l];
+      o.lang = l;
+      if (l === lang) o.selected = true;
+      sel.appendChild(o);
     });
+    sel.onchange = function () { set(sel.value); };
+    box.appendChild(sel);
+    box.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg>');
     return box;
   }
 
-  /* The same L() for an exported, self-contained page: the language
-     is fixed at the moment of export. */
-  function inline() {
-    return 'var STUDIO_LANG=' + JSON.stringify(lang) + ';' +
-      'function L(ru,en){return STUDIO_LANG==="en"?en:ru;}';
+  /* The same L() for an exported, self-contained page in language l.
+     Only the pack entries whose English text occurs in code go along. */
+  function inline(l, code) {
+    l = known(l) ? l : lang;
+    var sub = {};
+    var p = packs[l];
+    if (p && l !== 'ru' && l !== 'en') {
+      code = String(code || '');
+      Object.keys(p).forEach(function (en) {
+        var forms = [en,
+          en.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/'/g, "\\'"),
+          en.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/"/g, '\\"')];
+        for (var i = 0; i < forms.length; i++) if (code.indexOf(forms[i]) >= 0) { sub[en] = p[en]; break; }
+      });
+    }
+    return 'var STUDIO_LANG=' + JSON.stringify(l) + ';' +
+      'var STUDIO_PACK=' + JSON.stringify(sub).replace(/</g, '\\u003c') + ';' +
+      'function L(ru,en){if(STUDIO_LANG==="ru")return ru;if(STUDIO_LANG==="en")return en;' +
+      'var v=STUDIO_PACK[en];return v==null?en:v;}';
   }
 
-  window.STUDIO_I18N = { lang: lang, apply: apply, set: set, switcher: switcher, inline: inline };
+  window.STUDIO_I18N = {
+    lang: lang, langs: LANGS, names: NAMES, rtl: function (l) { return !!RTL[l || cur]; },
+    apply: apply, set: set, need: need, as: as, plural: plural,
+    current: function () { return cur; },
+    switcher: switcher, inline: inline
+  };
 })();

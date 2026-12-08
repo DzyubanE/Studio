@@ -1360,7 +1360,7 @@ function chartDocsKit(){
     var c = tcolor(t, dark);
     return '<span class="cd-ic" style="color:' + c + ';background:' + ha(c, dark ? .16 : .13) + '"><svg viewBox="0 0 13 13" aria-hidden="true">' + TYPES[ty(t)].ic + '</svg></span>';
   }
-  function plural(n, f){ if (typeof STUDIO_LANG !== 'undefined' && STUDIO_LANG === 'en') return n === 1 ? f[0] : f[2]; var a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2]; }
+  function plural(n, f){ var lg = window.STUDIO_I18N ? STUDIO_I18N.current() : window.STUDIO_LANG; if (lg && lg !== 'ru') return (lg === 'fr' ? n < 2 : n === 1) ? f[0] : f[2]; var a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2]; }
   function docWord(n){ return n + ' ' + plural(n, [L('документ', 'document'),L('документа', 'documents'),L('документов', 'documents')]); }
   function docsOf(x){ return x && Array.isArray(x.docs) ? x.docs.filter(function(d){ return d && typeof d === 'object'; }) : []; }
   function title(d){ return String(d.title || '').trim() || L('Без названия', 'Untitled'); }
@@ -1468,10 +1468,10 @@ function chartDocsKit(){
     return best ? best.x : 0;
   }
   function midPt(pts){
-    var L = [0], i, half;
-    for (i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
-    half = L[L.length - 1] / 2;
-    for (i = 1; i < pts.length; i++) if (L[i] >= half) return pts[i];
+    var acc = [0], i, half;
+    for (i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+    half = acc[acc.length - 1] / 2;
+    for (i = 1; i < pts.length; i++) if (acc[i] >= half) return pts[i];
     return pts[0] || { x:0, y:0 };
   }
 
@@ -1933,7 +1933,7 @@ function downloadExp(){
 
 
 function buildExport(avatarMode){
-  const ns=Object.values(nodes);if(!ns.length)returnL('<!-- нет карточек -->', '<!-- no cards -->');
+  const ns=Object.values(nodes);if(!ns.length)return L('<!-- нет карточек -->', '<!-- no cards -->');
   const title=document.getElementById('chart-title').value||'Org Chart';
   const padX=40, padTop=16, padBottom=40;
   /* Размеры берём измеренные: карточка группы шире обычной, а блок
@@ -1969,8 +1969,8 @@ function buildExport(avatarMode){
   const SETTINGS_J=jsonIn(chartSettings||{});
   const REDDY=REDDY_ICON;
 
-return `<!DOCTYPE html>
-<html lang="${STUDIO_LANG}">
+const page = `<!DOCTYPE html>
+<html lang="${STUDIO_LANG}" dir="${STUDIO_I18N.rtl() ? 'rtl' : 'ltr'}">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
@@ -2067,7 +2067,7 @@ html,body{height:100%;font-family:'Geist',system-ui,sans-serif;background:var(--
 </div>
 </div>
 <script>
-${STUDIO_I18N.inline()}
+/*STUDIO_L*/
 var NODES=${NODES_J};var CONNS=${CONNS_J};var SETTINGS=${SETTINGS_J};
 ${chartDocsKit.toString()}
 var DK=chartDocsKit();
@@ -2286,6 +2286,7 @@ window.addEventListener('load',function(){
 });
 <\/script>
 </body></html>`;
+  return page.replace('/*STUDIO_L*/', function(){ return STUDIO_I18N.inline(STUDIO_LANG, page); });
 }
 
 // ═══════════════════════════ IMPORT ═════════════════════════
