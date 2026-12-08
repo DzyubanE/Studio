@@ -61,25 +61,53 @@
      Manrope and Unbounded, no font-family in the pages changes.
      Readex Pro sits next to Geist and Manrope (same height, same plain
      geometry); Alexandria, wide and dense, next to Unbounded headings. */
-  var AR_RANGE = 'U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200D,U+FB50-FDFF,U+FE70-FEFC';
-  var AR_FACES = [
-    ['Geist', 'readexpro/v27/SLXYc1bJ7HE5YDoGPuzj_dh8uc7wUy8ZQQyX2Iw1ZEzMhQ.woff2'],
-    ['Geist Mono', 'readexpro/v27/SLXYc1bJ7HE5YDoGPuzj_dh8uc7wUy8ZQQyX2Iw1ZEzMhQ.woff2'],
-    ['Manrope', 'readexpro/v27/SLXYc1bJ7HE5YDoGPuzj_dh8uc7wUy8ZQQyX2Iw1ZEzMhQ.woff2'],
-    ['Unbounded', 'alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA4M5.woff2']
-  ];
-  function fontCss(l) {
-    if (l !== 'ar') return '';
-    return AR_FACES.map(function (f) {
-      return "@font-face{font-family:'" + f[0] + "';font-style:normal;font-weight:100 900;font-display:swap;" +
-        "src:url(https://fonts.gstatic.com/s/" + f[1] + ") format('woff2');unicode-range:" + AR_RANGE + "}";
-    }).join('');
+  /* Arabic pages. Self-contained: runs here and is copied as is into exported pages.
+     Chrome joins faces of one family across unicode-range only when their
+     weights match exactly, so the Arabic faces copy the weights of the
+     page's own Google Fonts links (and run again once the page is parsed,
+     for links that come after this script). */
+  function arFonts() {
+    var R = 'U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200D,U+FB50-FDFF,U+FE70-FEFC';
+    var RX = 'readexpro/v27/SLXYc1bJ7HE5YDoGPuzj_dh8uc7wUy8ZQQyX2Iw1ZEzMhQ.woff2';
+    var F = { 'Geist': RX, 'Geist Mono': RX, 'Manrope': RX,
+      'Unbounded': 'alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA4M5.woff2' };
+    var done = {};
+    function run() {
+      /* Fields take their direction from what is typed in them: URLs,
+         @handles, times and numbers run left to right, Arabic right to
+         left. Arabic has no italics: the pages' slanted text stands upright. */
+      var css = done[''] ? '' : 'input,textarea,input::placeholder,textarea::placeholder{unicode-bidi:plaintext}' +
+        '*{font-style:normal!important}', ls = document.querySelectorAll('link[href*="fonts.googleapis.com/css"]');
+      for (var i = 0; i < ls.length; i++) {
+        var fams = (ls[i].getAttribute('href') || '').match(/family=[^&]+/g) || [];
+        for (var j = 0; j < fams.length; j++) {
+          var m = decodeURIComponent(fams[j].slice(7)).replace(/\+/g, ' ').match(/^([^:]+)(?::.*@(.+))?$/);
+          if (!m || !F[m[1]]) continue;
+          var ws = (m[2] || '400').split(';');
+          for (var k = 0; k < ws.length; k++) {
+            var w = ws[k].split(',').pop().replace('..', ' ');
+            if (done[m[1] + w]) continue;
+            done[m[1] + w] = 1;
+            css += "@font-face{font-family:'" + m[1] + "';font-style:normal;font-weight:" + w +
+              ";font-display:swap;src:url(https://fonts.gstatic.com/s/" + F[m[1]] +
+              ") format('woff2');unicode-range:" + R + '}';
+          }
+        }
+      }
+      done[''] = 1;
+      if (!css) return;
+      var st = document.createElement('style');
+      st.textContent = css;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    run();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   }
 
   window.STUDIO_LANG = lang;
   document.documentElement.lang = lang;
   document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
-  if (fontCss(lang)) document.write('<style>' + fontCss(lang) + '</style>');
+  if (lang === 'ar') arFonts();
 
   function fromEn(en, l) {
     var p = packs[l];
@@ -236,14 +264,13 @@
       'var STUDIO_PACK=' + JSON.stringify(sub).replace(/</g, '\\u003c') + ';' +
       'function L(ru,en){if(STUDIO_LANG==="ru")return ru;if(STUDIO_LANG==="en")return en;' +
       'var v=STUDIO_PACK[en];return v==null?en:v;}' +
-      (fontCss(l) ? '(function(){var s=document.createElement("style");s.textContent=' +
-        JSON.stringify(fontCss(l)) + ';document.head.appendChild(s);})();' : '');
+      (l === 'ar' ? '(' + arFonts + ')();' : '');
   }
 
   window.STUDIO_I18N = {
     lang: lang, langs: LANGS, names: NAMES, rtl: function (l) { return !!RTL[l || cur]; },
     apply: apply, set: set, need: need, as: as, plural: plural,
     current: function () { return cur; },
-    switcher: switcher, inline: inline, fontCss: fontCss
+    switcher: switcher, inline: inline
   };
 })();

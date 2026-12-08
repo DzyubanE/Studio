@@ -722,7 +722,7 @@ function renderNode(id) {
   const deptColor = light ? 'rgba(0,0,0,.62)' : 'rgba(255,255,255,.7)';
   const arrBg = light ? 'rgba(0,0,0,.1)' : 'rgba(255,255,255,.2)';
   const arrStroke = light ? '#1a1a1a' : '#fff';
-  const subtitle = isGroup ? esc(d.dept) : (esc(d.dept) + ' · ' + esc(d.sched));
+  const subtitle = isGroup ? esc(d.dept) : (esc(d.dept) + ' · <bdi>' + esc(d.sched) + '</bdi>');
   const subHtml = subtitle.trim() ? `<div class="on-dept" style="color:${deptColor}">${subtitle}</div>` : '';
   /* Группа без описания и без документов на странице не раскрывается —
      стрелку не рисуем. */
@@ -2181,7 +2181,7 @@ function init(){
     var deptColor=light?'rgba(0,0,0,.62)':'rgba(255,255,255,.7)';
     var arrBg=light?'rgba(0,0,0,.1)':'rgba(255,255,255,.2)';
     var arrStroke=light?'#1a1a1a':'#fff';
-    var subtitle=isGroup?esc(d.dept||''):(esc(d.dept||'')+' \u00b7 '+esc(d.sched||''));
+    var subtitle=isGroup?esc(d.dept||''):(esc(d.dept||'')+' \u00b7 <bdi>'+esc(d.sched||'')+'</bdi>');
     var subHtml=subtitle.trim()?'<div class="on-dept" style="color:'+deptColor+'">'+subtitle+'</div>':'';
     /* Группа без описания и без документов раскрывать нечем — она просто шапка. */
     var nDocs=DK.docsOf(d).length;
@@ -2205,7 +2205,7 @@ function openNode(id){
   document.getElementById('dp-role').textContent=d.role;
   document.getElementById('dp-dept').textContent=d.dept;
   document.getElementById('dp-sd').style.background=d.color;
-  document.getElementById('dp-st').textContent=L('График ','Hours ')+d.sched;
+  document.getElementById('dp-st').innerHTML=esc(L('График ','Hours '))+'<bdi>'+esc(d.sched||'')+'</bdi>';
   document.getElementById('dp-sched-box').style.display=d.kind==='group'?'none':'inline-flex';
   DK.close();
   var docs=DK.docsOf(d),dark=window.matchMedia('(prefers-color-scheme:dark)').matches;
@@ -2227,7 +2227,7 @@ function openNode(id){
     document.getElementById('dp-emps').innerHTML=(d.emps===null||d.emps===undefined)?'':(!d.emps.length)?L('<div class="dp-none">Список уточняется</div>','<div class="dp-none">List to be confirmed</div>'):d.emps.slice().sort(function(a,b){return(a.name||'').localeCompare(b.name||'','ru');}).map(function(e){
       var ini=(e.name||'').split(' ').map(function(w){return w[0]||'';}).join('').slice(0,2).toUpperCase();
       var avHtml=e.avatar?'<img src="'+esc(e.avatar)+'" alt="">':ini;
-      var reddyHtml=e.reddy?'<div class="dp-eid"><img class="reddy-ic" src="'+REDDY_IC+'" alt="Reddy">'+esc(e.reddy)+'</div>':'';
+      var reddyHtml=e.reddy?'<div class="dp-eid"><img class="reddy-ic" src="'+REDDY_IC+'" alt="Reddy"><bdi>'+esc(e.reddy)+'</bdi></div>':'';
       return'<div class="dp-emp"><div class="dp-av" style="background:'+ha(d.color,.13)+';color:'+esc(d.color)+'">'+avHtml+'</div><div><div class="dp-en">'+esc(e.name||'')+'</div>'+reddyHtml+'</div></div>';
     }).join('');
   }

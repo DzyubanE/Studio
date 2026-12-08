@@ -4375,7 +4375,7 @@ function chartDocsKit(){
                 var ini = (e.name || '').split(' ').map(function(w){ return w[0] || ''; }).join('').slice(0, 2).toUpperCase();
                 var avHtml = e.avatar ? '<img src="' + esc(e.avatar) + '" alt="">' : ini;
                 var reddyHtml = e.reddy
-                  ? '<div class="cw-eid"><img class="cw-reddy-ic" src="' + REDDY_IC + '" alt="Reddy">' + esc(e.reddy) + '</div>' : '';
+                  ? '<div class="cw-eid"><img class="cw-reddy-ic" src="' + REDDY_IC + '" alt="Reddy"><bdi>' + esc(e.reddy) + '</bdi></div>' : '';
                 return '<div class="cw-emp"><div class="cw-av" style="background:' + ha(d.color, .13) + ';color:' + esc(d.color) + '">' + avHtml + '</div>' +
                   '<div><div class="cw-en">' + esc(e.name || '') + '</div>' + reddyHtml + '</div></div>';
               }).join('');
@@ -5627,7 +5627,7 @@ function personHtml(p, hi, editing, directory){
       h += '                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="' + cfg.path + '"/></svg>\n';
       h += '              </div>\n';
     }
-    h += '              <span class="contact-handle text-[11px] text-[#0052CC] font-medium">' + esc(p.handle) + '</span>\n';
+    h += '              <span class="contact-handle text-[11px] text-[#0052CC] font-medium"><bdi>' + esc(p.handle) + '</bdi></span>\n';
     h += '              <button onclick="copyHandle(this)" class="copy-btn ml-1 p-0.5 hover:bg-blue-50 rounded transition-colors" title="' + att(cfg.title) + '"><svg class="w-3.5 h-3.5 text-[#0052CC]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2M8 5a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2M8 5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2m0 0h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg></button>\n';
     h += '            </div>\n';
   }
@@ -6078,7 +6078,7 @@ function heroStatsHtml(m){
   var h = '     <div class="hero-stats-row">\n';
   stats.forEach(function(s, i){
     if (i) h += '       <div class="hero-meta-sep"></div>\n';
-    h += '       <div class="hero-stat"><span class="hero-stat-num">' + esc(s.num) +
+    h += '       <div class="hero-stat"><span class="hero-stat-num"><bdi>' + esc(s.num) + '</bdi>' +
          '</span><span class="hero-stat-label">' + esc(s.label) + '</span></div>\n';
   });
   return h + '     </div>\n';

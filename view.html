@@ -752,7 +752,7 @@ function init() {
     const deptColor = light ? 'rgba(0,0,0,.62)' : 'rgba(255,255,255,.7)';
     const arrBg = light ? 'rgba(0,0,0,.1)' : 'rgba(255,255,255,.2)';
     const arrStroke = light ? '#1a1a1a' : '#fff';
-    const subtitle = isGroup ? esc(d.dept || '') : (esc(d.dept || '') + ' \u00B7 ' + esc(d.sched || ''));
+    const subtitle = isGroup ? esc(d.dept || '') : (esc(d.dept || '') + ' \u00B7 <bdi>' + esc(d.sched || '') + '</bdi>');
     const subHtml = subtitle.trim() ? '<div class="on-dept" style="color:' + deptColor + '">' + subtitle + '</div>' : '';
     /* Группа без описания и без документов раскрывать нечем — она просто шапка. */
     const nDocs = DK.docsOf(d).length;
@@ -820,7 +820,7 @@ function openNode(id) {
   document.getElementById('dp-role').textContent = d.role;
   document.getElementById('dp-dept').textContent = d.dept;
   document.getElementById('dp-sd').style.background = d.color;
-  document.getElementById('dp-st').textContent = L('График ', 'Hours ') + d.sched;
+  document.getElementById('dp-st').innerHTML = esc(L('График ', 'Hours ')) + '<bdi>' + esc(d.sched || '') + '</bdi>';
   document.getElementById('dp-sched-box').style.display = d.kind === 'group' ? 'none' : 'inline-flex';
 
   const empSlb = document.getElementById('dp-slb-emps');
@@ -866,7 +866,7 @@ function openNode(id) {
       : d.emps.slice().sort(function(a, b){ return (a.name || '').localeCompare(b.name || '', 'ru'); }).map(function(e) {
           const ini = (e.name || '').split(' ').map(function(w){ return w[0] || ''; }).join('').slice(0,2).toUpperCase();
           const avHtml = e.avatar ? '<img src="' + esc(e.avatar) + '" alt="">' : ini;
-          const reddyHtml = e.reddy ? '<div class="dp-eid"><img class="reddy-ic" src="' + REDDY + '" alt="Reddy">' + esc(e.reddy) + '</div>' : '';
+          const reddyHtml = e.reddy ? '<div class="dp-eid"><img class="reddy-ic" src="' + REDDY + '" alt="Reddy"><bdi>' + esc(e.reddy) + '</bdi></div>' : '';
           return '<div class="dp-emp"><div class="dp-av" style="background:' + ha(d.color, .13) + ';color:' + esc(d.color) + '">' + avHtml + '</div>' +
                  '<div><div class="dp-en">' + esc(e.name || '') + '</div>' + reddyHtml + '</div></div>';
         }).join('');
