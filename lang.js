@@ -75,9 +75,10 @@
     function run() {
       /* Fields take their direction from what is typed in them: URLs,
          @handles, times and numbers run left to right, Arabic right to
-         left. Arabic has no italics: the pages' slanted text stands upright. */
+         left. Arabic has no italics and no letter-spacing (it breaks the joins
+         of a cursive script): slanted and spaced-out text is set plainly. */
       var css = done[''] ? '' : 'input,textarea,input::placeholder,textarea::placeholder{unicode-bidi:plaintext}' +
-        '*{font-style:normal!important}', ls = document.querySelectorAll('link[href*="fonts.googleapis.com/css"]');
+        '*{font-style:normal!important;letter-spacing:normal!important}', ls = document.querySelectorAll('link[href*="fonts.googleapis.com/css"]');
       for (var i = 0; i < ls.length; i++) {
         var fams = (ls[i].getAttribute('href') || '').match(/family=[^&]+/g) || [];
         for (var j = 0; j < fams.length; j++) {
