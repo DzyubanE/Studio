@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Пройдите маршрут первой недели в Службе городских проектов. Получите доступы, разберите проект и проведите встречу с наставником.">
+  <title>Маршрут адаптации</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f7f7f2;
+      --paper: #fff;
+      --ink: #252f2a;
+      --muted: #555f56;
+      --accent: #2f614c;
+      --tint: #eaf2ec;
+      --line: #d7e1d7;
+      font-family: system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--page); }
+    main { width: min(100% - 2rem, 46rem); margin: 0 auto; padding: 2rem 0 4rem; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    nav { margin-bottom: 1.5rem; }
+    header { padding: clamp(1.25rem, 5vw, 3rem); background: var(--tint); border-radius: 1rem; }
+    header p, aside { color: var(--muted); }
+    header p { margin: 0; max-width: 52ch; }
+    h1 { margin: 0 0 .7rem; font-size: clamp(1.9rem, 7vw, 3rem); letter-spacing: -.045em; line-height: 1.03; }
+    h2 { margin: 0 0 .5rem; font-size: 1.35rem; line-height: 1.3; }
+    h3 { margin: 0; font-size: 1rem; }
+    section { padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+    [id] { scroll-margin-top: 1rem; }
+    :target { scroll-margin-block: 1rem; }
+    p { margin: .5rem 0; }
+    ol { padding-left: 1.5rem; }
+    li + li { margin-top: .35rem; }
+    .example { margin: 1rem 0 0; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--paper); }
+    blockquote { margin: .5rem 0 0; }
+    dl { margin: .35rem 0 0; }
+    dt { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
+    dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+    table { width: 100%; border-collapse: collapse; margin-top: .9rem; }
+    caption { text-align: left; font-weight: 700; padding-bottom: .4rem; }
+    th, td { border: 1px solid var(--line); padding: .45rem .65rem; text-align: left; vertical-align: top; }
+    th { background: var(--tint); }
+    aside { font-size: .875rem; margin-top: 1rem; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #161d1a;
+        --paper: #1d2821;
+        --ink: #e7eee8;
+        --muted: #bdc9bf;
+        --accent: #a9ddc0;
+        --tint: #213a2c;
+        --line: #3a5143;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Путь к статье"><a href="./demo.html">← Первая неделя в команде</a></nav>
+    <article>
+      <header>
+        <h1>Маршрут адаптации</h1>
+        <p>Пройдите маршрут первой недели в Службе городских проектов. Получите доступы, разберите проект и проведите встречу с наставником.</p>
+      </header>
+      <section aria-labelledby="day-one">
+        <h2 id="day-one">Первый день</h2>
+        <ol>
+          <li>Проверьте, открываются ли папка команды и доска задач.</li>
+          <li>Договоритесь с наставником о короткой встрече в конце недели.</li>
+          <li>Откройте карточку учебного проекта и запишите один вопрос о его текущем этапе.</li>
+        </ol>
+        <div class="example" id="coordinator">
+          <h3>Пример сообщения в чат «Вопросы новичков»</h3>
+          <blockquote>Нина, привет! Папка команды открылась, но доска задач просит доступ. Кого указать владельцем в заявке?</blockquote>
+        </div>
+        <p><a href="./demo-app.html">Открыть чек-лист адаптации</a></p>
+      </section>
+      <section aria-labelledby="access">
+        <h2 id="access">Как запросить доступ</h2>
+        <p>Укажите ресурс, зачем он нужен и какой уровень доступа нужен для первой задачи. Для знакомства с проектом достаточно просмотра.</p>
+        <div class="example">
+          <h3>Пример заявки</h3>
+          <dl>
+            <dt>Ресурс</dt><dd>Доска «Городские проекты»</dd>
+            <dt>Права</dt><dd>Просмотр задач и вложений</dd>
+            <dt>Зачем нужны</dt><dd>Изучить материалы проекта «Тихий сквер»</dd>
+            <dt>Согласующий</dt><dd>Роман Лисов, наставник</dd>
+          </dl>
+        </div>
+        <table>
+          <caption>Первые рабочие доступы</caption>
+          <thead><tr><th scope="col">Ресурс</th><th scope="col">Права</th><th scope="col">К кому обратиться</th></tr></thead>
+          <tbody>
+            <tr><td>Доска проектов</td><td>Просмотр</td><td>Наставник</td></tr>
+            <tr><td>Документы команды</td><td>Чтение и комментарии</td><td>Координатор</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="documents">
+        <h2 id="documents">Рабочие документы</h2>
+        <p>При разборе проекта найдите в карточке ответственного, следующее решение и материалы, на которые команда опирается.</p>
+        <div class="example" id="project-card">
+          <h3>Карточка учебного проекта «Тихий сквер»</h3>
+          <dl>
+            <dt>Задача</dt><dd>Выбрать места для новых скамеек вдоль прогулочного маршрута.</dd>
+            <dt>Последняя запись в канале</dt><dd>Полевой осмотр завершён. К четвергу проверим, где скамейки оставят достаточно места для прохода.</dd>
+            <dt>Материалы к разбору</dt><dd>Схема маршрута, фотографии участков и заметки после осмотра.</dd>
+          </dl>
+        </div>
+      </section>
+      <section aria-labelledby="debrief">
+        <h2 id="debrief">Разбор недели</h2>
+        <p>Покажите наставнику свой вопрос по проекту, расскажите, с какими доступами ещё нужна помощь, и договоритесь о первой самостоятельной задаче.</p>
+        <p><a href="./demo-app.html#debrief">Подготовиться к встрече</a></p>
+      </section>
+      <aside>Учебный пример с вымышленными данными.</aside>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Чек-лист адаптации</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font: 100%/1.5 system-ui, sans-serif;
+      --page: #f7f7f2;
+      --paper: #fff;
+      --ink: #252f2a;
+      --muted: #555f56;
+      --accent: #2f614c;
+      --tint: #eaf2ec;
+      --line: #d7e1d7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--page); }
+    main { width: min(100% - 2rem, 42rem); margin: 0 auto; padding: 1.15rem 0 2rem; }
+    h1 { margin: 0; font-size: clamp(1.3rem, 5vw, 1.75rem); line-height: 1.15; letter-spacing: -.035em; }
+    h2 { margin: 0; font-size: 1.1rem; }
+    p { margin: .25rem 0; color: var(--muted); font-size: .9rem; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .status { display: flex; align-items: center; justify-content: space-between; gap: .65rem; margin-top: .9rem; }
+    output { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 650; font-size: .875rem; }
+    progress { display: block; flex: 1; width: 100%; min-width: 2rem; height: .55rem; accent-color: var(--accent); }
+    ul { display: grid; gap: .45rem; padding: 0; margin: .85rem 0; list-style: none; }
+    label {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      min-height: 2.5rem;
+      padding: .45rem .65rem;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      background: var(--paper);
+      cursor: pointer;
+    }
+    label:has(:checked) { background: var(--tint); }
+    input { flex: 0 0 auto; width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--accent); }
+    button {
+      min-height: 2rem;
+      padding: .25rem .55rem;
+      border: 1px solid var(--line);
+      border-radius: .4rem;
+      background: var(--paper);
+      color: var(--accent);
+      font: inherit;
+      font-size: .85rem;
+    }
+    button:not(:disabled) { cursor: pointer; }
+    button:disabled { color: var(--muted); opacity: .75; }
+    .actions { display: flex; align-items: center; gap: .55rem 1rem; flex-wrap: wrap; font-size: .875rem; }
+    section { margin-top: 1.15rem; padding: .9rem; border-radius: .65rem; background: var(--tint); }
+    ol { margin: .35rem 0 0; padding-left: 1.25rem; font-size: .9rem; }
+    ol li + li { margin-top: .2rem; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #161d1a;
+        --paper: #1d2821;
+        --ink: #e7eee8;
+        --muted: #bdc9bf;
+        --accent: #a9ddc0;
+        --tint: #213a2c;
+        --line: #3a5143;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Чек-лист адаптации</h1>
+    <p>Отметьте шаги, которые уже выполнили.</p>
+    <form id="checklist" autocomplete="off">
+      <div class="status">
+        <progress id="progress" value="0" max="4" aria-label="Прогресс адаптации"></progress>
+        <output id="count" aria-live="polite">0 из 4</output>
+      </div>
+      <ul>
+        <li><label><input type="checkbox" name="access"> Проверил доступы к папке и доске задач</label></li>
+        <li><label><input type="checkbox" name="meeting"> Назначил встречу с наставником</label></li>
+        <li><label><input type="checkbox" name="project"> Изучил карточку учебного проекта</label></li>
+        <li><label><input type="checkbox" name="review"> Подвёл итоги недели с наставником</label></li>
+      </ul>
+      <div class="actions">
+        <button type="reset" id="clear" disabled>Сбросить отметки</button>
+        <a href="./demo-source.html" target="_blank" rel="noopener">Маршрут адаптации</a>
+      </div>
+    </form>
+    <section id="debrief" aria-labelledby="debrief-title">
+      <h2 id="debrief-title">Вопросы к встрече с наставником</h2>
+      <ol>
+        <li>С какими доступами или процессами ещё нужна помощь?</li>
+        <li>Что осталось непонятно в учебном проекте?</li>
+        <li>Какую задачу вы возьмёте на следующей неделе?</li>
+      </ol>
+    </section>
+  </main>
+  <script>
+    const form = document.getElementById('checklist');
+    const boxes = Array.from(form.querySelectorAll('input[type=checkbox]'));
+    const count = document.getElementById('count');
+    const progress = document.getElementById('progress');
+    const clear = document.getElementById('clear');
+    const storageKey = 'studio-demo-onboarding-checklist';
+
+    function update() {
+      const checked = boxes.filter(box => box.checked).map(box => box.name);
+      count.value = checked.length + ' из ' + boxes.length;
+      progress.value = checked.length;
+      clear.disabled = checked.length === 0;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(checked));
+      } catch {
+        // Встроенный режим может ограничить доступ к хранилищу.
+      }
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(saved)) {
+        boxes.forEach(box => { box.checked = saved.includes(box.name); });
+      }
+    } catch {
+      // Чек-лист доступен и без хранилища.
+    }
+
+    form.addEventListener('change', update);
+    form.addEventListener('reset', () => setTimeout(update, 0));
+    update();
+  </script>
+</body>
+</html>
